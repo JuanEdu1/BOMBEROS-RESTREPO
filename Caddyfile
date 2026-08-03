@@ -6,11 +6,9 @@
 	persist_config off
 }
 
-:{$PORT:8080} {
-	root * /srv
-	encode gzip zstd
-	file_server
-
+# handle_errors es una cadena aparte: las cabeceras del bloque principal no llegan
+# a la pagina de error, asi que se importan en los dos sitios.
+(cabeceras-seguridad) {
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
@@ -19,6 +17,14 @@
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 		-Server
 	}
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip zstd
+	file_server
+
+	import cabeceras-seguridad
 
 	# El favicon vive en Cloudinary; los bots que piden /favicon.ico por convención
 	# reciben una redirección en vez de un 404.
@@ -30,6 +36,7 @@
 	header @assets Cache-Control "public, max-age=86400"
 
 	handle_errors {
+		import cabeceras-seguridad
 		@404 expression {err.status_code} == 404
 		handle @404 {
 			rewrite * /404.html
