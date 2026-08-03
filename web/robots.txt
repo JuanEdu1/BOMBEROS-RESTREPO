@@ -1,4 +1,8 @@
+# TEMPORAL: bomberosrestrepo.org aun no esta comprado y el sitio se sirve en la URL
+# provisional de Railway. Se bloquea el rastreo para que los buscadores no indexen esa
+# direccion, que va a desaparecer. Al conectar el dominio: cambiar Disallow por Allow
+# y ejecutar `python scripts/noindex_temporal.py quitar`.
 User-agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://bomberosrestrepo.org/sitemap.xml
+# Sitemap: https://bomberosrestrepo.org/sitemap.xml

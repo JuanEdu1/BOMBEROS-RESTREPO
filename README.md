@@ -42,8 +42,23 @@ Para volver a subir media a Cloudinary se usan las credenciales del `.env` local
 ### Dominio propio (`bomberosrestrepo.org`)
 
 Los `canonical`, `og:url`, `sitemap.xml` y `robots.txt` apuntan a `https://bomberosrestrepo.org/`.
-Mientras el dominio no esté apuntado, el sitio se sirve en la URL `*.up.railway.app` y esas etiquetas
-señalan a un dominio que aún no responde. Para conectarlo:
+
+> ⚠️ **Estado actual: el dominio todavía no está comprado.** El sitio se sirve en la URL provisional
+> de Railway. Para que los buscadores no indexen esa dirección (que va a desaparecer, y cuyo
+> `canonical` apunta a un dominio que aún no resuelve), hay puesto un **bloqueo temporal**:
+> `Disallow: /` en `web/robots.txt` y `<meta name="robots" content="noindex, follow">` en las
+> 9 páginas públicas. Esto **no afecta** a los visitantes: el sitio funciona con normalidad y se
+> puede compartir por WhatsApp y redes sociales.
+
+**Al conectar el dominio, hay que retirar ese bloqueo:**
+
+```bash
+python scripts/noindex_temporal.py quitar   # quita el meta noindex de las 9 páginas
+# y en web/robots.txt: cambiar "Disallow: /" por "Allow: /" y descomentar la línea Sitemap:
+python scripts/noindex_temporal.py estado   # confirma cómo queda
+```
+
+Para conectarlo en Railway:
 
 1. Railway → **Settings → Networking → Custom Domain** → escribir `bomberosrestrepo.org`.
 2. Railway entrega un destino `CNAME`; crearlo en el panel DNS del registrador.

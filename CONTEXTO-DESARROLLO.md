@@ -228,7 +228,11 @@ Incendios estructurales · incendios forestales · atención prehospitalaria/pri
 
 `Dockerfile` (caddy:2-alpine) copia `web/` a `/srv`; `Caddyfile` sirve en `$PORT` con gzip/zstd, cabeceras de seguridad (nosniff, Referrer-Policy, HSTS, X-Frame-Options, Permissions-Policy), cache de 24 h para assets, redirección de `/favicon.ico` a Cloudinary y `handle_errors` → `404.html`. Railway construye con `railway.json`.
 
-**Dominio:** todo el SEO apunta a `https://bomberosrestrepo.org/`; falta apuntarlo en Railway (pasos en el README). Mientras tanto, el sitio vive en la URL `*.up.railway.app` y los `canonical` señalan a un dominio que aún no responde.
+**Dominio:** todo el SEO apunta a `https://bomberosrestrepo.org/`, que **aún no está comprado**. El sitio vive en la URL `*.up.railway.app`.
+
+Como el dominio definitivo ya está decidido, se optó por **no** reescribir las 41 referencias a la URL provisional (habría que revertirlas después y montar redirecciones). En su lugar hay un **bloqueo de indexación temporal**: `Disallow: /` en `robots.txt` + `<meta name="robots" content="noindex, follow">` en las 9 páginas públicas (`politica-de-datos` y `404` ya tenían el suyo). Así ningún buscador indexa una dirección que va a desaparecer, y el día que se conecte el dominio el SEO ya está correcto sin tocar nada más.
+
+Se retira con `python scripts/noindex_temporal.py quitar` + devolver `Allow: /` y la línea `Sitemap:` en `robots.txt`. El script tiene un modo `estado` para ver cómo está.
 
 **CSP:** no se aplicó todavía. Exigiría *nonces* o hashes para tres inline: el `<script>` que añade `.js`, los bloques JSON-LD y el `onload="this.media='all'"` de las fuentes.
 
@@ -255,7 +259,7 @@ Incendios estructurales · incendios forestales · atención prehospitalaria/pri
 - Fotos propias de la estación, operativos y retratos del equipo.
 
 **Técnico**
-- Apuntar el dominio `bomberosrestrepo.org` en Railway (README §Dominio propio).
+- **Comprar `bomberosrestrepo.org` y apuntarlo en Railway** (README §Dominio propio). Al hacerlo, retirar el bloqueo de indexación temporal — mientras siga puesto, el sitio no aparece en Google.
 - Backend real de formularios (hoy van a WhatsApp, no queda registro en BD).
 - CSP estricta con nonces.
 - Revisión legal de `politica-de-datos.html` (es texto modelo).
