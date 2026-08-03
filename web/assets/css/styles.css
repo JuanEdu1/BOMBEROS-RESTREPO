@@ -809,6 +809,11 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 599px) {
   .grid--services { gap: var(--space-3); }
   .card--service { padding: var(--space-4); }
+  /* El .btn es nowrap: en el pie de servicios, con el padding de la tarjeta,
+     se sale de pantalla por debajo de ~350px y body tiene overflow-x:hidden,
+     asi que el texto sobrante quedaba inalcanzable. */
+  .services__foot { padding: var(--space-4); }
+  .services__foot .btn { width: 100%; white-space: normal; }
   .card--service .card__icon {
     width: 40px; height: 40px; border-radius: var(--radius-md);
     margin-bottom: var(--space-3);

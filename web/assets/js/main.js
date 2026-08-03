@@ -266,12 +266,17 @@
         if (texto.length > MAX_LEN) texto = texto.slice(0, MAX_LEN) + '…';
         var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(texto);
 
-        var win = window.open(url, '_blank', 'noopener');
+        // Sin el token 'noopener' en las features: con él, window.open devuelve null
+        // SIEMPRE por especificación, aunque la ventana se abra, y entonces esto
+        // creería que el pop-up está bloqueado y se llevaría al visitante fuera del
+        // sitio. El opener se anula a mano, que da la misma protección.
+        var win = window.open(url, '_blank');
         if (!win) {
-          // Pop-up bloqueado: navegar en la misma pestaña en vez de fingir el envío
+          // Pop-up realmente bloqueado: navegar en la misma pestaña en vez de fingir el envío
           window.location.href = url;
           return;
         }
+        try { win.opener = null; } catch (e) {}
 
         var success = document.getElementById(form.getAttribute('data-success') || '');
         if (success) {
