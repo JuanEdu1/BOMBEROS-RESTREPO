@@ -14,12 +14,28 @@
 	header {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 		-Server
 	}
 
-	# Cache para assets estáticos
-	@assets path *.css *.js *.svg *.woff2 *.ico *.png *.jpg *.jpeg *.webp
+	# El favicon vive en Cloudinary; los bots que piden /favicon.ico por convención
+	# reciben una redirección en vez de un 404.
+	redir /favicon.ico https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo 302
+
+	# Cache para assets estáticos. CSS y JS van versionados con ?v= en el HTML,
+	# así que un cambio se publica cambiando ese número.
+	@assets path *.css *.js *.svg *.woff2 *.ico *.png *.jpg *.jpeg *.webp *.avif *.mp4
 	header @assets Cache-Control "public, max-age=86400"
+
+	handle_errors {
+		@404 expression {err.status_code} == 404
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+	}
 
 	log {
 		output stdout

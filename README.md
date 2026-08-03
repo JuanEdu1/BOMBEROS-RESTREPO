@@ -10,6 +10,9 @@ La media pesada (fotos y videos) se aloja en **Cloudinary**, no en el repositori
 ```
 web/                 Sitio estático (lo que se publica)
   index.html
+  quienes-somos · servicios · certificado-y-ventas · prevencion
+  comunidad · voluntariado · donaciones · contacto · politica-de-datos
+  404.html
   assets/css|js
   robots.txt · sitemap.xml
 scripts/             Subida de media a Cloudinary
@@ -35,6 +38,21 @@ El repo incluye un **Dockerfile** que sirve `web/` con **Caddy** en el puerto qu
 
 No requiere variables de entorno para servir el sitio (la media se sirve desde Cloudinary por URL).
 Para volver a subir media a Cloudinary se usan las credenciales del `.env` local (ver `.env.example`); ese `.env` **no** se versiona.
+
+### Dominio propio (`bomberosrestrepo.org`)
+
+Los `canonical`, `og:url`, `sitemap.xml` y `robots.txt` apuntan a `https://bomberosrestrepo.org/`.
+Mientras el dominio no esté apuntado, el sitio se sirve en la URL `*.up.railway.app` y esas etiquetas
+señalan a un dominio que aún no responde. Para conectarlo:
+
+1. Railway → **Settings → Networking → Custom Domain** → escribir `bomberosrestrepo.org`.
+2. Railway entrega un destino `CNAME`; crearlo en el panel DNS del registrador.
+   Para el dominio raíz (apex), usar el registro `ALIAS`/`ANAME` que ofrezca el proveedor,
+   o apuntar `www` por CNAME y redirigir el apex a `www`.
+3. Esperar la propagación DNS; Railway emite el certificado TLS automáticamente.
+
+Si se decide publicar en otro dominio, hay que actualizarlo en `web/robots.txt`, `web/sitemap.xml`
+y en el `canonical` + `og:url` de cada página HTML.
 
 ## Build local de la imagen (opcional)
 
