@@ -423,7 +423,6 @@ button { font: inherit; cursor: pointer; }
 @media (min-width: 600px) { .grid { gap: var(--space-5); } }
 
 /* minmax(0, 1fr): sin el min, una palabra larga desborda la columna y saca scroll lateral */
-.grid--services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid--posts { grid-template-columns: minmax(0, 1fr); }
 .grid--prevention { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 600px) {
@@ -431,7 +430,6 @@ button { font: inherit; cursor: pointer; }
   .grid--posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
-  .grid--services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid--posts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid--prevention { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -441,11 +439,11 @@ button { font: inherit; cursor: pointer; }
    ============================================================ */
 .card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-1); }
 
-/* card--service / card--tip */
-.card--service, .card--tip { padding: var(--space-5); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+/* card--tip */
+.card--tip { padding: var(--space-5); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
 /* Solo en punteros reales: en táctil el hover se queda "pegado" tras el tap */
 @media (hover: hover) {
-  .card--service:hover, .card--tip:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: var(--color-border-strong); }
+  .card--tip:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: var(--color-border-strong); }
 }
 .card__icon {
   display: inline-grid; place-items: center;
@@ -701,7 +699,9 @@ button { font: inherit; cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .btn:hover, .card--service:hover, .card--tip:hover, .card--post:hover, .social-link:hover, .video__play:hover, .video__play:focus-visible { transform: none; }
+  .btn:hover, .card--tip:hover, .card--post:hover, .social-link:hover, .video__play:hover, .video__play:focus-visible { transform: none; }
+  .tile:hover { transform: none; }
+  .tile:hover .tile__icon { transform: none; }
   .card--post:hover .card__media img, .card--post:focus-within .card__media img,
   .gallery-item:hover img, .gallery-item:focus-visible img { transform: none; }
 }
@@ -803,24 +803,162 @@ button { font: inherit; cursor: pointer; }
 .form.is-sent { display: none; }
 
 /* ============================================================
+   TILES (icono + nombre) + VENTANA DE DETALLE
+   La descripción larga vive en .tile__detail dentro del propio <li>:
+   el CSS la oculta solo bajo .js y el script la clona dentro del <dialog>.
+   Sin JS —o sin <dialog> nativo, con .no-dialog— se ve en línea y nada se pierde.
+   ============================================================ */
+.grid--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (min-width: 600px) {
+  .grid--tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  /* Proporción de tarjeta, no de barra: sin esto quedan muy anchas y bajas */
+  .tile { min-height: 152px; }
+}
+@media (min-width: 900px) {
+  .grid--tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.tile-item { display: flex; }
+/* El <h3> mantiene la jerarquía del documento; todo el estilo vive en el botón. */
+.tile__heading { display: flex; width: 100%; margin: 0; font: inherit; }
+
+.tile {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3);
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-1); cursor: pointer;
+  font-family: var(--font-head); font-weight: 700; font-size: .95rem; line-height: 1.25;
+  color: var(--color-text); text-align: center;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.tile__icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 48px; height: 48px; border-radius: var(--radius-lg);
+  background: var(--color-tint-red); color: var(--color-primary);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.tile__icon--accent { background: var(--color-tint-gold); color: var(--color-accent-deep); }
+.tile__label { display: block; text-wrap: balance; }
+
+/* Señal de "ábreme": un + dibujado con gradientes, sin texto que los lectores de pantalla repitan */
+.tile::after {
+  content: ""; position: absolute; top: 8px; right: 8px;
+  width: 20px; height: 20px; border-radius: var(--radius-pill);
+  background-color: var(--color-surface); color: var(--color-text-muted); opacity: .7;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-size: 9px 1.8px, 1.8px 9px; background-position: center; background-repeat: no-repeat;
+  transition: opacity var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.tile:focus-visible::after { opacity: 1; background-color: var(--color-tint-red); color: var(--color-primary); }
+@media (hover: hover) {
+  .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: var(--color-border-strong); }
+  .tile:hover::after { opacity: 1; background-color: var(--color-tint-red); color: var(--color-primary); }
+  .tile:hover .tile__icon { transform: scale(1.06); }
+}
+
+.tile__detail { margin-top: var(--space-3); color: var(--color-text-muted); font-size: .9rem; }
+.js:not(.no-dialog) .tile__detail { display: none; }
+
+/* ---------- Ventana (dialog creado por main.js) ---------- */
+.modal {
+  width: min(660px, calc(100% - var(--gutter) * 2));
+  max-width: none; max-height: 88vh; max-height: min(88dvh, 900px);
+  /* El reset (* { margin: 0 }) pisa el margin:auto del UA y el dialog se iría
+     a la esquina superior izquierda: aquí se restaura el centrado. */
+  margin: auto;
+  padding: 0; border: 0; overflow: hidden;
+  background: #fff; color: var(--color-text);
+  border-radius: var(--radius-2xl); box-shadow: var(--shadow-3);
+}
+/* display solo con [open]: sin el filtro, esto anularía el display:none del dialog cerrado */
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: rgba(15, 17, 20, .58); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] { animation: modal-in var(--dur-slow) var(--ease-out); }
+  .modal[open]::backdrop { animation: modal-fade var(--dur-base) var(--ease-out); }
+}
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes modal-fade { from { opacity: 0; } }
+
+.modal__close {
+  position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1;
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  background: #fff; color: var(--color-text-muted); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.modal__close:hover, .modal__close:focus-visible { background: var(--color-surface); color: var(--color-text); border-color: var(--color-text-muted); }
+
+.modal__head {
+  flex: none; display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-5) calc(40px + var(--space-3) * 2) var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+.modal__icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: var(--radius-lg);
+  background: var(--color-tint-red); color: var(--color-primary);
+}
+.modal__icon--accent { background: var(--color-tint-gold); color: var(--color-accent-deep); }
+.modal__title { margin: 0; font-size: 1.15rem; line-height: 1.2; text-wrap: balance; }
+
+.modal__body {
+  flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; align-content: start; gap: var(--space-4);
+  padding: var(--space-5);
+}
+.modal__lead { color: var(--color-text); font-size: 1rem; }
+.modal-points { display: grid; gap: var(--space-2); }
+/* Viñeta posicionada, no flex: en un contenedor flex cada <strong> o <sub> del
+   texto se convertiría en un ítem suelto y la frase saldría descuadrada. */
+.modal-points li { position: relative; padding-left: calc(var(--space-3) + 7px); color: var(--color-text-muted); font-size: .93rem; }
+.modal-points li::before { content: ""; position: absolute; left: 0; top: .58em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-primary); }
+.modal-points strong { color: var(--color-text); }
+
+/* Sin overflow:hidden: un contenedor de scroll admite min-height 0 y el navegador
+   comprimía la figura recortando el pie. Las esquinas se redondean pieza a pieza. */
+.modal-figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-2); }
+.modal-figure a { display: block; }
+.modal-figure img {
+  display: block; width: 100%; height: auto;
+  max-height: 44vh; max-height: 44dvh; object-fit: contain;
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+.modal-figure figcaption {
+  padding: var(--space-2) var(--space-3); background: #fff;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
+  font-size: .78rem; color: var(--color-text-muted);
+}
+
+.modal__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.modal__cta .btn { flex: 1 1 auto; justify-content: center; }
+
+/* ============================================================
    COMPACTO EN MÓVIL (overrides finales para teléfono)
    ============================================================ */
-/* Servicios "Qué hacemos": 2 columnas (2×3) con tarjetas más pequeñas */
 @media (max-width: 599px) {
-  .grid--services { gap: var(--space-3); }
-  .card--service { padding: var(--space-4); }
   /* El .btn es nowrap: en el pie de servicios, con el padding de la tarjeta,
      se sale de pantalla por debajo de ~350px y body tiene overflow-x:hidden,
      asi que el texto sobrante quedaba inalcanzable. */
   .services__foot { padding: var(--space-4); }
   .services__foot .btn { width: 100%; white-space: normal; }
-  .card--service .card__icon {
-    width: 40px; height: 40px; border-radius: var(--radius-md);
-    margin-bottom: var(--space-3);
-  }
-  .card--service .card__icon svg { width: 20px; height: 20px; }
-  .card--service .card__title { font-size: .98rem; line-height: 1.2; }
-  .card--service .card__text { font-size: .82rem; line-height: 1.45; }
+
+  /* Tiles y ventana de detalle en pantalla pequeña */
+  .grid--tiles { gap: var(--space-2); }
+  .tile { padding: var(--space-4) var(--space-2) var(--space-3); gap: var(--space-2); font-size: .82rem; }
+  .tile__icon { width: 40px; height: 40px; border-radius: var(--radius-md); }
+  .tile__icon svg { width: 20px; height: 20px; }
+  .tile::after { top: 6px; right: 6px; width: 18px; height: 18px; background-size: 8px 1.6px, 1.6px 8px; }
+  .modal { width: calc(100% - var(--space-3) * 2); max-height: 92dvh; }
+  .modal__close { width: 36px; height: 36px; top: var(--space-2); right: var(--space-2); }
+  .modal__head { padding: var(--space-4) calc(36px + var(--space-2) * 2) var(--space-3) var(--space-4); }
+  .modal__icon { width: 40px; height: 40px; }
+  .modal__title { font-size: 1.02rem; }
+  .modal__body { padding: var(--space-4); gap: var(--space-3); }
+  .modal__cta .btn { width: 100%; white-space: normal; }
 }
 
 /* Quiénes somos: imagen más contenida, sin acento decorativo, badge menor */

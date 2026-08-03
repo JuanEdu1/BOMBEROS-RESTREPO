@@ -226,6 +226,69 @@
     videoEl.addEventListener('ended', function () { showPlay(true); });
   });
 
+  /* ---------- Tiles: ventana de detalle ---------- */
+  run('tiles', function () {
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+    if (!tiles.length) return;
+
+    // Sin <dialog> nativo la descripción se muestra en línea (la oculta el CSS
+    // solo mientras no exista .no-dialog): nunca queda contenido inalcanzable.
+    var canDialog = typeof HTMLDialogElement === 'function' &&
+      typeof HTMLDialogElement.prototype.showModal === 'function';
+    if (!canDialog) { document.documentElement.classList.add('no-dialog'); return; }
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'modal';
+    dialog.setAttribute('aria-labelledby', 'tileModalTitle');
+    dialog.innerHTML =
+      '<button class="modal__close" type="button" aria-label="Cerrar">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+      '</button>' +
+      '<div class="modal__head">' +
+        '<span class="modal__icon" aria-hidden="true"></span>' +
+        '<h2 class="modal__title" id="tileModalTitle"></h2>' +
+      '</div>' +
+      '<div class="modal__body"></div>';
+    document.body.appendChild(dialog);
+
+    var iconBox = dialog.querySelector('.modal__icon');
+    var titleEl = dialog.querySelector('.modal__title');
+    var bodyEl = dialog.querySelector('.modal__body');
+
+    function openTile(tile) {
+      var item = tile.closest ? tile.closest('.tile-item') : null;
+      var detail = item ? item.querySelector('.tile__detail') : null;
+      var icon = tile.querySelector('.tile__icon');
+      var label = tile.querySelector('.tile__label');
+
+      iconBox.innerHTML = icon ? icon.innerHTML : '';
+      iconBox.className = 'modal__icon' +
+        (icon && icon.classList.contains('tile__icon--accent') ? ' modal__icon--accent' : '');
+      titleEl.textContent = (label || tile).textContent.trim();
+
+      bodyEl.innerHTML = '';
+      if (detail) {
+        // Se clona: el original sigue en el documento para buscadores y para el
+        // caso sin <dialog>. Mover los nodos lo dejaría vacío tras el primer clic.
+        var clone = detail.cloneNode(true);
+        while (clone.firstChild) bodyEl.appendChild(clone.firstChild);
+      }
+      bodyEl.scrollTop = 0;
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    }
+
+    tiles.forEach(function (tile) {
+      tile.addEventListener('click', function () { openTile(tile); });
+    });
+
+    dialog.querySelector('.modal__close').addEventListener('click', function () { dialog.close(); });
+    // El clic en el fondo tiene como target el propio <dialog>, no su contenido
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    // 'close' cubre también el cierre con Esc, que gestiona el navegador
+    dialog.addEventListener('close', function () { document.body.style.overflow = ''; });
+  });
+
   /* ---------- Formularios → WhatsApp (sin backend en Fase 1) ---------- */
   run('formularios', function () {
     var waForms = Array.prototype.slice.call(document.querySelectorAll('form[data-whatsapp]'));

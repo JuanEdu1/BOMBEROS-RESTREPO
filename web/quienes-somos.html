@@ -38,7 +38,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
 
   <script type="application/ld+json">
   {
@@ -261,27 +261,71 @@
       <p class="section-heading__sub">Somos parte del Sistema Nacional de Bomberos de Colombia, al servicio del municipio de Restrepo.</p>
     </header>
 
-    <ul class="grid grid--services">
-      <li class="card card--service reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg>
-        </span>
-        <h3 class="card__title">Voluntarios</h3>
-        <p class="card__text">Conformada por personas de la comunidad que sirven de forma voluntaria, sin recibir remuneración por su labor.</p>
+    <ul class="grid grid--tiles">
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg></span>
+            <span class="tile__label">Voluntarios</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Conformada por personas de la comunidad que sirven de forma voluntaria, sin recibir remuneración por su labor.</p>
+          <ul class="modal-points">
+            <li>Cada bombero combina su trabajo o su estudio con los turnos y la formación.</li>
+            <li>El ingreso está abierto a cualquier persona del municipio.</li>
+            <li>Al entrar se asumen los principios de Honor, Abnegación y Disciplina.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/foto-grupal" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal"
+                alt="Personal del Cuerpo de Bomberos Voluntarios de Restrepo formado frente a la máquina de bomberos." width="800" height="533" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="voluntariado.html">Quiero ser voluntario</a>
+          </div>
+        </div>
       </li>
-      <li class="card card--service reveal" data-reveal-delay="40">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        </span>
-        <h3 class="card__title">Sin ánimo de lucro</h3>
-        <p class="card__text">Toda nuestra labor está orientada a proteger la vida y los bienes de la comunidad, no a generar utilidades.</p>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <span class="tile__label">Sin ánimo de lucro</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Toda nuestra labor está orientada a proteger la vida y los bienes de la comunidad, no a generar utilidades.</p>
+          <ul class="modal-points">
+            <li>Lo que se recibe por trámites y ventas vuelve al servicio.</li>
+            <li>Somos parte del Sistema Nacional de Bomberos de Colombia (Ley 1575 de 2012).</li>
+            <li>Atender una emergencia nunca tiene costo para la comunidad.</li>
+          </ul>
+        </div>
       </li>
-      <li class="card card--service reveal" data-reveal-delay="80">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg>
-        </span>
-        <h3 class="card__title">Fundados en 2003</h3>
-        <p class="card__text">Más de dos décadas de servicio continuo, formación constante y compromiso con el municipio de Restrepo.</p>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg></span>
+            <span class="tile__label">Fundados en 2003</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Más de dos décadas de servicio continuo, formación constante y compromiso con el municipio de Restrepo.</p>
+          <ul class="modal-points">
+            <li>Cubrimos el casco urbano y la zona rural del municipio y su área de influencia.</li>
+            <li>La estación opera todos los días del año con personal de turno.</li>
+            <li>Cada aniversario se celebra con la comunidad que nos sostiene.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/23-anos-de-bomberos" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/23-anos-de-bomberos"
+                alt="Celebración de los 23 años del Cuerpo de Bomberos Voluntarios de Restrepo." width="800" height="533" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
     </ul>
   </div>
@@ -297,30 +341,68 @@
         cultura institucional.</p>
     </header>
 
-    <ul class="grid grid--services">
-      <li class="card card--service reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        <h3 class="card__title">Honor</h3>
-        <p class="card__text">Actuamos con integridad y rectitud, conscientes de que la comunidad confía su
-          vida y sus bienes a cada uno de nosotros.</p>
+    <ul class="grid grid--tiles">
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="tile__label">Honor</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Actuamos con integridad y rectitud, conscientes de que la comunidad confía su vida y sus bienes a cada uno de nosotros.</p>
+          <ul class="modal-points">
+            <li>Respondemos igual sin importar quién llame ni desde dónde.</li>
+            <li>Cuidamos la intimidad y la información de las personas que atendemos.</li>
+            <li>El uniforme obliga dentro y fuera del servicio.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/campana-certificado-bomberil.jpg" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto,so_2/v1/bomberos-restrepo/campana-certificado-bomberil.jpg"
+                alt="Campaña de certificación bomberil del Cuerpo de Bomberos Voluntarios de Restrepo." width="800" height="533" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
-      <li class="card card--service reveal" data-reveal-delay="40">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        </span>
-        <h3 class="card__title">Abnegación</h3>
-        <p class="card__text">Ponemos el bienestar de los demás por encima del propio interés: servimos de
-          forma voluntaria, sin esperar nada a cambio.</p>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <span class="tile__label">Abnegación</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Ponemos el bienestar de los demás por encima del propio interés: servimos de forma voluntaria, sin esperar nada a cambio.</p>
+          <ul class="modal-points">
+            <li>Los turnos se cubren en festivos, de madrugada y bajo cualquier clima.</li>
+            <li>Acompañamos actividades de inclusión y eventos de la comunidad.</li>
+            <li>Nadie recibe pago por atender una emergencia.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto,so_4/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg"
+                alt="Actividad de inclusión con personas con discapacidad en la estación de bomberos." width="800" height="533" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
-      <li class="card card--service reveal" data-reveal-delay="80">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
-        </span>
-        <h3 class="card__title">Disciplina</h3>
-        <p class="card__text">Formación permanente, protocolos y rigor operativo para responder con criterio
-          y serenidad en cada emergencia.</p>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg></span>
+            <span class="tile__label">Disciplina</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Formación permanente, protocolos y rigor operativo para responder con criterio y serenidad en cada emergencia.</p>
+          <ul class="modal-points">
+            <li>Entrenamiento continuo en incendios, rescate y atención prehospitalaria.</li>
+            <li>Revisión del equipo antes y después de cada salida.</li>
+            <li>Mando único en la escena: una sola voz coordina la maniobra.</li>
+          </ul>
+        </div>
       </li>
     </ul>
   </div>
@@ -335,27 +417,67 @@
       <p class="section-heading__sub">Como entidad sin ánimo de lucro, mantenemos nuestra capacidad de respuesta gracias al apoyo del municipio y de la comunidad.</p>
     </header>
 
-    <ul class="grid grid--services">
-      <li class="card card--service reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
-        </span>
-        <h3 class="card__title">Recaudo municipal</h3>
-        <p class="card__text">Recursos provenientes del municipio destinados al funcionamiento y la dotación del cuerpo de bomberos.</p>
+    <ul class="grid grid--tiles">
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg></span>
+            <span class="tile__label">Recaudo municipal</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Recursos provenientes del municipio destinados al funcionamiento y la dotación del cuerpo de bomberos.</p>
+          <ul class="modal-points">
+            <li>La sobretasa bomberil es el aporte que la ley asigna al servicio (Ley 1575 de 2012).</li>
+            <li>Cubre funcionamiento, dotación y mantenimiento de las máquinas.</li>
+            <li>Se ejecuta bajo convenio con la administración municipal.</li>
+          </ul>
+        </div>
       </li>
-      <li class="card card--service reveal" data-reveal-delay="40">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        </span>
-        <h3 class="card__title">Donaciones y apoyos</h3>
-        <p class="card__text">Aportes de personas y empresas en recursos o equipos que fortalecen nuestra capacidad de respuesta.</p>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+            <span class="tile__label">Donaciones y apoyos</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Aportes de personas y empresas en recursos o equipos que fortalecen nuestra capacidad de respuesta.</p>
+          <ul class="modal-points">
+            <li>Aportes en dinero, herramienta, equipo de protección o insumos médicos.</li>
+            <li>Pueden ser puntuales o recurrentes, del monto que cada quien pueda.</li>
+            <li>Adquirir tus extintores con nosotros también sostiene el servicio.</li>
+          </ul>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="donaciones.html">Quiero apoyar</a>
+          </div>
+        </div>
       </li>
-      <li class="card card--service reveal" data-reveal-delay="80">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg>
-        </span>
-        <h3 class="card__title">Voluntariado</h3>
-        <p class="card__text">El tiempo, la preparación y la entrega de quienes integran el cuerpo de bomberos son nuestro principal recurso.</p>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg></span>
+            <span class="tile__label">Voluntariado</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">El tiempo, la preparación y la entrega de quienes integran el cuerpo de bomberos son nuestro principal recurso.</p>
+          <ul class="modal-points">
+            <li>Cada bombero asume sus turnos y su formación sin remuneración.</li>
+            <li>Es el aporte más grande y el que sostiene la operación diaria.</li>
+            <li>Sumarte al equipo también es una forma de financiar el servicio.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer"
+                alt="Bomberos de Restrepo acompañando la primera Carrera de la Mujer del municipio." width="800" height="533" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="voluntariado.html">Ser voluntario</a>
+          </div>
+        </div>
       </li>
     </ul>
 
@@ -485,6 +607,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

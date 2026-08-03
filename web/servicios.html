@@ -38,7 +38,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
 
   <script type="application/ld+json">
   {
@@ -180,78 +180,199 @@
         comunidad.</p>
     </header>
 
-    <ul class="grid grid--services">
-      <li class="card card--service reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-        </span>
-        <h3 class="card__title">Incendios estructurales</h3>
-        <p class="card__text">Control y extinción de incendios en viviendas, comercios e infraestructura.</p>
+    <ul class="grid grid--tiles">
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+            <span class="tile__label">Incendios estructurales</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Control y extinción de incendios en viviendas, comercios e infraestructura del municipio.</p>
+          <ul class="modal-points">
+            <li>Salida inmediata con máquina y personal de turno al recibir la alerta.</li>
+            <li>Búsqueda y rescate de las personas que queden dentro de la estructura.</li>
+            <li>Enfriamiento y remoción posterior para evitar que el fuego reinicie.</li>
+            <li><strong>Nunca abras una puerta caliente</strong>: sal, cierra y llama al 119.</li>
+          </ul>
+        </div>
       </li>
-
-      <li class="card card--service reveal" data-reveal-delay="40">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-        </span>
-        <h3 class="card__title">Incendios forestales</h3>
-        <p class="card__text">Atención de conatos e incendios de cobertura vegetal en zona rural y ladera.</p>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>
+            <span class="tile__label">Incendios forestales</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Atención de conatos e incendios de cobertura vegetal en zona rural y en ladera.</p>
+          <ul class="modal-points">
+            <li>Ataque con herramienta manual y apertura de líneas de defensa.</li>
+            <li>Trabajo coordinado con la comunidad rural y las autoridades ambientales.</li>
+            <li>La quema para limpiar terrenos es la causa más frecuente: evítala.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-incendios-forestales" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-incendios-forestales"
+                alt="Campaña de prevención de incendios forestales de los Bomberos de Restrepo: no prender fuegos, no arrojar colillas encendidas ni dejar vidrios en zonas secas." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
-
-      <li class="card card--service reveal" data-reveal-delay="80">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
-        </span>
-        <h3 class="card__title">Atención prehospitalaria y primeros auxilios</h3>
-        <p class="card__text">Primeros auxilios y estabilización inicial de personas lesionadas.</p>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg></span>
+            <span class="tile__label">Atención prehospitalaria y primeros auxilios</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Primeros auxilios y estabilización inicial de personas lesionadas hasta que llega el traslado.</p>
+          <ul class="modal-points">
+            <li>Valoración, control de hemorragias e inmovilización de lesiones.</li>
+            <li>Movilización segura en camilla o tabla FEL cuando se requiere.</li>
+            <li>Un botiquín en casa y en el carro resuelve los primeros minutos.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-botiquin-tabla-fel" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-botiquin-tabla-fel"
+                alt="Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
-
-      <li class="card card--service reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-        </span>
-        <h3 class="card__title">Rescate vehicular</h3>
-        <p class="card__text">Liberación y atención de personas atrapadas en accidentes de tránsito.</p>
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+            <span class="tile__label">Rescate vehicular</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Liberación y atención de personas atrapadas en accidentes de tránsito.</p>
+          <ul class="modal-points">
+            <li>Estabilización del vehículo y control del riesgo de incendio.</li>
+            <li>Excarcelación con equipo hidráulico y atención simultánea del lesionado.</li>
+            <li>Si presencias un accidente, <strong>no muevas a los heridos</strong>: llama al 119.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-accidentes-de-transito-choque" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-accidentes-de-transito-choque"
+                alt="Campaña de prevención de accidentes de tránsito con bomberos atendiendo un vehículo siniestrado." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
-
-      <li class="card card--service reveal" data-reveal-delay="40">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08 12 11"/></svg>
-        </span>
-        <h3 class="card__title">Rescate en alturas y espacios confinados</h3>
-        <p class="card__text">Acceso y evacuación en alturas y espacios confinados de difícil acceso.</p>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08 12 11"/></svg></span>
+            <span class="tile__label">Rescate en alturas y espacios confinados</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Acceso y evacuación en alturas y espacios confinados de difícil acceso.</p>
+          <ul class="modal-points">
+            <li>Maniobras con cuerdas en taludes, torres, techos y estructuras.</li>
+            <li>Rescate en tanques, pozos y espacios con poco oxígeno.</li>
+            <li>Personal con formación específica y equipo de protección certificado.</li>
+          </ul>
+        </div>
       </li>
-
-      <li class="card card--service reveal" data-reveal-delay="80">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-        </span>
-        <h3 class="card__title">Materiales peligrosos (MatPel)</h3>
-        <p class="card__text">Contención y manejo inicial de incidentes con sustancias peligrosas.</p>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <span class="tile__label">Materiales peligrosos (MatPel)</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Contención y manejo inicial de incidentes con sustancias peligrosas.</p>
+          <ul class="modal-points">
+            <li>Identificación del producto y aislamiento del área afectada.</li>
+            <li>Control de derrames y fugas con los medios disponibles.</li>
+            <li>En casa: no mezcles productos de limpieza, generan gases tóxicos.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-matpel-cuartos-de-aseo" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-matpel-cuartos-de-aseo"
+                alt="Campaña sobre materiales peligrosos: no mezclar productos de limpieza, almacenarlos separados y ventilar." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
       </li>
-
-      <li class="card card--service reveal">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
-        </span>
-        <h3 class="card__title">Control de enjambres y fauna</h3>
-        <p class="card__text">Manejo y reubicación de enjambres y fauna en zonas pobladas. No intervengas: llama al 119.</p>
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span>
+            <span class="tile__label">Control de enjambres y fauna</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Manejo y reubicación de enjambres y de fauna que aparece en zonas pobladas.</p>
+          <ul class="modal-points">
+            <li>Reubicación de enjambres de abejas siempre que sea posible.</li>
+            <li>Atención de serpientes y animales que ingresan a las viviendas.</li>
+            <li><strong>No lo rocíes ni intentes moverlo</strong>: aléjate y llama al 119.</li>
+          </ul>
+        </div>
       </li>
-
-      <li class="card card--service reveal" data-reveal-delay="40">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        </span>
-        <h3 class="card__title">Prevención y capacitación comunitaria</h3>
-        <p class="card__text">Charlas, simulacros y formación a comunidad, colegios y empresas.</p>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.97 0 9-1.79 9-4V6c0-2.21-4.03-4-9-4S3 3.79 3 6v12c0 2.21 4.03 4 9 4Z"/><path d="M3 6c0 2.21 4.03 4 9 4s9-1.79 9-4"/><path d="M3 12c0 2.21 4.03 4 9 4s9-1.79 9-4"/></svg></span>
+            <span class="tile__label">Prevención y capacitación comunitaria</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Charlas, simulacros y formación para la comunidad, los colegios y las empresas.</p>
+          <ul class="modal-points">
+            <li>Conformación de brigadas, planes de evacuación y uso del extintor.</li>
+            <li>Jornadas en colegios, juntas de acción comunal y empresas.</li>
+            <li>Se agenda con anticipación según la disponibilidad del personal.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-seguridad-escolar" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-seguridad-escolar"
+                alt="Campaña de seguridad escolar: cruzar por el paso peatonal y usar el bus escolar en las zonas designadas." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="contacto.html">Solicitar una capacitación</a>
+          </div>
+        </div>
       </li>
-
-      <li class="card card--service reveal" data-reveal-delay="80">
-        <span class="card__icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        <h3 class="card__title">Inspecciones técnicas de seguridad</h3>
-        <p class="card__text">Revisión de condiciones y expedición del certificado de seguridad humana.
-          <a href="certificado-y-ventas.html">Ver el trámite</a>.</p>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="tile__label">Inspecciones técnicas de seguridad</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Revisión de las condiciones de seguridad y expedición del certificado de seguridad humana.</p>
+          <ul class="modal-points">
+            <li>Revisamos extintores, señalización, salidas de evacuación y riesgo eléctrico.</li>
+            <li>Obligatorio para establecimientos abiertos al público (Ley 1575 de 2012).</li>
+            <li>El concepto técnico indica qué corregir antes de expedir el certificado.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-certificado-seguridad-humana" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-certificado-seguridad-humana"
+                alt="Flyer del certificado de seguridad humana expedido por los Bomberos Voluntarios de Restrepo." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="certificado-y-ventas.html">Ver el trámite</a>
+          </div>
+        </div>
       </li>
     </ul>
 
@@ -362,6 +483,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
