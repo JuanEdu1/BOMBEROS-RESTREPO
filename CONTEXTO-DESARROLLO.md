@@ -238,6 +238,33 @@ Se retira con `python scripts/noindex_temporal.py quitar` + devolver `Allow: /` 
 
 ---
 
+## 8-bis. Portal de certificados (`portal/`)
+
+Servicio **Django independiente** del sitio estático, documentado en `portal/README.md`. Resuelve la
+entrega del certificado de seguridad humana sin que el establecimiento vuelva a la estación.
+
+- **Panel administrativo** (`/gestion/`): el personal crea la cuenta del establecimiento y sube el PDF
+  en la misma pantalla (inline de certificados dentro del alta de cuenta). Al grabar se muestra **una
+  sola vez** la contraseña generada, para entregarla.
+- **Portal** (`/`): el establecimiento entra con su **NIT o cédula** (normalizado: da igual con puntos,
+  espacios o dígito de verificación) y descarga su certificado vigente; los anteriores quedan en el
+  historial. **Las cuentas se reutilizan**: cada renovación es un certificado más en la misma cuenta.
+- **Los PDF no son públicos:** viven en `CERTIFICADOS_ROOT` (volumen `/data`), con nombre aleatorio y
+  sin URL; `AlmacenamientoPrivado.url()` lanza excepción a propósito. Solo salen por la vista de
+  descarga, que valida la sesión (404 si el certificado es de otro) y registra fecha, IP y navegador.
+- **Decisiones que conviene recordar:** el widget del admin es `FileInput` y no el `ClearableFileInput`
+  por defecto, porque este último pide `archivo.url` y rompería la pantalla de edición; el branding del
+  admin replica la estructura de temas de Django (claro / auto / oscuro) — redefinir `:root` a secas
+  dejaría los enlaces navy ilegibles en oscuro; el filtro `fecha_larga` pasa el mes a minúscula porque
+  el catálogo `es_CO` lo devuelve capitalizado ("Agosto").
+- **Enlace desde el sitio:** bloque `#descargar` en `certificado-y-ventas.html`, hecho solo con clases
+  existentes (`info-card`, `btn btn--primary`) para no tocar `styles.css` ni subir el `?v=`. Apunta a
+  `https://certificados.bomberosrestrepo.org/`, que **aún no resuelve**.
+- **Verificado:** 25 pruebas automáticas (`manage.py test`), `check --deploy` limpio y recorrido real en
+  navegador (login → panel → descarga) en 1280 px y 390 px, sin scroll horizontal.
+
+---
+
 ## 9. Pendientes / a confirmar con la entidad
 
 **Contenido**
@@ -260,6 +287,7 @@ Se retira con `python scripts/noindex_temporal.py quitar` + devolver `Allow: /` 
 
 **Técnico**
 - **Comprar `bomberosrestrepo.org` y apuntarlo en Railway** (README §Dominio propio). Al hacerlo, retirar el bloqueo de indexación temporal — mientras siga puesto, el sitio no aparece en Google.
+- **Desplegar `portal/` y conectar `certificados.bomberosrestrepo.org`**: hasta entonces el botón «Entrar al portal de certificados» de `certificado-y-ventas.html` no lleva a ninguna parte. Requiere volumen en `/data` y respaldo periódico (ver `portal/README.md`).
 - Backend real de formularios (hoy van a WhatsApp, no queda registro en BD).
 - CSP estricta con nonces.
 - Revisión legal de `politica-de-datos.html` (es texto modelo).

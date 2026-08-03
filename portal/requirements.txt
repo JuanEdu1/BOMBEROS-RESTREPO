@@ -1,0 +1,7 @@
+# Portal de certificados — Bomberos Voluntarios de Restrepo
+Django>=5.2,<5.3
+gunicorn>=23.0,<24
+whitenoise>=6.9,<7
+dj-database-url>=3.0,<4
+psycopg[binary]>=3.2,<4
+python-dotenv>=1.1,<2

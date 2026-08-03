@@ -17,8 +17,12 @@ env/
 ENV/
 db.sqlite3
 db.sqlite3-journal
+*.sqlite3
 media/
 staticfiles/
+
+# --- Datos del portal de certificados (base local + PDF subidos) ---
+portal/.data/
 
 # --- Salidas generadas por scripts ---
 cloudinary-urls.json

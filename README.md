@@ -3,6 +3,8 @@
 Sitio del **Cuerpo de Bomberos Voluntarios de Restrepo (Meta, Colombia)**.
 Fase actual: **landing page** estática en [`web/`](web/) (HTML/CSS/JS, sin build), pensada para portarse a Django (ver [`PLAN-DE-ACCION.md`](PLAN-DE-ACCION.md) y [`CONTEXTO-DESARROLLO.md`](CONTEXTO-DESARROLLO.md)).
 
+Además hay un **portal de certificados** en [`portal/`](portal/) (Django): el personal administrativo crea la cuenta de cada establecimiento y le sube su certificado de seguridad humana, y el establecimiento entra con su NIT o cédula a descargarlo. Es un servicio aparte, con su propio despliegue — ver [`portal/README.md`](portal/README.md).
+
 La media pesada (fotos y videos) se aloja en **Cloudinary**, no en el repositorio.
 
 ## Estructura
@@ -15,9 +17,12 @@ web/                 Sitio estático (lo que se publica)
   404.html
   assets/css|js
   robots.txt · sitemap.xml
+portal/              Portal de certificados (Django, servicio aparte)
+  config · cuentas · certificados · templates · static
+  Dockerfile · railway.json
 scripts/             Subida de media a Cloudinary
 design/              Visualizador de paleta
-Dockerfile · Caddyfile · railway.json   Despliegue
+Dockerfile · Caddyfile · railway.json   Despliegue del sitio estático
 ```
 
 ## Desarrollo local

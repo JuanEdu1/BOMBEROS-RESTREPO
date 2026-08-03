@@ -1,0 +1,162 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Bomberos Restrepo{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">Bomberos Restrepo · Certificados</a>
+</div>
+{% endblock %}
+
+{% block extrahead %}{{ block.super }}
+<style>
+  /* Colores de marca sobre las variables del admin de Django.
+     Se replica su misma estructura de temas (claro / auto / oscuro): si se
+     redefiniera :root a secas, el tema oscuro heredaría los colores claros y
+     los enlaces navy quedarían ilegibles sobre fondo oscuro. */
+
+  html[data-theme="light"], :root {
+    --primary: #1B2A4A;
+    --secondary: #1B2A4A;
+    --accent: #F2A900;
+    --primary-fg: #FFFFFF;
+
+    --header-color: #FFFFFF;
+    --header-branding-color: #F2A900;
+    --header-bg: #1B2A4A;
+    --header-link-color: #FFFFFF;
+
+    --breadcrumbs-fg: #E9ECF2;
+    --breadcrumbs-link-fg: #FFFFFF;
+    --breadcrumbs-bg: #142038;
+
+    --link-fg: #1B2A4A;
+    --link-hover-color: #B00D12;
+    --link-selected-fg: #B00D12;
+
+    --button-bg: #1B2A4A;
+    --button-hover-bg: #142038;
+    --default-button-bg: #E71118;
+    --default-button-hover-bg: #B00D12;
+    --object-tools-bg: #E71118;
+    --object-tools-hover-bg: #B00D12;
+
+    --selected-row: #FDF1D6;
+    --marca-foco: #1B2A4A;
+
+    --estado-vigente: #1F5A2E;
+    --estado-por-vencer: #7A5300;
+    --estado-vencido: #B00020;
+    --estado-neutro: #4A4F55;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root, html[data-theme="auto"] {
+      --primary: #2C4270;
+      --secondary: #1B2A4A;
+      --accent: #F2A900;
+
+      --header-color: #FFFFFF;
+      --header-branding-color: #F2A900;
+      --header-bg: #142038;
+      --header-link-color: #FFFFFF;
+
+      --breadcrumbs-fg: #C9CDD4;
+      --breadcrumbs-link-fg: #FFFFFF;
+      --breadcrumbs-bg: #0F1829;
+
+      --link-fg: #9DB8FF;
+      --link-hover-color: #FF9DA1;
+      --link-selected-fg: #FFD37A;
+
+      --button-bg: #2C4270;
+      --button-hover-bg: #3A5590;
+      --default-button-bg: #E71118;
+      --default-button-hover-bg: #FF3A40;
+      --object-tools-bg: #E71118;
+      --object-tools-hover-bg: #FF3A40;
+
+      --selected-row: #3A3016;
+      --marca-foco: #F2A900;
+
+      --estado-vigente: #7BD69A;
+      --estado-por-vencer: #F2C14E;
+      --estado-vencido: #FF9DA1;
+      --estado-neutro: #B0B6BE;
+    }
+  }
+
+  html[data-theme="dark"] {
+    --primary: #2C4270;
+    --secondary: #1B2A4A;
+    --accent: #F2A900;
+
+    --header-color: #FFFFFF;
+    --header-branding-color: #F2A900;
+    --header-bg: #142038;
+    --header-link-color: #FFFFFF;
+
+    --breadcrumbs-fg: #C9CDD4;
+    --breadcrumbs-link-fg: #FFFFFF;
+    --breadcrumbs-bg: #0F1829;
+
+    --link-fg: #9DB8FF;
+    --link-hover-color: #FF9DA1;
+    --link-selected-fg: #FFD37A;
+
+    --button-bg: #2C4270;
+    --button-hover-bg: #3A5590;
+    --default-button-bg: #E71118;
+    --default-button-hover-bg: #FF3A40;
+    --object-tools-bg: #E71118;
+    --object-tools-hover-bg: #FF3A40;
+
+    --selected-row: #3A3016;
+    --marca-foco: #F2A900;
+
+    --estado-vigente: #7BD69A;
+    --estado-por-vencer: #F2C14E;
+    --estado-vencido: #FF9DA1;
+    --estado-neutro: #B0B6BE;
+  }
+
+  /* Estado de vigencia del certificado: punto + texto, con color legible en
+     los dos temas. El punto es decorativo; el texto es el que informa. */
+  .estado { font-weight: 600; white-space: nowrap; }
+  .estado--vigente { color: var(--estado-vigente); }
+  .estado--por_vencer { color: var(--estado-por-vencer); }
+  .estado--vencido,
+  .estado--falta { color: var(--estado-vencido); }
+  .estado--sin_fecha { color: var(--estado-neutro); }
+
+  /* El aviso con las credenciales debe leerse de un vistazo: se fija en claro
+     en los dos temas, porque es lo único que hay que copiar antes de salir. */
+  ul.messagelist li.warning {
+    background-image: none;
+    background-color: #FDF1D6;
+    color: #1A1A1A;
+    border-left: 5px solid #F2A900;
+    padding: 12px 16px;
+    line-height: 1.7;
+  }
+  ul.messagelist li.warning a { color: #7A0016; }
+  ul.messagelist li.warning code {
+    background: #FFFFFF;
+    color: #1A1A1A;
+    border: 1px solid #D9DCE0;
+    border-radius: 4px;
+    padding: 2px 6px;
+    user-select: all;
+  }
+
+  /* Foco visible con paridad en ambos temas. */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--marca-foco);
+    outline-offset: 2px;
+  }
+</style>
+{% endblock %}

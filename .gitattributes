@@ -1,0 +1,5 @@
+# El repositorio se trabaja en Windows (autocrlf), pero estos archivos los lee
+# Linux dentro del contenedor. Con CRLF, la continuacion de linea "\" del
+# Dockerfile y el shebang de un script pueden fallar en el build o al arrancar.
+Dockerfile      text eol=lf
+*.sh            text eol=lf

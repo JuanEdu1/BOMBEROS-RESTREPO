@@ -1,0 +1,12 @@
+{# Campo de formulario accesible: etiqueta, ayuda y errores enlazados. #}
+<div class="campo{% if campo.errors %} campo--error{% endif %}">
+  <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} <span class="campo__obligatorio" title="Obligatorio">*</span>{% endif %}</label>
+  {{ campo }}
+  {% if campo.help_text %}<p class="campo__ayuda" id="{{ campo.auto_id }}_helptext">{{ campo.help_text }}</p>{% endif %}
+  {% for error in campo.errors %}
+  <p class="campo__error">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>{{ error }}</span>
+  </p>
+  {% endfor %}
+</div>

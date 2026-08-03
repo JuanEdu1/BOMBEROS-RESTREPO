@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load formato %}
+
+{% block title %}Mis certificados{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-panel">
+  <span class="kicker">Establecimiento</span>
+  <h1>{{ user.nombre_visible }}</h1>
+  <p class="lead">
+    Documento {{ user.documento }}{% if user.direccion %} · {{ user.direccion }}{% endif %}
+  </p>
+</div>
+
+{% if user.debe_cambiar_password %}
+<div class="aviso aviso--warning">
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <span>
+    Está usando la contraseña que le entregó la estación.
+    <a href="{% url 'portal:password' %}">Cámbiela por una suya</a> para que solo usted pueda entrar.
+  </span>
+</div>
+{% endif %}
+
+{% if vigente %}
+<section class="tarjeta tarjeta--destacada" aria-labelledby="vigente-titulo">
+  <div class="tarjeta__cabecera">
+    <div>
+      <span class="etiqueta etiqueta--{{ vigente.estado }}">{{ vigente.estado_texto }}</span>
+      <h2 id="vigente-titulo">Certificado de seguridad humana</h2>
+    </div>
+    <svg class="tarjeta__icono" aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+  </div>
+
+  <dl class="datos">
+    {% if vigente.numero %}<div><dt>Número</dt><dd>{{ vigente.numero }}</dd></div>{% endif %}
+    <div><dt>Expedido</dt><dd>{{ vigente.fecha_expedicion|fecha_larga }}</dd></div>
+    <div>
+      <dt>Vence</dt>
+      <dd>
+        {% if vigente.fecha_vencimiento %}{{ vigente.fecha_vencimiento|fecha_larga }}
+          {% if vigente.dias_restantes <= 30 %}<br /><small>Quedan {{ vigente.dias_restantes }} día{{ vigente.dias_restantes|pluralize }}</small>{% endif %}
+        {% else %}Sin fecha registrada{% endif %}
+      </dd>
+    </div>
+    <div><dt>Archivo</dt><dd>{{ vigente.extension|upper }} · {{ vigente.tamano_legible }}</dd></div>
+  </dl>
+
+  {% if vigente.observaciones %}<p class="observaciones">{{ vigente.observaciones|linebreaksbr }}</p>{% endif %}
+
+  <a class="boton boton--primario boton--lg" href="{% url 'portal:descargar' vigente.pk %}">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Descargar el certificado
+  </a>
+</section>
+{% elif certificados %}
+<section class="tarjeta tarjeta--alerta" aria-labelledby="vencido-titulo">
+  <h2 id="vencido-titulo">Su certificado está vencido</h2>
+  <p>
+    El último certificado venció el {{ certificados.0.fecha_vencimiento|fecha_larga }}.
+    Puede descargarlo abajo, pero para renovarlo debe solicitar una nueva visita
+    de inspección.
+  </p>
+  <a class="boton boton--primario" href="{{ entidad.whatsapp }}?text=Hola%2C%20quiero%20renovar%20el%20certificado%20de%20seguridad%20humana%20de%20mi%20establecimiento." target="_blank" rel="noopener">
+    Solicitar la renovación por WhatsApp
+  </a>
+</section>
+{% else %}
+<section class="tarjeta tarjeta--alerta" aria-labelledby="vacio-titulo">
+  <h2 id="vacio-titulo">Todavía no hay un certificado cargado</h2>
+  <p>
+    Su cuenta está creada, pero el Cuerpo de Bomberos aún no ha subido el
+    documento. Si ya recibió la visita de inspección, escríbanos y lo verificamos.
+  </p>
+  <p class="lista-contacto">
+    <a href="{{ entidad.whatsapp }}" target="_blank" rel="noopener">WhatsApp {{ entidad.telefono }}</a>
+    <a href="mailto:{{ entidad.correo }}">{{ entidad.correo }}</a>
+  </p>
+</section>
+{% endif %}
+
+{% if historial %}
+<section class="seccion" aria-labelledby="historial-titulo">
+  <h2 id="historial-titulo">Historial</h2>
+  <p class="lead">Certificados anteriores de este establecimiento.</p>
+
+  <ul class="historial">
+    {% for certificado in historial %}
+    <li class="historial__item">
+      <div>
+        <span class="etiqueta etiqueta--{{ certificado.estado }}">{{ certificado.estado_texto }}</span>
+        <p class="historial__titulo">
+          Expedido el {{ certificado.fecha_expedicion|date:"d/m/Y" }}
+          {% if certificado.numero %}· Nº {{ certificado.numero }}{% endif %}
+        </p>
+        <p class="historial__meta">
+          {% if certificado.fecha_vencimiento %}Vigencia hasta {{ certificado.fecha_vencimiento|date:"d/m/Y" }} · {% endif %}
+          {{ certificado.extension|upper }} · {{ certificado.tamano_legible }}
+        </p>
+      </div>
+      <a class="boton boton--secundario" href="{% url 'portal:descargar' certificado.pk %}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
