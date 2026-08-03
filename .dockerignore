@@ -5,6 +5,7 @@
 .env.*
 !.env.example
 Contenido/
+Conten_nuevo/
 scripts/
 design/
 cloudinary-urls.json

@@ -25,6 +25,7 @@ cloudinary-urls.json
 
 # --- Media local pesada (se aloja en Cloudinary, no en el repo) ---
 Contenido/
+Conten_nuevo/
 
 # --- Sistema operativo / editor ---
 Thumbs.db

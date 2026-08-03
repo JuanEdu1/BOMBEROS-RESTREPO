@@ -204,6 +204,9 @@ def main() -> None:
         except (json.JSONDecodeError, KeyError):
             pass
     for r in resultados:
+        # Un intento fallido no debe pisar una URL buena obtenida antes.
+        if "error" in r and r["archivo"] in previos:
+            continue
         previos[r["archivo"]] = r
     salida = sorted(previos.values(), key=lambda x: x["archivo"])
 
