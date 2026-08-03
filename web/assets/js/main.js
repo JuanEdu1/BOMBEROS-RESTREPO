@@ -1,29 +1,58 @@
 /* ============================================================
    Bomberos Restrepo — interacción (vanilla, sin dependencias)
-   Navbar scroll · menú móvil accesible · contadores · reveal · video · scrollspy
+   Navbar scroll · menú móvil accesible · contadores · reveal · video · formularios
+   Cada bloque va en su propio try/catch: un fallo aislado no puede dejar
+   el contenido .reveal invisible ni romper el resto de la página.
    ============================================================ */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Debe coincidir con el breakpoint del nav en styles.css */
+  var MOBILE_NAV = '(max-width: 1279px)';
 
-  /* ---------- Año en el footer ---------- */
-  var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  function run(name, fn) {
+    try { fn(); } catch (err) {
+      if (window.console && console.error) console.error('[main.js] ' + name, err);
+    }
+  }
+
+  /* ---------- Año y años de servicio ---------- */
+  run('fechas', function () {
+    var now = new Date();
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(now.getFullYear());
+
+    // Cifras que envejecen solas: el HTML trae el valor de respaldo.
+    var since = document.querySelectorAll('[data-years-since]');
+    Array.prototype.forEach.call(since, function (el) {
+      var from = parseInt(el.getAttribute('data-years-since'), 10);
+      if (isNaN(from)) return;
+      var years = String(now.getFullYear() - from);
+      // En un contador, el valor vive en data-count; el texto lo pinta la animación.
+      if (el.hasAttribute('data-count')) el.setAttribute('data-count', years);
+      el.textContent = years + (el.getAttribute('data-suffix') || '');
+    });
+  });
 
   /* ---------- Medir la barra fija (emergencia + navbar) para offset de anclas ---------- */
-  var topbar = document.getElementById('topbar');
-  function measureTopbar() {
+  run('topbar', function () {
+    var topbar = document.getElementById('topbar');
     if (!topbar) return;
-    document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
-  }
-  measureTopbar();
-  window.addEventListener('load', measureTopbar);
-  window.addEventListener('resize', measureTopbar, { passive: true });
+    function measure() {
+      document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+    }
+    measure();
+    window.addEventListener('load', measure);
+    window.addEventListener('resize', measure, { passive: true });
+    // El swap de fuentes cambia la altura sin disparar resize
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure).catch(function () {});
+  });
 
   /* ---------- Navbar: sombra al hacer scroll (passive + rAF) ---------- */
-  var header = document.getElementById('site-header');
-  if (header) {
+  run('navbar-scroll', function () {
+    var header = document.getElementById('site-header');
+    if (!header) return;
     var ticking = false;
     var onScroll = function () {
       if (ticking) return;
@@ -35,59 +64,65 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-  }
+  });
 
   /* ---------- Menú móvil accesible ---------- */
-  var nav = document.querySelector('.nav');
-  var toggle = document.getElementById('navToggle');
-  var menu = document.getElementById('navMenu');
-  var closeBtn = document.getElementById('navClose');
-  var scrim = document.getElementById('navScrim');
-  var lastFocused = null;
+  run('menu', function () {
+    var nav = document.querySelector('.nav');
+    var toggle = document.getElementById('navToggle');
+    var menu = document.getElementById('navMenu');
+    var closeBtn = document.getElementById('navClose');
+    var scrim = document.getElementById('navScrim');
+    var lastFocused = null;
+    var scrimTimer = null;
+    if (!nav || !toggle || !menu) return;
 
-  function setMenu(open) {
-    if (!nav || !toggle) return;
-    nav.setAttribute('data-open', open ? 'true' : 'false');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
-    if (scrim) {
-      if (open) { scrim.hidden = false; requestAnimationFrame(function () { scrim.classList.add('is-visible'); }); }
-      else { scrim.classList.remove('is-visible'); setTimeout(function () { scrim.hidden = true; }, 220); }
+    var isOverlay = function () { return window.matchMedia(MOBILE_NAV).matches; };
+    var isOpen = function () { return nav.getAttribute('data-open') === 'true'; };
+
+    function setMenu(open) {
+      var overlay = isOverlay();
+      nav.setAttribute('data-open', open ? 'true' : 'false');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+
+      if (scrim) {
+        window.clearTimeout(scrimTimer);
+        if (open) {
+          scrim.hidden = false;
+          requestAnimationFrame(function () { scrim.classList.add('is-visible'); });
+        } else {
+          scrim.classList.remove('is-visible');
+          scrimTimer = window.setTimeout(function () { scrim.hidden = true; }, 220);
+        }
+      }
+
+      document.body.style.overflow = (open && overlay) ? 'hidden' : '';
+
+      if (open) {
+        lastFocused = document.activeElement;
+        var first = menu.querySelector('a, button');
+        if (first && overlay) first.focus();
+      } else if (overlay && lastFocused && lastFocused.focus) {
+        lastFocused.focus();
+        lastFocused = null;
+      }
     }
-    // Bloquear scroll de fondo solo en móvil (cuando el menú es overlay)
-    var isOverlay = window.matchMedia('(max-width: 1079px)').matches;
-    document.body.style.overflow = (open && isOverlay) ? 'hidden' : '';
 
-    if (open) {
-      lastFocused = document.activeElement;
-      var first = menu && menu.querySelector('a, button');
-      if (first && isOverlay) first.focus();
-    } else if (lastFocused && lastFocused.focus) {
-      lastFocused.focus();
-    }
-  }
+    toggle.addEventListener('click', function () { setMenu(!isOpen()); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false); });
+    if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
 
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      setMenu(nav.getAttribute('data-open') !== 'true');
-    });
-  }
-  if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false); });
-  if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
-
-  // Cerrar al activar un enlace del menú
-  if (menu) {
+    // Cerrar al activar un enlace del panel (solo cuando es overlay)
     menu.addEventListener('click', function (e) {
-      var link = e.target.closest('a');
-      if (link) setMenu(false);
+      if (e.target.closest('a') && isOverlay()) setMenu(false);
     });
-  }
 
-  // Esc cierra; foco atrapado dentro del menú abierto en móvil
-  document.addEventListener('keydown', function (e) {
-    if (nav && nav.getAttribute('data-open') === 'true') {
+    // Esc cierra; foco atrapado dentro del panel abierto en móvil
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
       if (e.key === 'Escape') { setMenu(false); return; }
-      if (e.key === 'Tab' && window.matchMedia('(max-width: 1079px)').matches) {
+      if (e.key === 'Tab' && isOverlay()) {
         var focusables = menu.querySelectorAll('a[href], button:not([disabled])');
         if (!focusables.length) return;
         var firstEl = focusables[0];
@@ -95,143 +130,157 @@
         if (e.shiftKey && document.activeElement === firstEl) { e.preventDefault(); lastEl.focus(); }
         else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); firstEl.focus(); }
       }
-    }
-  });
+    });
 
-  // Reset al pasar a desktop
-  window.addEventListener('resize', function () {
-    if (window.matchMedia('(min-width: 1080px)').matches && nav && nav.getAttribute('data-open') === 'true') {
-      setMenu(false);
-    }
+    // Reset al pasar a desktop
+    var mq = window.matchMedia(MOBILE_NAV);
+    var onChange = function (e) { if (!e.matches && isOpen()) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
   });
 
   /* ---------- Reveal on scroll ---------- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  } else {
+  run('reveal', function () {
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!reveals.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
     var revObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var delay = parseInt(entry.target.getAttribute('data-reveal-delay') || '0', 10);
-          var el = entry.target;
-          setTimeout(function () { el.classList.add('is-visible'); }, delay);
-          obs.unobserve(el);
-        }
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+        setTimeout(function () { el.classList.add('is-visible'); }, delay);
+        obs.unobserve(el);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     reveals.forEach(function (el) { revObserver.observe(el); });
-  }
+  });
 
   /* ---------- Contadores ---------- */
-  var counters = Array.prototype.slice.call(document.querySelectorAll('.stat__num[data-count]'));
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    var plain = el.getAttribute('data-plain') === 'true';
-    if (reduceMotion || plain || isNaN(target)) { el.textContent = target + suffix; return; }
-    var start = null;
-    var dur = 1100;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
-      el.textContent = Math.round(eased * target) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = target + suffix;
+  run('contadores', function () {
+    var counters = Array.prototype.slice.call(document.querySelectorAll('.stat__num[data-count]'));
+    if (!counters.length) return;
+
+    function animateCount(el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var plain = el.getAttribute('data-plain') === 'true';
+      if (isNaN(target)) return;                       // deja el valor real del HTML
+      if (reduceMotion || plain) { el.textContent = target + suffix; return; }
+
+      // El 0 se escribe al arrancar la animación, nunca antes: si el observer
+      // no llegara a disparar, el visitante sigue viendo la cifra real.
+      el.textContent = '0' + suffix;
+      var start = null;
+      var dur = 1100;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+        el.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(step);
     }
-    requestAnimationFrame(step);
-  }
-  if (counters.length) {
+
     if (!('IntersectionObserver' in window)) {
-      counters.forEach(function (el) { el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || ''); });
-    } else {
-      var countObserver = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { animateCount(entry.target); obs.unobserve(entry.target); }
-        });
-      }, { threshold: 0.6 });
       counters.forEach(function (el) {
-        // Cifra real en el HTML (mejora progresiva); con JS se anima desde 0.
-        if (!reduceMotion && el.getAttribute('data-plain') !== 'true') {
-          el.textContent = '0' + (el.getAttribute('data-suffix') || '');
-        }
-        countObserver.observe(el);
+        el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');
       });
+      return;
     }
-  }
+    var countObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animateCount(entry.target); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { countObserver.observe(el); });
+  });
 
   /* ---------- Video click-to-play ---------- */
-  var videoWrap = document.getElementById('video');
-  if (videoWrap) {
+  run('video', function () {
+    var videoWrap = document.getElementById('video');
+    if (!videoWrap) return;
     var videoEl = videoWrap.querySelector('.video__el');
     var playBtn = document.getElementById('videoPlay');
-    var caption = videoWrap.querySelector('.video__caption');
-    function startVideo() {
-      if (!videoEl) return;
-      videoEl.play();
-      if (playBtn) playBtn.classList.add('is-hidden');
-      if (caption) caption.classList.add('is-hidden');
-    }
-    if (playBtn) playBtn.addEventListener('click', startVideo);
-    if (videoEl) {
-      videoEl.addEventListener('play', function () {
-        if (playBtn) playBtn.classList.add('is-hidden');
-        if (caption) caption.classList.add('is-hidden');
-      });
-      videoEl.addEventListener('pause', function () {
-        if (playBtn) playBtn.classList.remove('is-hidden');
-        if (caption) caption.classList.remove('is-hidden');
+    if (!videoEl) return;
+
+    var showPlay = function (show) {
+      if (playBtn) playBtn.classList.toggle('is-hidden', !show);
+    };
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        // El botón se oculta en el evento 'play', no antes: si la reproducción
+        // se bloquea, el control sigue visible.
+        var p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(function () { showPlay(true); });
       });
     }
-  }
-
-  /* ---------- Scrollspy: enlace activo según sección visible ---------- */
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
-  var sections = navLinks
-    .map(function (l) { var id = l.getAttribute('href'); return id && id.charAt(0) === '#' ? document.querySelector(id) : null; })
-    .filter(Boolean);
-
-  if (sections.length && 'IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = '#' + entry.target.id;
-          navLinks.forEach(function (l) {
-            if (l.getAttribute('href') === id) l.setAttribute('aria-current', 'page');
-            else l.removeAttribute('aria-current');
-          });
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    sections.forEach(function (s) { spy.observe(s); });
-  }
+    videoEl.addEventListener('play', function () { showPlay(false); });
+    videoEl.addEventListener('pause', function () { showPlay(true); });
+    videoEl.addEventListener('ended', function () { showPlay(true); });
+  });
 
   /* ---------- Formularios → WhatsApp (sin backend en Fase 1) ---------- */
-  var waForms = Array.prototype.slice.call(document.querySelectorAll('form[data-whatsapp]'));
-  waForms.forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
-      var phone = form.getAttribute('data-whatsapp');
-      var asunto = form.getAttribute('data-asunto') || 'Mensaje desde la web';
-      var lines = [asunto, ''];
-      var fields = form.querySelectorAll('input, select, textarea');
-      Array.prototype.forEach.call(fields, function (f) {
-        if (f.type === 'checkbox' || f.type === 'hidden' || !f.value) return;
-        var labelEl = f.id ? form.querySelector('label[for="' + f.id + '"]') : null;
-        var label = labelEl ? labelEl.textContent.replace(/\*/g, '').trim() : (f.name || 'Campo');
-        lines.push(label + ': ' + f.value);
+  run('formularios', function () {
+    var waForms = Array.prototype.slice.call(document.querySelectorAll('form[data-whatsapp]'));
+    var MAX_LEN = 1500; // margen seguro para la URL de wa.me
+
+    waForms.forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var phone = form.getAttribute('data-whatsapp');
+        var asunto = form.getAttribute('data-asunto') || 'Mensaje desde la web';
+        var lines = [asunto, ''];
+
+        var fields = form.querySelectorAll('input, select, textarea');
+        Array.prototype.forEach.call(fields, function (f) {
+          if (f.type === 'hidden' || !f.name) return;
+          if (f.type === 'radio' && !f.checked) return;
+
+          var labelEl = null;
+          if (f.id) {
+            var sel = window.CSS && CSS.escape ? CSS.escape(f.id) : f.id;
+            labelEl = form.querySelector('label[for="' + sel + '"]');
+          }
+          // El texto del label trae los saltos de línea y la sangría del HTML
+          var label = labelEl
+            ? labelEl.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim()
+            : (f.name || 'Campo');
+
+          if (f.type === 'checkbox') {
+            // El consentimiento debe quedar registrado en el mensaje (Ley 1581/2012)
+            if (f.checked) lines.push(label.replace(/\.$/, '') + ': Sí');
+            return;
+          }
+          if (!f.value) return;
+          lines.push(label + ': ' + f.value);
+        });
+
+        var texto = lines.join('\n');
+        if (texto.length > MAX_LEN) texto = texto.slice(0, MAX_LEN) + '…';
+        var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(texto);
+
+        var win = window.open(url, '_blank', 'noopener');
+        if (!win) {
+          // Pop-up bloqueado: navegar en la misma pestaña en vez de fingir el envío
+          window.location.href = url;
+          return;
+        }
+
+        var success = document.getElementById(form.getAttribute('data-success') || '');
+        if (success) {
+          form.classList.add('is-sent');
+          success.classList.add('is-visible');
+          success.setAttribute('tabindex', '-1');
+          success.focus();
+        }
       });
-      var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(url, '_blank', 'noopener');
-      var success = document.getElementById(form.getAttribute('data-success') || '');
-      if (success) {
-        form.classList.add('is-sent');
-        success.classList.add('is-visible');
-        success.setAttribute('tabindex', '-1');
-        success.focus();
-      }
     });
   });
 })();
