@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#E71118" />
 
   <!-- SEO -->
-  <title>Bomberos Voluntarios de Restrepo (Meta) — Al servicio de la comunidad</title>
-  <meta name="description" content="Cuerpo de Bomberos Voluntarios de Restrepo, Meta. Sin ánimo de lucro, al servicio de la comunidad desde 2003. Conoce nuestros servicios, hazte voluntario y apóyanos. Emergencias 119 · 123." />
+  <title>Bomberos Voluntarios de Restrepo, Meta | Emergencias 119</title>
+  <meta name="description" content="Cuerpo de Bomberos Voluntarios de Restrepo (Meta), sin ánimo de lucro desde 2003. Servicios, prevención, voluntariado y certificados. Emergencias 119 · 123." />
   <link rel="canonical" href="https://bomberosrestrepo.org/" />
 
   <!-- Open Graph / Twitter -->
@@ -22,6 +22,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas." />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal" />
   <meta name="twitter:image:alt" content="Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas." />
 
   <!-- Favicon (logo Cloudinary; pendiente versión SVG oficial) -->
@@ -29,19 +30,25 @@
   <link rel="apple-touch-icon" href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_180,h_180,c_fit,b_white/v1/bomberos-restrepo/loogo-bomberos-sin-fondo" />
 
   <!-- Fuentes (prototipo: Google Fonts no bloqueante; producción: auto-alojar en /static/fonts/) -->
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
-  <!-- Preload del hero (LCP) -->
+  <!-- Preload del hero (LCP). imagesrcset/imagesizes deben replicar los del <img>,
+       si no el navegador elige otra variante del srcset y la descarga dos veces. -->
   <link rel="preload" as="image" fetchpriority="high"
-    href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1600/v1/bomberos-restrepo/foto-grupal" />
+    href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1280/v1/bomberos-restrepo/foto-grupal"
+    imagesrcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_768/v1/bomberos-restrepo/foto-grupal 768w,
+                 https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1280/v1/bomberos-restrepo/foto-grupal 1280w,
+                 https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1920/v1/bomberos-restrepo/foto-grupal 1920w"
+    imagesizes="100vw" />
 
   <!-- Marca JS activo antes de pintar (gobierna el estado inicial de .reveal) -->
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
 
   <!-- JSON-LD: Organización + Negocio local -->
   <script type="application/ld+json">
@@ -49,17 +56,20 @@
     "@context": "https://schema.org",
     "@type": ["NGO", "FireStation", "LocalBusiness"],
     "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+    "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
     "alternateName": "Bomberos Restrepo Meta",
+    "taxID": "822006554-8",
     "url": "https://bomberosrestrepo.org/",
     "logo": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_512/v1/bomberos-restrepo/logo-bomberos",
     "image": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/foto-grupal",
     "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde 2003. Atención de emergencias, prevención y acompañamiento comunitario.",
     "slogan": "Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás",
     "foundingDate": "2003",
-    "telephone": "+573103118280",
+    "telephone": "+573103997890",
+    "email": "bomberosrestrepo@hotmail.es",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Cl. 10 #250 a 2-56",
+      "streetAddress": "Calle 10 #2A, barrio La Plazuela",
       "addressLocality": "Restrepo",
       "addressRegion": "Meta",
       "addressCountry": "CO"
@@ -101,9 +111,9 @@
           <strong>123</strong> <span class="u-hide-mobile">Emergencias</span>
         </a>
         <span class="emergency-bar__sep" aria-hidden="true">·</span>
-        <a class="emergency-bar__line emergency-bar__line--phone" href="tel:+573103118280" aria-label="Llamar a la estación, 310 311 8280">
+        <a class="emergency-bar__line emergency-bar__line--phone" href="tel:+573103997890" aria-label="Llamar a la estación, 310 399 7890">
           <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-          <span class="u-hide-mobile">Estación </span><strong>310 311 8280</strong>
+          <span class="u-hide-mobile">Estación </span><strong>310 399 7890</strong>
         </a>
       </div>
     </div>
@@ -124,7 +134,6 @@
         <nav class="nav" aria-label="Navegación principal">
           <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú de navegación">
             <svg class="nav__toggle-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            <svg class="nav__toggle-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
 
           <div class="nav__menu" id="navMenu">
@@ -135,6 +144,7 @@
               <li><a class="nav__link" href="index.html" aria-current="page">Inicio</a></li>
               <li><a class="nav__link" href="quienes-somos.html">Quiénes somos</a></li>
               <li><a class="nav__link" href="servicios.html">Servicios</a></li>
+              <li><a class="nav__link" href="certificado-y-ventas.html">Certificados</a></li>
               <li><a class="nav__link" href="prevencion.html">Prevención</a></li>
               <li><a class="nav__link" href="comunidad.html">Comunidad</a></li>
               <li><a class="nav__link" href="contacto.html">Contacto</a></li>
@@ -142,6 +152,13 @@
             <a class="btn btn--primary nav__cta" href="voluntariado.html">
               <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
             Ser voluntario</a>
+            <div class="nav__emergency">
+              <p class="nav__emergency-title">Emergencias 24/7</p>
+              <a href="tel:119" aria-label="Llamar a Bomberos, línea de emergencia 119">
+                <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><strong>119</strong> Bomberos</a>
+              <a href="tel:123" aria-label="Llamar a la línea única de emergencias 123">
+                <strong>123</strong> Línea única de emergencias</a>
+            </div>
           </div>
         </nav>
       </div>
@@ -155,13 +172,13 @@
     <section class="hero" id="inicio">
       <div class="hero__media">
         <img class="hero__img"
-          src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1600/v1/bomberos-restrepo/foto-grupal"
+          src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1280/v1/bomberos-restrepo/foto-grupal"
           srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_768/v1/bomberos-restrepo/foto-grupal 768w,
                   https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1280/v1/bomberos-restrepo/foto-grupal 1280w,
                   https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1920/v1/bomberos-restrepo/foto-grupal 1920w"
           sizes="100vw"
           alt="Equipo de bomberos voluntarios de Restrepo en uniforme frente a la estación y sus máquinas."
-          width="1600" height="1067" fetchpriority="high" decoding="async" />
+          width="1600" height="1067" fetchpriority="high" />
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
       <div class="hero__chevrons" aria-hidden="true"></div>
@@ -195,7 +212,7 @@
           <span class="stat__label">Año de fundación</span>
         </div>
         <div class="stat reveal" data-reveal-delay="60">
-          <span class="stat__num" data-count="23" data-suffix="">23</span>
+          <span class="stat__num" data-count="23" data-suffix="" data-years-since="2003">23</span>
           <span class="stat__label">Años sirviendo a Restrepo</span>
         </div>
         <div class="stat reveal" data-reveal-delay="120">
@@ -216,7 +233,7 @@
           <p class="kicker">Qué hacemos</p>
           <h2>Servicios para proteger la vida y la comunidad</h2>
           <p class="section-heading__sub">Atendemos emergencias y trabajamos en la prevención del riesgo en el municipio de
-            Restrepo y sus alrededores. <span class="muted-note">(Listado en revisión con la entidad.)</span></p>
+            Restrepo y sus alrededores.</p>
         </header>
 
         <ul class="grid grid--services">
@@ -264,6 +281,16 @@
           </li>
         </ul>
 
+        <div class="services__foot services__foot--neutral reveal" style="margin-bottom:var(--space-5)">
+          <p class="services__foot-text">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            ¿Tu negocio necesita el <strong>certificado de seguridad humana</strong> o equipos de seguridad?
+          </p>
+          <a class="btn btn--secondary" href="certificado-y-ventas.html">Certificados y venta de equipos
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+
         <div class="services__foot reveal">
           <p class="services__foot-text">
             <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -289,7 +316,7 @@
               alt="Integrantes del cuerpo de bomberos voluntarios de Restrepo posando en la estación."
               width="800" height="600" loading="lazy" decoding="async" />
             <span class="framed__badge">
-              <strong>+23</strong> años
+              <strong>+<span data-years-since="2003">23</span></strong> años
               <small>al servicio de Restrepo</small>
             </span>
           </div>
@@ -335,10 +362,10 @@
             playsinline
             controls
             width="720" height="1280"
-            poster="https://res.cloudinary.com/dxpt1bcki/video/upload/q_auto,w_640,so_2/v1/bomberos-restrepo/campana-certificado-bomberil.jpg">
+            poster="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_640,so_2/v1/bomberos-restrepo/campana-certificado-bomberil.jpg">
             <source src="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto/v1/bomberos-restrepo/campana-certificado-bomberil.mp4" type="video/mp4" />
             Tu navegador no admite video HTML5. Puedes ver nuestro contenido en
-            <a href="https://www.facebook.com/bomberos.restrepometa">Facebook</a>.
+            <a href="https://www.facebook.com/bomberos.restrepometa" target="_blank" rel="noopener">Facebook</a>.
           </video>
           <button class="video__play" id="videoPlay" type="button" aria-label="Reproducir video del cuerpo de bomberos">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 6 4.5z"/></svg>
@@ -375,13 +402,13 @@
           <p class="kicker kicker--light">Súmate al equipo</p>
           <h2>Conviértete en bombero voluntario</h2>
           <p>No necesitas experiencia previa, sino vocación de servicio. Te formamos para responder a las
-            emergencias y proteger a la comunidad de Restrepo. <span class="muted-light">(Requisitos y proceso en confirmación con la entidad.)</span></p>
+            emergencias y proteger a la comunidad de Restrepo.</p>
         </div>
         <div class="cta-band__actions">
           <a class="btn btn--on-red btn--lg" href="voluntariado.html">
             <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg>
           Postularme ahora</a>
-          <p class="cta-band__note">o escríbenos al <a href="tel:+573103118280">310 311 8280</a></p>
+          <p class="cta-band__note">o escríbenos por WhatsApp al <a href="https://wa.me/573103997890" target="_blank" rel="noopener">310 399 7890</a></p>
         </div>
       </div>
     </section>
@@ -442,7 +469,7 @@
           <li class="card card--post reveal" data-reveal-delay="120">
             <a class="card__link" href="comunidad.html">
               <div class="card__media">
-                <img src="https://res.cloudinary.com/dxpt1bcki/video/upload/q_auto,w_640,ar_3:2,c_fill,so_4/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg"
+                <img src="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_640,ar_3:2,c_fill,so_4/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg"
                   alt="Actividad de inclusión del cuerpo de bomberos con personas con discapacidad de la comunidad."
                   width="600" height="400" loading="lazy" decoding="async" />
                 <span class="badge badge--comm">
@@ -505,7 +532,7 @@
           <p class="kicker">Apoya a tus bomberos</p>
           <h2>Tu apoyo mantiene el servicio en marcha</h2>
           <p>Tu aporte —en recursos, equipos o tiempo como voluntario— fortalece la capacidad de respuesta
-            del cuerpo de bomberos. <span class="muted-note">(Canales y datos de donación en confirmación.)</span></p>
+            del cuerpo de bomberos.</p>
         </div>
         <div class="cta-band__actions">
           <a class="btn btn--primary btn--lg" href="donaciones.html">
@@ -536,11 +563,11 @@
             <ul class="contact__list">
               <li>
                 <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                <div><span class="contact__label">Estación</span> Cl. 10 #250 a 2-56, Restrepo, Meta</div>
+                <div><span class="contact__label">Estación</span> Calle 10 #2A, barrio La Plazuela, Restrepo, Meta</div>
               </li>
               <li>
                 <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-                <div><span class="contact__label">Teléfono</span> <a href="tel:+573103118280">310 311 8280</a></div>
+                <div><span class="contact__label">Teléfono</span> <a href="tel:+573103997890">310 399 7890</a></div>
               </li>
               <li>
                 <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -564,7 +591,7 @@
             <iframe
               title="Mapa — Cuerpo de Bomberos Voluntarios de Restrepo, Meta"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7957.629815788822!2d-73.57105181045802!3d4.256225482157726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3fd380e5f66e4f%3A0xefad17445aad64b8!2sCuerpo%20De%20Bomberos%20Voluntarios%20De%20Restrepo!5e0!3m2!1sen!2sco!4v1782794023115!5m2!1sen!2sco"
-              width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              style="width:100%;height:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <p class="contact__map-note">Cuerpo de Bomberos Voluntarios de Restrepo, Meta.</p>
           </div>
         </div>
@@ -590,11 +617,12 @@
       </div>
 
       <nav class="site-footer__col" aria-label="Enlaces del sitio">
-        <h2 class="site-footer__title">Navegación</h2>
+        <h3 class="site-footer__title">Navegación</h3>
         <ul>
           <li><a href="index.html">Inicio</a></li>
           <li><a href="quienes-somos.html">Quiénes somos</a></li>
           <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="certificado-y-ventas.html">Certificados y ventas</a></li>
           <li><a href="prevencion.html">Prevención</a></li>
           <li><a href="comunidad.html">Comunidad</a></li>
           <li><a href="voluntariado.html">Ser voluntario</a></li>
@@ -603,16 +631,18 @@
       </nav>
 
       <div class="site-footer__col">
-        <h2 class="site-footer__title">Contacto</h2>
+        <h3 class="site-footer__title">Contacto</h3>
         <ul class="site-footer__contact">
-          <li>Cl. 10 #250 a 2-56<br>Restrepo, Meta</li>
-          <li><a href="tel:+573103118280">310 311 8280</a></li>
+          <li>Calle 10 #2A · Barrio La Plazuela<br>Restrepo, Meta</li>
+          <li><a href="tel:+573103997890">310 399 7890</a></li>
+          <li><a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></li>
           <li>Emergencias: <a href="tel:119">119</a> · <a href="tel:123">123</a></li>
+          <li><a href="politica-de-datos.html">Política de datos</a></li>
         </ul>
       </div>
 
       <div class="site-footer__col">
-        <h2 class="site-footer__title">Síguenos</h2>
+        <h3 class="site-footer__title">Síguenos</h3>
         <div class="site-footer__social">
           <a href="https://www.facebook.com/bomberos.restrepometa" aria-label="Facebook" rel="noopener" target="_blank">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
@@ -627,12 +657,12 @@
 
     <div class="site-footer__bar">
       <div class="container site-footer__bar-inner">
-        <p>© <span id="year">2026</span> Cuerpo de Bomberos Voluntarios de Restrepo, Meta.</p>
+        <p>© <span id="year">2026</span> Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8</p>
         <p class="site-footer__transparency">Entidad sin ánimo de lucro al servicio de la comunidad.</p>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>
