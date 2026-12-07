@@ -486,6 +486,7 @@ Qué hace el contenedor (`portal/Dockerfile`):
 | `SITIO_WEB` | La URL provisional del sitio, para que «Volver al sitio web» y el enlace a la política de datos funcionen mientras no haya dominio. Cambiarla al conectar `bomberosrestrepo.org`. |
 | Cuenta administrativa | Creada por `crear_admin` en el primer arranque, con contraseña **provisional** que hay que cambiar en el panel. El usuario y la contraseña no se escriben en el repositorio. `ADMIN_PASSWORD` ya se vació en Railway para que los redespliegues no la reinstalen. |
 | Respaldos | **No hay todavía.** Las copias programadas del volumen son una función del plan Pro de Railway. |
+| Datos de muestra | 2 cursos y 2 certificados de una persona ficticia (cédula 1.234.567.890), para la demo del 8 de diciembre de 2026. **Se borran después**: ver [`specs/002-certificado-bomberil/demo.md`](../specs/002-certificado-bomberil/demo.md). |
 
 El primer despliegue falló en el healthcheck: la petición llega con `Host: healthcheck.railway.app` y
 Django la rechazaba con 400. Se resolvió añadiendo ese host a `ALLOWED_HOSTS` (ver

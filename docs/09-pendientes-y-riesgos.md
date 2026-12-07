@@ -101,6 +101,7 @@ Ordenados por prioridad sugerida.
 | T19 | Portar el sitio a Django | Fase siguiente | Definir en `specs/`. |
 | T20 | Aplicar las respuestas de la reunión (PA-1 a PA-8) a la spec 002 y después al código | Alta (antes de publicar la consulta) | Ver la tabla de la spec 002 arriba. |
 | T21 | Construir la imagen Docker del portal con la consulta incluida | Media | No se pudo en el equipo de trabajo (Docker apagado); se simuló el arranque `migrate` → `clearsessions` → `crear_admin` sobre una carpeta de datos vacía. |
+| T22 | Que el borrado en lote de certificados (y el de una cuenta, en cascada) borre también el PDF del disco | Alta (son datos personales) | Hoy solo el borrado uno por uno lo hace. Tarea T-19 de la spec 002. |
 
 ## Riesgos
 

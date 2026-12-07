@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Fases 0 a 4 hechas el 6 de diciembre de 2026, con los supuestos del borrador; la documentación (T-11) se cerró el 7, tras traer `main`. Pendientes: confirmar las PA con la entidad y la fase 5 (P2). |
+| **Estado** | Fases 0 a 4 hechas el 6 de diciembre de 2026, con los supuestos del borrador; la documentación (T-11) se cerró el 7, tras traer `main`. El 7 de diciembre también se cerró el freno del panel (T-15) y se preparó la demo del 8 (T-16, guion en [demo.md](demo.md)). Pendientes: confirmar las PA con la entidad, limpiar la demo (T-18), el borrado en lote (T-19) y la fase 5 (P2). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `portal-certificados` |
 
@@ -17,6 +17,7 @@ T-00 → T-01 → T-02 ─┬→ T-03 ──────────────
                     └→ T-04 → T-05 → T-06 ───────┴→ T-07 → T-08a → T-09 → T-10 → T-11
                                                          T-08b (después de integrar la spec 001)
 P2:                                                      T-10 → T-12 → T-13 → T-14
+Tras la entrega:                                         T-15 · T-16 → T-17 → T-18 · T-19
 ```
 
 ---
@@ -183,6 +184,51 @@ P2:                                                      T-10 → T-12 → T-13 
     archivos.
   - Verificación: el personal puede seguir la guía sin ayuda.
 
+## Fase 6 · Después de la entrega (7 de diciembre de 2026)
+
+- [x] **T-15 · Freno de intentos en el login del panel** · P1 · riesgo R-8 del plan (R3 y T5 de `docs/09`)
+  - Archivos: `cuentas/forms.py` (`PanelLoginForm`), `cuentas/admin.py` (`admin.site.login_form`),
+    `cuentas/utils.py` (`obtener_ip`, que se mudó desde `certificados/views.py`), `bomberil/views.py`,
+    `cuentas/tests.py`.
+  - Pasos: el login de `/gestion/` usa el mismo contador `IntentoFallido` que el del portal (8 intentos
+    en 15 minutos por documento o IP, compartidos entre los dos). Entrar con la clave correcta de una
+    cuenta sin permiso de panel cuenta como intento fallido.
+  - Verificación: pruebas del bloqueo, del bloqueo por IP, del contador compartido y de la limpieza al
+    acertar; recorrido del portal desplegado.
+  - **Resultado:** 81 pruebas en verde (7 nuevas). Commit `64afdf8`, desplegado en Railway con éxito.
+    El script de verificación pasa 17 de 17 comprobaciones, incluida la entrada al panel. El bloqueo
+    no se probó en producción, porque dejaría sin panel 15 minutos a la conexión de la oficina; lo
+    cubren las pruebas. Se actualizaron `docs/04`, `08`, `09`, `10`, `docs/README.md` y
+    `portal/README.md` (cómo cambiar la contraseña propia y qué hacer si el panel bloquea).
+
+- [x] **T-16 · Preparar la demo para la entidad (8 de diciembre)** · P0 para la demo
+  - Archivos: [demo.md](demo.md) y los scripts de [demo/](demo/).
+  - Pasos: PDF de muestra con persona ficticia y marca «MUESTRA · SIN VALIDEZ»; dos cursos y dos
+    certificados cargados en el portal desplegado (cédula 1.234.567.890); guion, riesgos y limpieza.
+  - Verificación: consulta y descarga de punta a punta contra producción.
+  - **Resultado:** la cédula de muestra devuelve los dos certificados y las dos descargas son PDF. Lo
+    mismo después del redespliegue de `64afdf8`, así que los datos están en el volumen.
+
+- [ ] **T-17 · Decidir el límite de consultas para la demo** · P0 para la demo · decide el usuario
+  - Pasos: si el público va a probar desde el mismo wifi, subir `BOMBERIL_MAX_CONSULTAS` en Railway (por
+    ejemplo a 200) antes de la demo. Reinicia el portal unos 2 minutos.
+  - Verificación: la variable queda en Railway y `/salud/` responde 200 tras el reinicio.
+
+- [ ] **T-18 · Limpiar la demo** · P0 después de la demo
+  - Pasos: los de [demo.md](demo.md#después-de-la-demo). Borrar los certificados uno por uno, luego
+    los cursos, y devolver el límite si se subió.
+  - Verificación: la cédula de muestra da «No encontramos certificados» y el listado de cursos está
+    vacío (o solo tiene los reales).
+
+- [ ] **T-19 · El borrado en lote deja el archivo en el disco** · P1 · encontrado al preparar la limpieza y reproducido en local el 7 de diciembre
+  - Causa: `CertificadoBomberil.delete()` y `Certificado.delete()` borran el PDF, pero la acción
+    «Eliminar … seleccionados» del panel usa `QuerySet.delete()`, que no llama a `delete()` del
+    modelo. Lo mismo pasa con el borrado en cascada al eliminar una cuenta de establecimiento. Es un
+    dato personal que queda en el volumen después de «borrarlo».
+  - Archivos: `bomberil/models.py`, `certificados/models.py` (señal `post_delete`, o `delete_queryset`
+    en los admin), pruebas en las dos apps.
+  - Verificación: una prueba que borra en lote y comprueba que el archivo ya no existe.
+
 ---
 
 ## Trazabilidad
@@ -193,8 +239,8 @@ P2:                                                      T-10 → T-12 → T-13 
 | HU-2 Sin resultados | T-04, T-05, T-07 | Consulta |
 | HU-3 Publicar uno | T-02, T-03 | Modelo, Panel |
 | HU-4 Publicar un curso | T-12, T-13, T-14 | P2 |
-| HU-5 Gestionar | T-02, T-03, T-06 | Modelo, Panel, Descarga |
-| HU-6 Abuso | T-02, T-04, T-05, T-06 | Consulta, Descarga, Privacidad |
+| HU-5 Gestionar | T-02, T-03, T-06, T-19 | Modelo, Panel, Descarga |
+| HU-6 Abuso | T-02, T-04, T-05, T-06, T-15 | Consulta, Descarga, Privacidad; freno del panel en `cuentas/tests.py` |
 | HU-7 Accesos | T-08a, T-08b | Recorrido manual (T-10) |
 | HU-8 Datos personales | T-03, T-07, T-11 | Panel, Privacidad |
 | RNF y CE | T-01, T-07, T-09, T-10 | Regresión, rendimiento y recorrido manual |
