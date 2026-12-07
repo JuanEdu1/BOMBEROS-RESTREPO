@@ -44,7 +44,7 @@ flowchart LR
     S2 --> VOL
     S2 -.->|logo| CL
     R -->|push a main dispara el deploy| S1
-    R -.->|rama portal-certificados · despliegue por confirmar| S2
+    R -->|push a portal-certificados con cambios en portal/ dispara el deploy| S2
     D -->|scripts/subir_a_cloudinary.py| CL
 ```
 

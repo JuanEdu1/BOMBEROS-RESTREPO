@@ -81,7 +81,7 @@ Ordenados por prioridad sugerida.
 | # | Pendiente | Prioridad | Notas |
 |---|---|---|---|
 | T1 | Comprar `bomberosrestrepo.org`, conectarlo en Railway y retirar el bloqueo de indexación | Alta | Checklist en [05](05-despliegue-y-operacion.md#checklist-para-conectar-el-dominio). |
-| T2 | Desplegar el portal (servicio 2, volumen `/data`, Postgres) y conectar `certificados.bomberosrestrepo.org` | Alta | Depende de T1. |
+| T2 | Conectar `certificados.bomberosrestrepo.org` al portal | Alta | Depende de T1. El portal ya está desplegado (7 de diciembre de 2026, servicio `portal-certificados`, SQLite en el volumen `/data`, URL provisional de Railway). |
 | T3 | Decidir cómo fusionar `portal-certificados` en `main` sin publicar un enlace roto | Alta | Ver [08](08-historial-y-estado.md#qué-hay-en-portal-certificados-que-no-está-en-main). |
 | T4 | Respaldo periódico del volumen y la base del portal | Alta (antes de cargar datos reales) | Hoy no hay copia automática. |
 | T5 | Bloqueo por intentos fallidos también en el login del panel (`/gestion/login/`) | Alta (antes de abrir el portal) | Ver riesgo R3. |

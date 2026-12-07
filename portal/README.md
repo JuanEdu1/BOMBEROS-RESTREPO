@@ -173,7 +173,7 @@ Se añade como **segundo servicio** del mismo proyecto, junto al sitio estático
    | Variable | Valor |
    |---|---|
    | `SECRET_KEY` | `python -c "import secrets; print(secrets.token_urlsafe(64))"` |
-   | `ALLOWED_HOSTS` | `certificados.bomberosrestrepo.org` (y el dominio `*.up.railway.app` mientras tanto) |
+   | `ALLOWED_HOSTS` | `certificados.bomberosrestrepo.org`, el dominio `*.up.railway.app` mientras tanto y **`healthcheck.railway.app`** (sin este, el healthcheck recibe 400 y el despliegue falla) |
    | `CSRF_TRUSTED_ORIGINS` | `https://certificados.bomberosrestrepo.org` |
    | `DATA_DIR` | `/data` |
    | `ADMIN_DOCUMENTO` | cédula del administrativo |

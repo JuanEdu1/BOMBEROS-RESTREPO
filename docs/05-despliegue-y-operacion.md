@@ -12,7 +12,7 @@
 | Servicio | Código | Imagen | Healthcheck | Se despliega cuando… |
 |---|---|---|---|---|
 | Sitio estático | `web/` + `Caddyfile` | `caddy:2-alpine` (`Dockerfile` de la raíz) | `/` | Se hace push a `main` en GitHub (`JuanEdu1/BOMBEROS-RESTREPO`). |
-| Portal de certificados | `portal/` | `python:3.13-slim` (`portal/Dockerfile`) | `/salud/` | **Por confirmar**: el código solo está en la rama `portal-certificados` y no consta que el servicio exista en Railway. |
+| Portal de certificados | `portal/` | `python:3.13-slim` (`portal/Dockerfile`) | `/salud/` | Desplegado el 7 de diciembre de 2026 como servicio `portal-certificados`, desde la rama `portal-certificados`, con SQLite en el volumen `/data`. URL provisional `portal-certificados-production.up.railway.app`. Detalle en [04](04-portal-certificados.md#servicio-desplegado-7-de-diciembre-de-2026). |
 
 Ambos usan `builder: DOCKERFILE` y reinicio `ON_FAILURE` con 3 reintentos (`railway.json`).
 Railway termina TLS en el borde y reenvía a los contenedores por HTTP.
@@ -160,7 +160,7 @@ operativo:
 |---|---|---|---|
 | `PORT` | Sitio y portal | La pone Railway | Caddy: 8080 por defecto. Gunicorn: 8080 por defecto. |
 | `SECRET_KEY` | Portal | Sí (producción) | Generar con `python -c "import secrets; print(secrets.token_urlsafe(64))"`. |
-| `ALLOWED_HOSTS` | Portal | Sí (producción) | Lista separada por comas. |
+| `ALLOWED_HOSTS` | Portal | Sí (producción) | Lista separada por comas. En Railway debe incluir `healthcheck.railway.app` (si no, el healthcheck recibe 400). |
 | `CSRF_TRUSTED_ORIGINS` | Portal | Recomendada | Con `https://`. |
 | `RAILWAY_PUBLIC_DOMAIN` | Portal | La pone Railway | Se añade sola a los hosts permitidos. |
 | `DATABASE_URL` | Portal | No | La inyecta Railway al enlazar Postgres. |

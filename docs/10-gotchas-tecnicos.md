@@ -219,11 +219,16 @@ Formato: **Síntoma** · **Causa** · **Regla** · **Dónde**.
 - **Regla:** el Dockerfile ejecuta `collectstatic` con `DEBUG` apagado y valores de usar y tirar
   (`portal/Dockerfile` líneas 21–22). En desarrollo, WhiteNoise ni siquiera se carga.
 
-### 29. El healthcheck no se redirige a HTTPS
+### 29. El healthcheck no se redirige a HTTPS, y su host tiene que estar permitido
 
 - **Causa:** Railway consulta `/salud/` por HTTP interno; un 301 marcaría el despliegue como caído.
 - **Regla:** `SECURE_REDIRECT_EXEMPT = [r"^salud/$"]` (settings línea 213). `/salud/` no toca la base de
   datos.
+- **Causa (visto en el primer despliegue, 7 de diciembre de 2026):** la petición del healthcheck llega
+  con `Host: healthcheck.railway.app`. Si no está en `ALLOWED_HOSTS`, Django responde 400
+  (`DisallowedHost`), el healthcheck nunca da 200 y Railway da el despliegue por fallido aunque la
+  aplicación haya arrancado bien.
+- **Regla:** incluir `healthcheck.railway.app` en la variable `ALLOWED_HOSTS` del servicio.
 
 ### 30. El contador de intentos fallidos va en base de datos
 

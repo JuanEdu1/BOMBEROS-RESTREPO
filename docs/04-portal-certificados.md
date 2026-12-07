@@ -341,7 +341,7 @@ Variables de entorno (solo nombres; ver `portal/.env.example`):
 | Variable | Obligatoria | Uso |
 |---|---|---|
 | `SECRET_KEY` | Sí en producción | Clave de Django. |
-| `ALLOWED_HOSTS` | Sí en producción | Dominios separados por comas, sin `https://`. |
+| `ALLOWED_HOSTS` | Sí en producción | Dominios separados por comas, sin `https://`. En Railway debe incluir `healthcheck.railway.app`, el host con el que llega el healthcheck ([10](10-gotchas-tecnicos.md), punto 29). |
 | `CSRF_TRUSTED_ORIGINS` | Recomendada | Orígenes con esquema; si se escribe sin esquema se antepone `https://`. |
 | `RAILWAY_PUBLIC_DOMAIN` | No (la pone Railway) | Se añade sola a `ALLOWED_HOSTS` y `CSRF_TRUSTED_ORIGINS`. |
 | `DATABASE_URL` | No | Postgres; vacía = SQLite en `DATA_DIR`. |
@@ -465,9 +465,32 @@ Qué hace el contenedor (`portal/Dockerfile`):
   consultas anónimas) → `crear_admin` → gunicorn en `$PORT`.
 - Corre como root a propósito (el volumen de Railway se monta con dueño root).
 - `portal/railway.json`: healthcheck `/salud/` (timeout 100 s), reinicio `ON_FAILURE` con 3 reintentos.
+  Railway ya no deja que un servicio nuevo adopte `railway.json` (Config as Code está en desuso), así
+  que en el servicio desplegado esos mismos valores están puestos en su configuración.
 
-Hay que decidir de qué rama despliega este servicio: hoy el código solo está en `portal-certificados`.
-Si ya existe el servicio en Railway y desde qué rama: **Por confirmar**.
+### Servicio desplegado (7 de diciembre de 2026)
+
+| Dato | Valor |
+|---|---|
+| Proyecto y servicio | `BOMBEROS RESTREPO` → `portal-certificados`, junto al servicio del sitio estático. |
+| Rama | `portal-certificados`. Cada push que cambie algo dentro de `portal/` lo redespliega (*watch pattern* `/portal/**`). Los cambios fuera de `portal/` no lo tocan. |
+| Directorio raíz | `/portal` (usa `portal/Dockerfile`). |
+| Región | europe-west4, la misma del sitio. |
+| Base de datos | **SQLite dentro del volumen**, sin Postgres (decisión del usuario): `/data/portal.sqlite3`. |
+| Volumen | `portal-datos`, 50 GB, montado en `/data`: base de datos y certificados. |
+| URL provisional | <https://portal-certificados-production.up.railway.app/> (panel en `/gestion/`, consulta en `/consulta/`). |
+| `SITIO_WEB` | La URL provisional del sitio, para que «Volver al sitio web» y el enlace a la política de datos funcionen mientras no haya dominio. Cambiarla al conectar `bomberosrestrepo.org`. |
+| Cuenta administrativa | Creada por `crear_admin` en el primer arranque, con contraseña **provisional** que hay que cambiar en el panel. El usuario y la contraseña no se escriben en el repositorio. `ADMIN_PASSWORD` ya se vació en Railway para que los redespliegues no la reinstalen. |
+| Respaldos | **No hay todavía.** Las copias programadas del volumen son una función del plan Pro de Railway. |
+
+El primer despliegue falló en el healthcheck: la petición llega con `Host: healthcheck.railway.app` y
+Django la rechazaba con 400. Se resolvió añadiendo ese host a `ALLOWED_HOSTS` (ver
+[10](10-gotchas-tecnicos.md), punto 29).
+
+Verificado contra la URL pública: `/salud/` 200; redirección de HTTP a HTTPS; HSTS, `X-Frame-Options`,
+`nosniff`, `Referrer-Policy` y `Cross-Origin-Opener-Policy`; estilos con manifiesto de WhiteNoise;
+`robots.txt` y `noindex`; consulta por cédula de punta a punta (POST, redirección sin la cédula,
+mensaje sin resultados, sin caché); entrada al panel con la cuenta administrativa.
 
 ## Enlace desde el sitio
 
