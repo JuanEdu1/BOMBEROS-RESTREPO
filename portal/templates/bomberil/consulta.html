@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Consulte su certificado bomberil{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta tarjeta--estrecha">
+  <span class="kicker">Certificado bomberil</span>
+  <h1>Consulte su certificado</h1>
+  <p class="lead">
+    Escriba su número de cédula para ver y descargar los certificados que le ha
+    expedido el Cuerpo de Bomberos.
+  </p>
+
+  {% if excedido %}
+  <div class="aviso aviso--warning" role="alert">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <p>
+      Se hicieron muchas consultas desde esta conexión. Espere unos minutos y
+      vuelva a intentarlo, o escríbanos por
+      <a href="{{ entidad.whatsapp }}" target="_blank" rel="noopener">WhatsApp al {{ entidad.telefono }}</a>.
+    </p>
+  </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'bomberil:consultar' %}" novalidate>
+    {% csrf_token %}
+
+    {% with campo=form.documento %}{% include "portal/_campo.html" %}{% endwith %}
+
+    {# Campo trampa: fuera de pantalla y fuera del orden de tabulación. #}
+    <div class="campo-trampa" aria-hidden="true">
+      <label for="{{ form.sitio_web.id_for_label }}">{{ form.sitio_web.label }}</label>
+      {{ form.sitio_web }}
+    </div>
+
+    <button class="boton boton--primario boton--ancho" type="submit">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      Consultar
+    </button>
+  </form>
+
+  <p class="nota-datos">
+    Usamos su número de documento solo para buscar sus certificados.
+    <a href="{{ entidad.sitio }}politica-de-datos.html">Política de tratamiento de datos</a>.
+  </p>
+</div>
+
+<div class="tarjeta tarjeta--estrecha tarjeta--ayuda">
+  <h2>¿Representa un establecimiento?</h2>
+  <p>
+    El certificado de seguridad humana de su negocio se descarga entrando con el
+    NIT y la contraseña que le entregó la estación.
+  </p>
+  <a class="boton boton--secundario boton--ancho" href="{% url 'portal:login' %}">Entrar como establecimiento</a>
+</div>
+{% endblock %}

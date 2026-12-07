@@ -25,4 +25,6 @@ EXPOSE 8080
 
 # Se ejecuta como root a propósito: el volumen de Railway se monta con dueño
 # root y un usuario sin privilegios no podría escribir los certificados.
-CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py crear_admin && exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8080} --workers ${WEB_CONCURRENCY:-2} --timeout 120 --access-logfile - --error-logfile -"]
+# clearsessions borra las sesiones vencidas: cada consulta anónima por cédula
+# (app bomberil) crea una, y sin esto la tabla crece sin control.
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py clearsessions && python manage.py crear_admin && exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8080} --workers ${WEB_CONCURRENCY:-2} --timeout 120 --access-logfile - --error-logfile -"]

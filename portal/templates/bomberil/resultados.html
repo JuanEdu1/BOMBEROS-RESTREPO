@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load formato %}
+
+{% block title %}{% if certificados %}Sus certificados{% else %}Sin resultados{% endif %}{% endblock %}
+
+{% block contenido %}
+{% if certificados %}
+<div class="encabezado-panel">
+  <span class="kicker">Certificado bomberil</span>
+  <h1>{{ titular }}</h1>
+  <p class="lead">
+    Documento {{ consultado }} · {{ certificados|length }} certificado{{ certificados|length|pluralize }}
+  </p>
+</div>
+
+<ul class="historial">
+  {% for certificado in certificados %}
+  <li class="historial__item">
+    <div>
+      <span class="etiqueta etiqueta--{{ certificado.estado }}">{{ certificado.estado_texto }}</span>
+      <p class="historial__titulo">{{ certificado.tipo.nombre }}</p>
+      <p class="historial__meta">
+        Expedido el {{ certificado.fecha_expedicion|fecha_larga }}{% if certificado.numero %} · Nº {{ certificado.numero }}{% endif %}
+      </p>
+      <p class="historial__meta">
+        {% if certificado.fecha_vencimiento %}{% if certificado.estado == "vencido" %}Venció{% else %}Vence{% endif %} el {{ certificado.fecha_vencimiento|fecha_larga }}{% else %}No vence{% endif %}
+        · {{ certificado.extension|upper }} · {{ certificado.tamano_legible }}
+      </p>
+      {% if certificado.observaciones %}<p class="historial__meta">{{ certificado.observaciones|linebreaksbr }}</p>{% endif %}
+    </div>
+    <a class="boton boton--secundario" href="{% url 'bomberil:descargar' certificado.pk %}"
+       aria-label="Descargar el certificado de {{ certificado.tipo.nombre }} expedido el {{ certificado.fecha_expedicion|fecha_larga }}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Descargar
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+<p class="nota-datos">
+  Por seguridad, estos certificados se pueden descargar durante {{ minutos }} minutos.
+  Después tendrá que consultar de nuevo.
+</p>
+{% else %}
+<section class="tarjeta tarjeta--alerta tarjeta--estrecha" aria-labelledby="sin-resultados">
+  <span class="kicker">Certificado bomberil</span>
+  <h1 id="sin-resultados">No encontramos certificados para el documento {{ consultado }}</h1>
+  <p>
+    Puede que el número tenga un error, o que su certificado todavía no esté
+    cargado en la página. Revise el número y consulte de nuevo, o escríbanos:
+  </p>
+  <p class="lista-contacto">
+    <a href="{{ entidad.whatsapp }}" target="_blank" rel="noopener">WhatsApp {{ entidad.telefono }}</a>
+    <a href="mailto:{{ entidad.correo }}">{{ entidad.correo }}</a>
+    <span>{{ entidad.direccion }}</span>
+  </p>
+</section>
+{% endif %}
+
+<form class="seccion{% if not certificados %} tarjeta--estrecha{% endif %}" method="post" action="{% url 'bomberil:nueva' %}">
+  {% csrf_token %}
+  <button class="boton boton--secundario" type="submit">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    Nueva consulta
+  </button>
+</form>
+{% endblock %}

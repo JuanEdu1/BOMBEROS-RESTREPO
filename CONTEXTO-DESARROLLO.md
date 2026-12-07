@@ -260,8 +260,19 @@ entrega del certificado de seguridad humana sin que el establecimiento vuelva a 
 - **Enlace desde el sitio:** bloque `#descargar` en `certificado-y-ventas.html`, hecho solo con clases
   existentes (`info-card`, `btn btn--primary`) para no tocar `styles.css` ni subir el `?v=`. Apunta a
   `https://certificados.bomberosrestrepo.org/`, que **aún no resuelve**.
-- **Verificado:** 25 pruebas automáticas (`manage.py test`), `check --deploy` limpio y recorrido real en
-  navegador (login → panel → descarga) en 1280 px y 390 px, sin scroll horizontal.
+- **Certificado bomberil por cédula** (app `bomberil`, spec `specs/002-certificado-bomberil/`): la
+  persona que hizo un curso escribe su documento en `/consulta/` y descarga su certificado **sin
+  cuenta**. Los resultados viven 15 minutos en la sesión anónima y la descarga solo se permite para
+  esos ids (POST + redirección: la cédula nunca va en la URL). Freno de 20 consultas cada 15 minutos
+  por IP, campo trampa en vez de CAPTCHA y registro de consultas que se purga a los 90 días. El
+  personal carga los cursos y los certificados en el panel («Grabar y añadir otro» conserva curso y
+  fecha). En el sitio, bloque `#consulta-cedula` justo después de `#descargar`, en *tú* y solo con
+  clases existentes (`info-card`, `btn btn--secondary`). Construido con los supuestos del borrador de
+  la spec (§7), pendientes de confirmar con la entidad.
+- **Verificado:** 74 pruebas automáticas (`manage.py test`: 27 del portal de establecimientos y 47 de
+  la consulta por cédula), `check --deploy` limpio y recorrido real en navegador en 1280 px y 390 px,
+  sin scroll horizontal: login → panel → descarga, y consulta → resultados → descarga → nueva consulta,
+  sin resultados y freno (429).
 
 ---
 

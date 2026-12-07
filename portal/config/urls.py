@@ -20,5 +20,7 @@ def salud(request):
 urlpatterns = [
     path(ADMIN_URL, admin.site.urls),
     path("salud/", salud, name="salud"),
+    # Consulta pública del certificado bomberil por documento (sin cuenta).
+    path("consulta/", include("bomberil.urls")),
     path("", include(("certificados.urls", "portal"), namespace="portal")),
 ]

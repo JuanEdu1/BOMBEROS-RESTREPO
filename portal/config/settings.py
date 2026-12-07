@@ -68,6 +68,7 @@ if not DEBUG and not ALLOWED_HOSTS:
 INSTALLED_APPS = [
     "cuentas.apps.CuentasConfig",
     "certificados.apps.CertificadosConfig",
+    "bomberil.apps.BomberilConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -150,6 +151,17 @@ AUTH_PASSWORD_VALIDATORS = [
 # Bloqueo por intentos fallidos (ver cuentas/models.py IntentoFallido).
 LOGIN_MAX_INTENTOS = int(os.getenv("LOGIN_MAX_INTENTOS", "8"))
 LOGIN_VENTANA_MINUTOS = int(os.getenv("LOGIN_VENTANA_MINUTOS", "15"))
+
+# Consulta pública del certificado bomberil por documento (ver bomberil/).
+# Freno por IP: consultas permitidas dentro de la ventana. Es más alto que el
+# del login porque los empleados de una empresa pueden consultar desde la
+# misma conexión.
+BOMBERIL_MAX_CONSULTAS = int(os.getenv("BOMBERIL_MAX_CONSULTAS", "20"))
+BOMBERIL_VENTANA_MINUTOS = int(os.getenv("BOMBERIL_VENTANA_MINUTOS", "15"))
+# Minutos durante los que los resultados de una consulta siguen descargables.
+BOMBERIL_RESULTADOS_MINUTOS = int(os.getenv("BOMBERIL_RESULTADOS_MINUTOS", "15"))
+# Días que se guarda el registro de consultas (son datos personales).
+BOMBERIL_RETENCION_DIAS = int(os.getenv("BOMBERIL_RETENCION_DIAS", "90"))
 
 LOGIN_URL = "portal:login"
 LOGIN_REDIRECT_URL = "portal:panel"

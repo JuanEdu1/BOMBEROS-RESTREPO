@@ -381,6 +381,19 @@ img { max-width: 100%; height: auto; }
 
 .lista-contacto { display: flex; flex-direction: column; gap: var(--space-1); margin-bottom: 0; }
 
+/* ---------- Consulta por cédula (app bomberil) ---------- */
+/* Nota breve bajo un formulario o una lista: aviso de datos, caducidad. */
+.nota-datos { margin: var(--space-4) 0 0; font-size: .875rem; color: var(--color-text-muted); }
+/* Campo trampa contra bots: fuera de pantalla para las personas. No se usa
+   display:none porque algunos programas lo detectan y lo dejan vacío. */
+.campo-trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ---------- Pie ---------- */
 .pie {
   margin-top: auto;

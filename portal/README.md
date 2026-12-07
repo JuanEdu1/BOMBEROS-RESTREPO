@@ -1,11 +1,15 @@
 # Portal de certificados — Bomberos Voluntarios de Restrepo
 
-Aplicación Django que resuelve dos cosas:
+Aplicación Django que resuelve tres cosas:
 
 1. **Panel administrativo** (`/gestion/`) para el personal de bomberos: crea la cuenta de un
-   establecimiento y le sube el certificado de seguridad humana en la **misma pantalla**.
+   establecimiento y le sube el certificado de seguridad humana en la **misma pantalla**, y publica
+   los certificados de los cursos que dicta la entidad.
 2. **Portal público** (`/`) para el establecimiento: entra con su NIT o cédula y descarga su
    certificado las veces que quiera.
+3. **Consulta por cédula** (`/consulta/`) para las personas que hicieron un curso: escriben su número
+   de documento y descargan su certificado bomberil, **sin cuenta ni contraseña**
+   (spec [`specs/002-certificado-bomberil`](../specs/002-certificado-bomberil/spec.md)).
 
 Es un servicio **independiente** del sitio estático de [`../web/`](../web/): se despliega aparte y el
 sitio solo lo enlaza desde `certificado-y-ventas.html`.
@@ -45,6 +49,28 @@ la acción **«Restablecer contraseña»** del listado de cuentas, que genera ot
 El portal invita al establecimiento a cambiarla por una suya, pero no lo obliga: descargar un
 certificado es un trámite de un minuto y forzar el cambio solo generaría llamadas a la estación.
 
+### Certificados bomberiles: consulta por cédula, sin cuenta
+
+Son los certificados de **personas** (cursos y capacitaciones), en la app `bomberil`. No hay cuentas:
+
+1. La persona escribe su documento en `/consulta/` (con o sin puntos). El formulario va por POST y
+   redirige a `/consulta/resultados/`, así que **la cédula nunca aparece en una dirección**.
+2. Los certificados encontrados quedan en la **sesión anónima del navegador durante 15 minutos**. La
+   descarga solo se permite para esos certificados: cambiar el número en la dirección o compartir el
+   enlace da 404.
+3. Si el personal oculta un certificado, desaparece de la consulta al instante, aunque alguien ya lo
+   tuviera en pantalla.
+
+Frenos contra el abuso: **20 consultas cada 15 minutos por conexión** (la 21 recibe un aviso con los
+canales de contacto), un **campo trampa** invisible que delata a los programas automáticos (se usa en
+vez de un CAPTCHA, que pondría cookies de terceros) y un **registro de cada consulta** (documento, IP,
+resultados) que se borra solo a los 90 días. Cada descarga del público queda registrada, igual que
+las de los establecimientos.
+
+Los archivos van al mismo almacenamiento privado, en `CERTIFICADOS_ROOT/bomberiles/`. Además de la
+extensión y el tamaño, se comprueba que el contenido corresponda al formato (una página web renombrada
+a `.pdf` se rechaza).
+
 ---
 
 ## Uso diario del personal administrativo
@@ -66,6 +92,41 @@ fila vacía del final para subir el nuevo. No se toca nada más: las credenciale
 reactivarlo. La columna *Certificado* muestra el estado del más reciente: vigente, por vencer (faltan
 30 días o menos) o vencido.
 
+### Certificados bomberiles (cursos)
+
+**Primero, una sola vez: crear los cursos.** `/gestion/` → **Certificados bomberiles → Cursos** →
+**Añadir curso**. Escribir el nombre tal como sale en el certificado y la vigencia en meses (vacía si
+no vence). Un curso que ya no se dicta se **desmarca como activo**: deja de ofrecerse, pero los
+certificados que ya existen lo conservan.
+
+**Publicar un certificado**
+
+1. **Certificados bomberiles → Certificados bomberiles → Añadir**.
+2. Tipo y número de documento (con o sin puntos), nombre del titular tal como figura en el certificado.
+3. Curso, fecha de expedición y, si lo tiene, el número del certificado. El vencimiento se calcula
+   solo con la vigencia del curso.
+4. Adjuntar el archivo (PDF, JPG o PNG, máximo 15 MB).
+5. Marcar **«El titular autorizó la consulta en línea»**: sin esa marca no se guarda (Ley 1581 de 2012).
+6. **Grabar**. Desde ese momento la persona lo encuentra con su cédula.
+
+**Un curso completo:** usar **«Grabar y añadir otro»**. El formulario siguiente ya trae el mismo curso
+y la misma fecha; solo se cambian titular, documento y archivo.
+
+**Buscar, ocultar, corregir.** El buscador acepta la cédula con o sin puntos, el nombre o el número
+del certificado. Para sacar uno de la consulta sin borrarlo: marcarlo en el listado → acción
+**«Ocultar de la consulta»** (en la columna *Estado* aparece como «Oculto»); **«Publicar en la
+consulta»** lo devuelve. Para corregir el archivo, abrir el certificado y subir el nuevo: el anterior
+se borra del disco. **Abrir** (en el listado) muestra el archivo sin que cuente como descarga del
+titular. Si se repite curso, documento y fecha, el panel avisa en vez de crear un duplicado.
+
+**Registros.** *Consultas* y *Descargas* (dentro de *Certificados bomberiles*) se pueden revisar pero no
+modificar.
+
+**Personal sin superusuario.** La cuenta que crea `crear_admin` es superusuario y ve todo. Una cuenta
+de personal sin superusuario necesita que se le den los permisos de los modelos de `bomberil`
+(*Cuentas* → abrir la cuenta → *Permisos*). Sin el permiso «Can view certificado bomberil» tampoco
+puede abrir los archivos.
+
 ---
 
 ## Desarrollo local
@@ -84,10 +145,12 @@ Usar `python` (3.13), **no** `py`. Con `DEBUG=1` no hace falta `SECRET_KEY` ni `
 base es SQLite en `portal/.data/` y los estáticos se sirven sin `collectstatic`.
 
 - Portal: <http://127.0.0.1:8000/>
+- Consulta por cédula: <http://127.0.0.1:8000/consulta/>
 - Panel: <http://127.0.0.1:8000/gestion/>
 
-**Pruebas** (25 casos: alta desde el admin, descarga, aislamiento entre establecimientos, reutilización
-de la cuenta, bloqueo por fuerza bruta):
+**Pruebas** (74 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
+establecimientos, reutilización de la cuenta, bloqueo por fuerza bruta. Consulta por cédula: modelo,
+panel, consulta, descarga y privacidad, cada uno con el criterio de la spec que cubre):
 
 ```bash
 DEBUG=1 .venv/Scripts/python.exe manage.py test
@@ -118,12 +181,17 @@ Se añade como **segundo servicio** del mismo proyecto, junto al sitio estático
 
    `RAILWAY_PUBLIC_DOMAIN` la pone Railway sola y se añade a `ALLOWED_HOSTS` automáticamente.
 
+   Opcionales de la consulta por cédula (los valores por defecto sirven):
+   `BOMBERIL_MAX_CONSULTAS` (20), `BOMBERIL_VENTANA_MINUTOS` (15), `BOMBERIL_RESULTADOS_MINUTOS` (15) y
+   `BOMBERIL_RETENCION_DIAS` (90).
+
 6. **Settings → Networking → Generate Domain** para probar, y luego **Custom Domain** con
    `certificados.bomberosrestrepo.org` (registro `CNAME` en el DNS).
 7. Terminado el primer despliegue: entrar al panel, cambiar la contraseña del administrativo y
    **borrar `ADMIN_PASSWORD`** de las variables para que no quede escrita.
 
-El arranque ejecuta `migrate` y `crear_admin` antes de levantar gunicorn. El healthcheck es `/salud/`,
+El arranque ejecuta `migrate`, `clearsessions` (cada consulta por cédula crea una sesión anónima; así
+no se acumulan las vencidas) y `crear_admin` antes de levantar gunicorn. El healthcheck es `/salud/`,
 exento de la redirección a HTTPS porque Railway lo consulta por HTTP interno.
 
 > El contenedor corre como root a propósito: el volumen de Railway se monta con dueño root y un
@@ -133,8 +201,10 @@ exento de la redirección a HTTPS porque Railway lo consulta por HTTP interno.
 
 `web/certificado-y-ventas.html` tiene un bloque **«¿Ya tienes tu certificado?»** (ancla `#descargar`)
 que apunta a `https://certificados.bomberosrestrepo.org/`. Igual que el resto del SEO del sitio, esa
-dirección **todavía no resuelve**: el enlace empieza a funcionar cuando se conecte el subdominio. Si
-se decide otra dirección, hay que cambiarla ahí (una sola ocurrencia).
+dirección **todavía no resuelve**: el enlace empieza a funcionar cuando se conecte el subdominio.
+Justo debajo, el bloque **«¿Hiciste un curso con nosotros?»** (ancla `#consulta-cedula`) apunta a
+`https://certificados.bomberosrestrepo.org/consulta/`. Si se decide otra dirección, hay que cambiar
+las dos.
 
 ---
 
@@ -152,7 +222,12 @@ portal/
 │   ├── storage.py       AlmacenamientoPrivado (sin URL pública)
 │   ├── models.py        Certificado · DescargaCertificado
 │   └── views.py         login, panel, descarga, cambio de contraseña
-├── templates/           base + portal + branding del admin de Django
+├── bomberil/            certificados de cursos: consulta por cédula sin cuenta
+│   ├── models.py        TipoCertificado · CertificadoBomberil · ConsultaBomberil · DescargaBomberil
+│   ├── views.py         consulta · resultados · descarga · nueva consulta
+│   ├── utils.py         vencimiento por meses · firma del archivo · sesión de la consulta
+│   └── admin.py         alta, búsqueda con puntos, ocultar/publicar, registros de solo lectura
+├── templates/           base + portal + consulta + branding del admin de Django
 ├── static/portal/css/   tokens de marca del sitio público
 └── Dockerfile · railway.json · requirements.txt
 ```
@@ -168,3 +243,12 @@ portal/
 - **Carga masiva** de establecimientos por CSV, si la lista inicial es larga.
 - El bloqueo por intentos fallidos usa la IP que reporta el proxy; con muchos usuarios tras una misma
   IP (un centro comercial, por ejemplo) podría bloquear de más. Subir `LOGIN_MAX_INTENTOS` si pasa.
+  Lo mismo vale para la consulta por cédula con `BOMBERIL_MAX_CONSULTAS`.
+- **Consulta por cédula, decisiones de la entidad** (spec 002 §7): qué certificado es exactamente, si
+  basta la cédula o se pide un segundo dato, la autorización de los titulares y el tiempo de guardar
+  las consultas. Hoy funciona con los supuestos del borrador.
+- **Carga masiva de un curso** (varios PDF a la vez): prioridad baja en la spec 002; hoy se usa
+  «Grabar y añadir otro».
+- El panel de `/gestion/` no frena los intentos repetidos de contraseña. Con la consulta por cédula
+  el panel da acceso a certificados de personas: conviene resolverlo antes de cargar datos reales
+  (`docs/09-pendientes-y-riesgos.md`).

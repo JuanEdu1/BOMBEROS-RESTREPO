@@ -1,7 +1,8 @@
 # Preguntas para la entidad — Términos y condiciones del sitio web
 
 Documento de trabajo para recoger la información que falta antes de publicar la página de
-términos y condiciones de bomberosrestrepo.org, y de corregir la política de datos.
+términos y condiciones de bomberosrestrepo.org, y de corregir la política de datos. La sección 9
+recoge lo que hace falta para la consulta del certificado bomberil por cédula.
 
 Dirigido a: representante legal o persona encargada del Cuerpo de Bomberos Voluntarios Restrepo Meta.
 
@@ -229,21 +230,46 @@ Dirección Nacional de Bomberos, Delegación Departamental)?
 **8.3** ¿Publican estados financieros o informes de gestión? ¿Quieren enlazarlos desde el sitio?
 *Si no responden:* no se enlaza nada.
 
-### 9. Cierre
+### 9. Consulta del certificado bomberil por cédula
 
-**9.1** ¿Confirman que cualquier controversia se resuelve ante los jueces de Colombia, y en concreto los de
+La página permitirá que una persona que hizo un curso descargue su certificado escribiendo solo su
+número de cédula. Estas preguntas son las de datos personales; las demás están en la spec
+`specs/002-certificado-bomberil/spec.md` §7.
+
+**9.1 (prioritaria)** Cuando alguien se inscribe a un curso, ¿firma una autorización para el uso de sus
+datos? ¿Esa autorización dice que su certificado se podrá consultar en la página? ¿Y los que hicieron
+cursos antes también la firmaron?
+*Si no responden:* el panel exige marcar que el titular autorizó la consulta en línea antes de publicar
+cada certificado, y se recomienda agregar esa línea al formato de inscripción.
+
+**9.2** ¿Basta con la cédula, o se pide también un segundo dato (la fecha de expedición de la cédula, la
+fecha del certificado o un código impreso en él)? Con la cédula sola, quien conozca la cédula de otra
+persona puede ver su nombre y el curso que hizo.
+*Si no responden:* solo la cédula, con freno de consultas por conexión, trampa para programas
+automáticos y registro de cada consulta.
+
+**9.3** ¿Cuánto tiempo se guarda el registro de quién consultó qué cédula?
+*Si no responden:* 90 días; después se borra solo.
+
+**9.4** Si alguien pide que quiten su certificado de la página, ¿quién recibe la solicitud?
+*Si no responden:* el mismo canal de PQRS de la pregunta 6.1. El personal puede ocultar el certificado
+desde el panel en segundos.
+
+### 10. Cierre
+
+**10.1** ¿Confirman que cualquier controversia se resuelve ante los jueces de Colombia, y en concreto los de
 Restrepo o Villavicencio (Meta)?
 *Si no responden:* se pone "los jueces competentes de la República de Colombia" sin ciudad.
 
-**9.2 (prioritaria)** ¿Un abogado de la entidad va a revisar el documento antes de publicarlo?
+**10.2 (prioritaria)** ¿Un abogado de la entidad va a revisar el documento antes de publicarlo?
 *Si no responden:* se publica con el mismo aviso que ya tiene la política de datos: "texto modelo pendiente
 de revisión legal".
 
-**9.3** ¿Autorizan publicar la página de términos y condiciones junto con la corrección de la política de
+**10.3** ¿Autorizan publicar la página de términos y condiciones junto con la corrección de la política de
 tratamiento de datos, o prefieren revisar ambas primero?
 *Si no responden:* se dejan listas y no se publican hasta tener respuesta.
 
-**9.4** Aviso importante: hoy la política de datos dice que los datos no se ceden a terceros, pero los
+**10.4** Aviso importante: hoy la política de datos dice que los datos no se ceden a terceros, pero los
 formularios del sitio envían la información por WhatsApp, que es una empresa de Meta con servidores fuera
 de Colombia. Hay que corregir ese punto. ¿Están de acuerdo con que se agregue esa aclaración?
 *Si no responden:* se corrige igual, porque hoy el texto no refleja lo que hace el sitio.
