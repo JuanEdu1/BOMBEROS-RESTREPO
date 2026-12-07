@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **P0 hechas**: desplegadas el 2026-12-06 (commit 8910534) y probadas por el usuario en su teléfono el 2026-12-07 (T042) · P1/P2 en Borrador |
+| **Estado** | **P0 hechas**: desplegadas el 2026-12-06 (commit 8910534) y probadas por el usuario en su teléfono el 2026-12-07 (T042). Menú hamburguesa con accesos (T050–T053) el 2026-12-07 · P1/P2 en Borrador |
 | **Prioridades** | **P0** imprescindible para la demo del 2026-12-07 · **P1** deseable · **P2** después |
 | **Presupuesto P0** | ≈ 5 h 15 min de trabajo + ~45 min de margen (una sesión de 4–6 h) |
 
@@ -173,6 +173,32 @@ cumple CE-02) ni T040–T043.
   margen antes de la demo, y repetir los puntos 1–5 del checklist en la URL real desde el teléfono.
   - Archivos: — (commit/push los hace o autoriza el usuario).
   - Verificación: la URL pública sirve `styles.css?v=4` y se ve igual que en local.
+
+## Fase 4b — Menú único con accesos (P0, pedido del usuario 2026-12-07)
+
+- [x] **T050 · P0** — Menú hamburguesa en todos los anchos: las reglas del panel lateral dejan de
+  depender de `max-width: 1279px`, se retira el bloque de escritorio `min-width: 1280px` (la marca sigue
+  en una línea desde 600 px) y `MOBILE_NAV` pasa a `'all'`. El botón muestra el texto «Menú» desde 768 px.
+  - Archivos: `styles.css`, `main.js`.
+  - Verificación: a 360, 768, 1280 y 1920 la cabecera muestra solo la marca y el botón; el panel abre,
+    cierra con X, scrim y Esc, y atrapa el foco.
+- [x] **T051 · P0** — Grupo «Accesos» en el panel: «Descargar certificados» (portal) y «Panel
+  administrativo» (`/gestion/`, `rel="nofollow"`), con iconos y objetivos de 44 px. En las 10 páginas
+  que tienen menú.
+  - Archivos: `web/*.html` (salvo `404.html`), `styles.css`.
+  - Verificación: los dos enlaces responden 200 y se ven sin scroll horizontal.
+- [x] **T052 · P0** — Cache busting: `styles.css?v=5` (11 páginas) y `main.js?v=4` (10 páginas).
+  - Verificación: `grep` sin restos de `v=4`/`v=3` en los enlaces de los assets.
+- [x] **T053 · P0** — Documentar el cambio del punto de corte en `CONTEXTO-DESARROLLO.md`, `docs/03`,
+  `docs/10` y la memoria. Arnés: 0 desbordes.
+
+Resultado (2026-12-07, local en el puerto 8791):
+- La cabecera queda con la marca en una línea y el botón (44 px; con el texto «Menú» desde 768 px) a 360, 768,
+  1280 y 1920. El panel abre, cierra con Esc y la X y bloquea el scroll del fondo.
+- Los 2 accesos miden 44 px y caben dentro del panel. «123 Línea única de emergencias» desbordaba 21 px
+  a 360 por el `nowrap` de los `tel:` (venía de P0); se corrigió.
+- Arnés de 88 combinaciones: 0 desbordes. La barra fija sigue en 105 px en el teléfono.
+- El panel necesita 30 px de scroll a 360×800: el 123 ocupa 2 líneas y queda medio cubierto hasta deslizar.
 
 ## Fase 5 — Registro de verificación (se llena en T041/T042)
 

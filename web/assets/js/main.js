@@ -8,8 +8,9 @@
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Debe coincidir con el breakpoint del nav en styles.css */
-  var MOBILE_NAV = '(max-width: 1279px)';
+  /* Menú hamburguesa en todos los anchos (2026-12-07): el panel siempre es overlay.
+     Si vuelve el menú horizontal en PC, poner aquí la misma media query que en styles.css. */
+  var MOBILE_NAV = 'all';
 
   function run(name, fn) {
     try { fn(); } catch (err) {

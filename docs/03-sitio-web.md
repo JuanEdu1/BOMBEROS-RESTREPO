@@ -58,8 +58,10 @@ Se repiten en las 10 páginas de contenido (no en la 404):
 - **Navegación (7 ítems + CTA):** Inicio · Quiénes somos · Servicios · Certificados · Prevención ·
   Comunidad · Contacto + botón «Ser voluntario». La página activa lleva `aria-current="page"`.
   Voluntariado, Donaciones y Política de datos se enlazan desde el pie.
-- **Panel móvil** (hasta 1279 px): menú lateral con botón de cerrar y las líneas 119/123 dentro del
-  panel, porque al abrirlo cubre la barra superior.
+- **Menú hamburguesa en todos los anchos** (desde el 7-dic-2026): la cabecera solo tiene la marca y el
+  botón «Menú». El panel lateral lleva los 7 enlaces, «Ser voluntario», el grupo **«Accesos»**
+  (Descargar certificados → portal de Railway; Panel administrativo → `/gestion/`) y las líneas
+  119/123, porque al abrirse cubre la barra superior.
 - **Pie (4 columnas):** identidad y lema / navegación / contacto (dirección, teléfono, correo,
   emergencias, política de datos) / redes y CTA. Franja legal:
   `© <año> Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8` (el año lo pone `main.js`).
@@ -126,9 +128,10 @@ No hay modo oscuro. Los tokens `--color-success`, `--color-warning`, `--z-dropdo
 
 ### Responsive
 
-Mobile-first. Puntos de corte presentes en el CSS: 560, 600, 640, 700, 768, 860, 900, 960, 980, 1024 y
-**1280 px** (menú de escritorio). El menú móvil va hasta **1279 px**; ese valor está duplicado en
-`main.js` (`MOBILE_NAV = '(max-width: 1279px)'`) y hay que cambiar los dos a la vez. Los grids usan
+Mobile-first. Puntos de corte presentes en el CSS: 560, 600, 640, 700, 768, 860, 900, 960, 980 y 1024 px.
+El menú es hamburguesa en todos los anchos: `MOBILE_NAV = 'all'` en `main.js` y el bloque del panel
+en `styles.css` sin media query. Si vuelve un menú horizontal en PC, hay que poner la misma media query
+en los dos sitios. Los grids usan
 `minmax(0, 1fr)` para que una palabra larga no desborde la columna. Un bloque final
 «COMPACTO EN MÓVIL» (≤599 px) ajusta tiles, ventana de detalle y botones.
 
@@ -268,8 +271,8 @@ cambio por hecho.
 **Tocar `styles.css` o `main.js`.** Subir `?v=N` en todas las páginas que lo cargan (las 11 para el CSS,
 10 para el JS).
 
-**Cambiar el punto de corte del menú.** Cambiar a la vez las media queries de `styles.css`
-(`max-width: 1279px` y `min-width: 1280px`) y `MOBILE_NAV` en `main.js`.
+**Volver a un menú horizontal en PC.** Envolver el bloque del panel de `styles.css` en su media query,
+añadir el estilo horizontal para el resto y poner la misma media query en `MOBILE_NAV` de `main.js`.
 
 ## Diferencias con `CONTEXTO-DESARROLLO.md` y el plan
 

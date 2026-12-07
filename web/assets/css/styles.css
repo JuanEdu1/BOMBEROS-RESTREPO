@@ -232,32 +232,63 @@ a[href^="tel:"]:not(.btn), a[href*="wa.me"]:not(.btn) { white-space: nowrap; }
 }
 
 .nav { display: flex; align-items: center; }
+/* Botón del menú: solo icono en teléfono; icono + «Menú» desde 768px (en PC un icono
+   suelto se pasa por alto). */
 .nav__toggle {
-  display: inline-grid; place-items: center;
-  width: 44px; height: 44px; border: 1px solid var(--color-border);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-width: 44px; height: 44px; border: 1px solid var(--color-border);
   background: #fff; border-radius: var(--radius-md); color: var(--color-text);
+  font-family: var(--font-head); font-weight: 700; font-size: .95rem;
 }
-.nav__toggle-close { display: none; }
+.nav__toggle:hover, .nav__toggle:focus-visible { border-color: var(--color-text-muted); background: var(--color-surface); }
+.nav__toggle-text { display: none; }
+@media (min-width: 768px) {
+  .nav__toggle { padding: 0 var(--space-4) 0 var(--space-3); }
+  .nav__toggle-text { display: inline; }
+}
+/* Con solo la marca y el botón en la cabecera, la marca cabe en una línea desde 600px. */
+@media (min-width: 600px) {
+  .brand__name { white-space: nowrap; }
+}
 
-.nav__menu { display: flex; align-items: center; gap: var(--space-5); }
-.nav__list { display: flex; align-items: center; gap: var(--space-2); }
+/* Menú hamburguesa en TODOS los anchos (decisión del usuario, 2026-12-07): el panel lateral
+   es el único menú, también en PC. Antes iba hasta 1279px y desde 1280px el menú era
+   horizontal; si se vuelve a eso, envolver este bloque en su media query y poner la misma
+   en MOBILE_NAV de main.js. */
+.nav__toggle { order: 2; }
+/* El toggle desaparece al abrir: cerrar es tarea del botón del panel,
+   que sí está dentro de la trampa de foco. */
+.nav[data-open="true"] .nav__toggle { visibility: hidden; }
+.nav__menu {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: min(86vw, 360px);
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5);
+  background: #fff; box-shadow: var(--shadow-3);
+  z-index: var(--z-overlay);
+  transform: translateX(100%);
+  /* visibility diferida: el panel cerrado no recibe foco con Tab */
+  visibility: hidden;
+  transition: transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.nav[data-open="true"] .nav__menu {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--dur-base) var(--ease-out), visibility 0s;
+}
+.nav__list { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); }
 .nav__link {
-  display: inline-block; padding: 8px 12px; border-radius: var(--radius-md);
-  color: var(--color-text); font-weight: 600; font-size: .95rem;
-  white-space: nowrap;
-  position: relative; text-decoration: none;
+  display: block; padding: 11px 12px; border-radius: var(--radius-md);
+  color: var(--color-text); font-weight: 600; font-size: 1.05rem;
+  white-space: nowrap; text-decoration: none;
   transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 .nav__link:hover, .nav__link:focus-visible { color: var(--color-primary-hover); background: var(--color-surface); text-decoration: none; }
-.nav__link[aria-current="page"] { color: var(--color-primary-hover); }
-.nav__link[aria-current="page"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px;
-  height: 3px; border-radius: 2px; background: var(--color-primary);
-}
-.nav__cta { margin-left: var(--space-2); }
+.nav__link[aria-current="page"] { color: var(--color-primary-hover); background: var(--color-surface); }
+.nav__cta { margin: var(--space-2) 0 0; width: 100%; justify-content: center; }
 
-/* Botón de cierre dentro del panel (en flujo, al tope del panel).
-   Visible por defecto (móvil); se oculta en desktop (ver breakpoint del nav). */
+/* Botón de cierre dentro del panel (en flujo, al tope del panel). */
 .nav__close {
   display: flex; align-items: center; justify-content: center; flex: none;
   align-self: flex-end;
@@ -266,9 +297,44 @@ a[href^="tel:"]:not(.btn), a[href*="wa.me"]:not(.btn) { white-space: nowrap; }
 }
 .nav__close:hover, .nav__close:focus-visible { background: var(--color-surface); border-color: var(--color-text-muted); }
 
-/* Emergencias dentro del panel móvil: con el menú abierto el drawer cubre la
-   barra superior, y en un sitio de bomberos el 119 no puede quedar inalcanzable. */
-.nav__emergency { display: none; }
+/* Títulos de grupo del panel («Accesos», «Emergencias 24/7»). */
+.nav__group-title, .nav__emergency-title {
+  font-family: var(--font-head); font-size: .74rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted);
+}
+
+/* Accesos: portal de certificados y panel administrativo (T051). */
+.nav__access {
+  display: grid; gap: var(--space-2);
+  padding-top: var(--space-3); border-top: 1px solid var(--color-border);
+}
+.nav__access a {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: 44px; padding: 8px 14px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border); background: #fff;
+  color: var(--color-text); font-weight: 600;
+}
+.nav__access a .ico { color: var(--color-primary); flex: none; }
+.nav__access a:hover, .nav__access a:focus-visible { border-color: var(--color-primary); color: var(--color-primary-hover); text-decoration: none; }
+
+/* Emergencias dentro del panel: con el menú abierto el drawer cubre la barra
+   superior, y en un sitio de bomberos el 119 no puede quedar inalcanzable. */
+.nav__emergency {
+  display: grid; gap: var(--space-2);
+  margin-top: auto; padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.nav__emergency a {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: 44px; padding: 8px 14px; border-radius: var(--radius-md);
+  background: var(--color-primary); color: #fff; font-weight: 600;
+}
+/* La capa táctil deja los tel: en nowrap (a[href^="tel:"]:not(.btn), especificidad 0-2-1) y
+   «123 Línea única de emergencias» desbordaba el panel 21px a 360. Aquí son botones de bloque:
+   mismo peso con [href] y, al ir después, gana. */
+.nav__emergency a[href] { white-space: normal; }
+.nav__emergency a strong { font-weight: 800; font-variant-numeric: tabular-nums; }
+.nav__emergency a:hover, .nav__emergency a:focus-visible { background: var(--color-primary-hover); text-decoration: none; }
 
 .nav__scrim {
   position: fixed; inset: 0; background: rgba(20,23,26,.5);
@@ -276,68 +342,6 @@ a[href^="tel:"]:not(.btn), a[href*="wa.me"]:not(.btn) { white-space: nowrap; }
   transition: opacity var(--dur-base) var(--ease-out);
 }
 .nav__scrim.is-visible { opacity: 1; }
-
-/* Mobile nav (hamburguesa hasta 1279px: 7 ítems + CTA no caben antes) */
-@media (max-width: 1279px) {
-  .nav__toggle { order: 2; }
-  /* El toggle desaparece al abrir: cerrar es tarea del botón del panel,
-     que sí está dentro de la trampa de foco. */
-  .nav[data-open="true"] .nav__toggle { visibility: hidden; }
-  .nav__menu {
-    position: fixed; top: 0; right: 0; bottom: 0;
-    width: min(86vw, 360px);
-    flex-direction: column; align-items: stretch; justify-content: flex-start;
-    gap: var(--space-3); padding: var(--space-4) var(--space-5) var(--space-6);
-    background: #fff; box-shadow: var(--shadow-3);
-    z-index: var(--z-overlay);
-    transform: translateX(100%);
-    /* visibility diferida: el panel cerrado no recibe foco con Tab */
-    visibility: hidden;
-    transition: transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
-    overflow-y: auto;
-  }
-  .nav[data-open="true"] .nav__menu {
-    transform: translateX(0);
-    visibility: visible;
-    transition: transform var(--dur-base) var(--ease-out), visibility 0s;
-  }
-  .nav__list { flex-direction: column; align-items: stretch; gap: var(--space-1); }
-  .nav__link { padding: 14px 12px; font-size: 1.05rem; border-radius: var(--radius-md); }
-  .nav__link[aria-current="page"] { background: var(--color-surface); }
-  .nav__link[aria-current="page"]::after { display: none; }
-  .nav__cta { margin: var(--space-3) 0 0; width: 100%; justify-content: center; }
-
-  .nav__emergency {
-    display: grid; gap: var(--space-2);
-    margin-top: auto; padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-  }
-  .nav__emergency-title {
-    font-family: var(--font-head); font-size: .74rem; font-weight: 700;
-    letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-muted);
-  }
-  .nav__emergency a {
-    display: flex; align-items: center; gap: var(--space-2);
-    min-height: 44px; padding: 8px 14px; border-radius: var(--radius-md);
-    background: var(--color-primary); color: #fff; font-weight: 600;
-  }
-  .nav__emergency a strong { font-weight: 800; font-variant-numeric: tabular-nums; }
-  .nav__emergency a:hover, .nav__emergency a:focus-visible { background: var(--color-primary-hover); text-decoration: none; }
-}
-@media (min-width: 1280px) {
-  .nav__toggle { display: none; }
-  .nav__close { display: none; }
-  .nav__menu { transform: none !important; visibility: visible; gap: var(--space-3); flex: none; }
-  /* Marca en una sola línea (T030): antes se partía en «Bomberos / Voluntarios». Para que
-     quepa sin montarse sobre «Inicio» (le faltaban 52px), el menú se compacta: gap de la
-     lista 8→2px y padding lateral de los enlaces 9→7px (64px libres). Medido a 1280/1440/1920. */
-  .brand__name { white-space: nowrap; }
-  .nav__list { gap: 2px; }
-  /* 7 ítems + CTA dentro de 1140px: la escala por defecto no cabe */
-  .nav__link { padding: 8px 7px; font-size: .9rem; }
-  .nav__link[aria-current="page"]::after { left: 7px; right: 7px; }
-  .nav__cta { margin-left: 0; }
-}
 
 /* ============================================================
    BOTONES

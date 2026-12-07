@@ -239,7 +239,16 @@ Se miden con el mismo arnés de la auditoría (`plan.md` §9), en las 11 página
 | P4 — Portal en la demo | Queda resuelta por la rama: el rediseño sale de `main`, donde no existe el botón «Entrar al portal» (vive en `portal-certificados`). En la demo no aparece. M4 tampoco se reproduce en `main`; T015 se aplica igual como protección. |
 | Rama | Rama nueva `rediseno-mobile-first` desde `main`, en un worktree aparte para no interferir con la sesión que trabaja la spec 002 en `portal-certificados`. |
 
-Siguen abiertas: P3, P5–P10.
+### Decisión del usuario (2026-12-07): menú hamburguesa en todos los anchos
+
+| Pregunta | Decisión |
+|---|---|
+| P7 — Menú en portátiles y PC | Resuelta y ampliada: **todo el menú va en el botón hamburguesa también en PC**. La cabecera queda solo con la marca y el botón «Menú»; los 7 enlaces y «Ser voluntario» se abren en el panel lateral que ya usaba el celular. |
+| Accesos nuevos en el menú | Un grupo **«Accesos»** dentro del panel, con dos enlaces: **«Descargar certificados»**, que lleva al portal (`portal-certificados-production.up.railway.app/`, donde están el ingreso de establecimientos y la consulta por cédula), y **«Panel administrativo»**, que lleva a `/gestion/`. Son URL provisionales de Railway; la spec 003 los pasa a rutas internas. |
+
+Tareas: T050–T053 en `tasks.md`.
+
+Siguen abiertas: P3, P5, P6, P8, P9 y P10.
 
 | # | Pregunta | Por qué importa | Propuesta por defecto |
 |---|---|---|---|
