@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **P0 implementadas y desplegadas (2026-12-06, commit 8910534)** · pendiente T042 (teléfono real, la hace el usuario) · P1/P2 en Borrador |
+| **Estado** | **P0 hechas**: desplegadas el 2026-12-06 (commit 8910534) y probadas por el usuario en su teléfono el 2026-12-07 (T042) · P1/P2 en Borrador |
 | **Prioridades** | **P0** imprescindible para la demo del 2026-12-07 · **P1** deseable · **P2** después |
 | **Presupuesto P0** | ≈ 5 h 15 min de trabajo + ~45 min de margen (una sesión de 4–6 h) |
 
@@ -155,10 +155,12 @@ cumple CE-02) ni T040–T043.
   - Archivos: — (salida fuera del repo).
   - Verificación: CE-01 a CE-12 con resultado anotado; cualquier regresión vuelve a su tarea.
 
-- [ ] **T042 · P0 · 25 min** — Checklist en **teléfono real** (`plan.md` §9.4, 10 puntos), por red
+- [x] **T042 · P0 · 25 min** — Checklist en **teléfono real** (`plan.md` §9.4, 10 puntos), por red
   local o en la URL desplegada; Android como mínimo, iPhone si hay uno a mano.
   - Archivos: —.
   - Verificación: 10/10 (CE-13); anotar el modelo de teléfono y lo que no se pudo probar.
+  - Resultado (2026-12-07): el usuario lo probó en su celular en la URL de Railway y reportó «se ve bien».
+    No anotó el modelo ni los 10 puntos uno por uno.
 
 - [x] **T043 · P0 · 15 min** — Documentación: en `CONTEXTO-DESARROLLO.md` §3 la escala de breakpoints
   (`plan.md` §3) y los tokens nuevos; en §7 los gotchas nuevos (orden de reglas móviles R6; desborde
@@ -188,7 +190,7 @@ cumple CE-02) ni T040–T043.
 | CE-10 marca en 1 línea (PC) | no | 1 línea a 1280/1440/1920, 24px libres hasta el menú | Sí |
 | CE-11 LCP Inicio | 1,5–1,8 s | 1,4 s (URL de Railway, 4G lenta, CPU ×4) | Sí |
 | CE-12 peso Inicio | ≈ 341 KB | ≈ 351 KB (sin imágenes nuevas; mismo `srcset`) | Sí |
-| CE-13 teléfono real | — | Lo prueba el usuario en la URL de Railway | Pendiente |
+| CE-13 teléfono real | — | El usuario lo probó en su celular en la URL de Railway (2026-12-07): «se ve bien». Sin modelo ni puntos uno a uno. | Sí (conformidad del usuario) |
 | CE-14 Lighthouse | no medido | no medido | — |
 | CE-15 `?v` | v=3 | v=4 en las 11 páginas | Sí |
 | CE-16 alto de página (P1) | 12,9 / 9,9 pantallas | 13,2 / 10,2 (la foto en flujo suma ~290px en Inicio; P1) | No (P1) |

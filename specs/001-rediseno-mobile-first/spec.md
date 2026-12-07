@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **Aprobada para P0 — En curso** (P1/P2 siguen en Borrador) |
+| **Estado** | **P0 hecha** (desplegada el 2026-12-06 y aprobada por el usuario en su teléfono el 2026-12-07) · P1/P2 siguen en Borrador |
 | **Fecha** | 2026-12-06 |
 | **Rama** | `rediseno-mobile-first` (sale de `main` @ 9747ebd), en el worktree `.claude/worktrees/rediseno-mobile-first` |
 | **Hito** | Presentación al cliente el **2026-12-07**, mostrada sobre todo **en celular** (también en PC) |
