@@ -1,0 +1,249 @@
+
+## Desborde horizontal (scrollW > W)
+
+## Topbar / primer pantallazo
+320x568 topbar 167 (29%) emerg 94 hero {"el":"section#inicio.hero","top":167,"h":718} cta {"text":"Quiero ser voluntario","top":586,"bottom":645,"aboveFold":false} docH 10756 (18.9 pantallas) toggle true
+360x800 topbar 167 (21%) emerg 94 hero {"el":"section#inicio.hero","top":167,"h":678} cta {"text":"Quiero ser voluntario","top":555,"bottom":614,"aboveFold":true} docH 10295 (12.9 pantallas) toggle true
+390x844 topbar 121 (14%) emerg 48 hero {"el":"section#inicio.hero","top":121,"h":624} cta {"text":"Quiero ser voluntario","top":452,"bottom":511,"aboveFold":true} docH 9908 (11.7 pantallas) toggle true
+768x1024 topbar 167 (16%) emerg 94 hero {"el":"section#inicio.hero","top":167,"h":531} cta {"text":"Quiero ser voluntario","top":489,"bottom":548,"aboveFold":true} docH 7658 (7.5 pantallas) toggle true
+1024x768 topbar 121 (16%) emerg 48 hero {"el":"section#inicio.hero","top":121,"h":501} cta {"text":"Quiero ser voluntario","top":430,"bottom":489,"aboveFold":true} docH 5885 (7.7 pantallas) toggle true
+1280x800 topbar 121 (15%) emerg 48 hero {"el":"section#inicio.hero","top":121,"h":505} cta {"text":"Quiero ser voluntario","top":432,"bottom":491,"aboveFold":true} docH 5754 (7.2 pantallas) toggle false
+1440x900 topbar 121 (13%) emerg 48 hero {"el":"section#inicio.hero","top":121,"h":519} cta {"text":"Quiero ser voluntario","top":439,"bottom":498,"aboveFold":true} docH 5768 (6.4 pantallas) toggle false
+1920x1080 topbar 121 (11%) emerg 48 hero {"el":"section#inicio.hero","top":121,"h":544} cta {"text":"Quiero ser voluntario","top":452,"bottom":511,"aboveFold":true} docH 5794 (5.4 pantallas) toggle false
+
+## Alto de documento (pantallas) por página a 360 y 390
+404                    800px 1.0 | 844px 1.0 | 900px 1.0 | topbar360 0 | h1 {"fs":27.2,"lines":2,"bottom":310} | cta360 {"text":"Ir al inicio","top":435,"bottom":494,"aboveFold":true}
+index                  10295px 12.9 | 9908px 11.7 | 5768px 6.4 | topbar360 167 | h1 {"fs":32,"lines":3,"bottom":378} | cta360 {"text":"Quiero ser voluntario","top":555,"bottom":614,"aboveFold":true}
+quienes-somos          7262px 9.1 | 6958px 8.2 | 4735px 5.3 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":329} | cta360 {"text":"Quiero ser voluntario","top":0,"bottom":0,"aboveFold":true}
+servicios              3783px 4.7 | 3630px 4.3 | 2403px 2.7 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":314} | cta360 {"text":"Solicitar una capacitación","top":0,"bottom":0,"aboveFold":true}
+certificado-y-ventas   7941px 9.9 | 7715px 9.1 | 4829px 5.4 | topbar360 167 | h1 {"fs":27.2,"lines":3,"bottom":359} | cta360 {"text":"Escribir por WhatsApp","top":561,"bottom":620,"aboveFold":true}
+prevencion             7305px 9.1 | 6934px 8.2 | 4896px 5.4 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":314} | cta360 {"text":"Solicitar una charla","top":5982,"bottom":6041,"aboveFold":false}
+comunidad              5441px 6.8 | 5282px 6.3 | 3797px 4.2 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":314} | cta360 {"text":"Quiero ser voluntario","top":4090,"bottom":4149,"aboveFold":false}
+voluntariado           6537px 8.2 | 6241px 7.4 | 3894px 4.3 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":329} | cta360 {"text":"Quiero postularme","top":477,"bottom":535,"aboveFold":true}
+donaciones             5691px 7.1 | 5458px 6.5 | 3515px 3.9 | topbar360 167 | h1 {"fs":27.2,"lines":1,"bottom":299} | cta360 {"text":"Coordinar una entrega","top":0,"bottom":0,"aboveFold":true}
+contacto               4123px 5.2 | 3909px 4.6 | 2400px 2.7 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":314} | cta360 {"text":"Enviar mensaje","top":2260,"bottom":2311,"aboveFold":false}
+politica-de-datos      5203px 6.5 | 4877px 5.8 | 3033px 3.4 | topbar360 167 | h1 {"fs":27.2,"lines":2,"bottom":314} | cta360 undefined
+
+## Objetivos táctiles <44 (no inline) por página, 360
+- 404: 2 (+0 inline)
+     a 23x25 ×1 119
+     a 26x25 ×1 123
+- index: 14 (+7 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 23x25 ×1 119
+     a 26x25 ×1 123
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- quienes-somos: 13 (+2 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- servicios: 15 (+2 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 24x20 ×1 119
+     a 27x20 ×1 123
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- certificado-y-ventas: 13 (+4 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- prevencion: 13 (+6 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- comunidad: 13 (+4 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- voluntariado: 14 (+3 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     input#vol-consentimiento 20x20 ×1 on
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- donaciones: 13 (+5 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- contacto: 14 (+10 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     input#contacto-consent 20x20 ×1 on
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+- politica-de-datos: 13 (+5 inline)
+     a.emergency-bar__line 44x44 ×1 Llamar a la línea única de emergencias 1
+     a 34x16 ×1 Inicio
+     a 40x20 ×1 Inicio
+     a 117x20 ×1 Quiénes somos
+     a 70x20 ×1 Servicios
+     a 161x20 ×1 Certificados y ventas
+     a 85x20 ×1 Prevención
+     a 87x20 ×1 Comunidad
+     a 105x20 ×1 Ser voluntario
+     a 89x20 ×1 Donaciones
+     a 104x20 ×1 310 399 7890
+     a 232x20 ×1 bomberosrestrepo@hotmail.es
+     a 125x20 ×1 Política de datos
+
+## Objetivos táctiles <44 a 1440 (solo distintos de 360)
+   index a.nav__link 56x39 Inicio
+   index a.nav__link 125x39 Quiénes somos
+   index a.nav__link 83x39 Servicios
+   index a.nav__link 104x39 Certificados
+   index a.nav__link 96x39 Prevención
+   index a.nav__link 98x39 Comunidad
+   index a.nav__link 82x39 Contacto
+
+## Texto < 16px a 360 (unión de páginas, por selector)
+   p.site-footer__nature @14.7px                    940 10 págs
+   p @14.7px                                        756 2 págs
+   span.tile__label @13.1px                         709 5 págs
+   p @13.1px                                        630 10 págs
+   p.kicker @12.8px                                 560 9 págs
+   p.site-footer__transparency @13.1px              550 10 págs
+   p.kicker.kicker--light @12.8px                   270 11 págs
+   label @15.2px                                    227 2 págs
+   a.btn.btn--primary @15.7px                       221 10 págs
+   a.btn.btn--secondary @15.7px                     216 5 págs
+   strong @14.4px                                   180 10 págs
+   p.form__note @13.6px                             174 2 págs
+   span.brand__place @11.5px                        150 10 págs
+   span @12.5px                                     150 10 págs
+   label @14.4px                                    124 2 págs
+   li @13.6px                                       123 9 págs
+   cite @14.1px                                     111 3 págs
+   small @10.6px                                    103 4 págs
+   p.contact__map-note @13.1px                      98 2 págs
+   span.stat__label @14.4px                         97 1 págs
+   span.field__help @13.1px                         75 1 págs
+   p.hero__emergency @15.2px                        72 2 págs
+   a @14.4px                                        64 2 págs
+   a @13.6px                                        54 9 págs
+   span.muted-note @14.7px                          45 1 págs
+   span#year @13.1px                                40 10 págs
+   span.badge.badge--inst @11.5px                   39 2 págs
+   span.contact__label @13.1px                      36 1 págs
+   span.badge.badge--comm @11.5px                   36 2 págs
+   button.btn.btn--primary @15.7px                  32 2 págs
+   span.card__more @14.7px                          24 1 págs
+   span.emergency-bar__sep @14.4px                  20 10 págs
+   a @15.2px                                        12 2 págs
+   time.card__date @13.1px                          12 1 págs
+   span.copybox__label @12.5px                      10 1 págs
+   span.req @15.2px                                 9 2 págs
+   span.req @14.4px                                 2 2 págs
+
+## Inputs (360)
+voluntariado input#vol-nombre[text] 16px 328x52 ; input#vol-documento[text] 16px 328x52 ; input#vol-nacimiento[date] 16px 328x54 ; input#vol-telefono[tel] 16px 328x52 ; input#vol-correo[email] 16px 328x52 ; input#vol-direccion[text] 16px 328x52 ; input#vol-ocupacion[text] 16px 328x52 ; select#vol-disponibilidad[select-one] 16px 328x48 ; textarea#vol-motivacion[textarea] 16px 328x130 ; textarea#vol-experiencia[textarea] 16px 328x130 ; input#vol-consentimiento[checkbox] 16px 20x20
+contacto input#contacto-nombre[text] 16px 328x52 ; input#contacto-correo[email] 16px 328x52 ; input#contacto-telefono[tel] 16px 328x52 ; select#contacto-asunto[select-one] 16px 328x48 ; textarea#contacto-mensaje[textarea] 16px 328x154 ; input#contacto-consent[checkbox] 16px 20x20
+
+## Recursos (360)
+404                    {"count":5,"transferKB":11,"encodedKB":146}
+index                  {"count":11,"transferKB":0,"encodedKB":341}
+quienes-somos          {"count":8,"transferKB":71,"encodedKB":272}
+servicios              {"count":6,"transferKB":0,"encodedKB":157}
+certificado-y-ventas   {"count":8,"transferKB":0,"encodedKB":365}
+prevencion             {"count":14,"transferKB":631,"encodedKB":786}
+comunidad              {"count":18,"transferKB":378,"encodedKB":661}
+voluntariado           {"count":7,"transferKB":0,"encodedKB":228}
+donaciones             {"count":7,"transferKB":0,"encodedKB":228}
+contacto               {"count":7,"transferKB":0,"encodedKB":157}
+politica-de-datos      {"count":6,"transferKB":0,"encodedKB":157}
+
+## Extras
+_menu {"menuLeft":55,"menuW":335,"scrollH":844,"clientH":844,"hitInsideMenu":true}
+_modal_index_360x800 {"top":32,"h":736,"w":336,"bodyScroll":true,"closeBtn":"36x36"}
+_modal_index_1440x900 {"top":60,"h":781,"w":660,"bodyScroll":false,"closeBtn":"40x40"}
+_modal_certificado-y-ventas_360x800 {"top":32,"h":736,"w":336,"bodyScroll":true,"closeBtn":"36x36"}
+_modal_certificado-y-ventas_1440x900 {"top":54,"h":792,"w":660,"bodyScroll":true,"closeBtn":"40x40"}
+_modal_servicios_360x800 {"top":32,"h":736,"w":336,"bodyScroll":true,"closeBtn":"36x36"}
+_modal_servicios_1440x900 {"top":80,"h":740,"w":660,"bodyScroll":false,"closeBtn":"40x40"}

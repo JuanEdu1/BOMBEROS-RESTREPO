@@ -4,8 +4,12 @@
 > Aquí está lo que se necesita para escribir código: marca, tokens, URLs de media reales,
 > contenido confirmado y decisiones de implementación.
 >
-> Última actualización: **2 de agosto de 2026** (integración de datos legales, misión/visión
-> oficiales, flyers nuevos y página de certificado/ventas).
+> Última actualización: **6 de diciembre de 2026** (rediseño mobile-first, spec
+> `specs/001-rediseno-mobile-first/`: barra de emergencia en una fila, hero de Inicio con la foto
+> arriba en teléfono, objetivos táctiles de 44px y capa táctil). Anterior: 2 de agosto de 2026
+> (datos legales, misión/visión oficiales, flyers nuevos y página de certificado/ventas).
+>
+> Documentación consolidada del proyecto: `docs/`. Specs (SDD): `specs/`.
 
 ---
 
@@ -218,7 +222,13 @@ Incendios estructurales · incendios forestales · atención prehospitalaria/pri
 - **Performance:** Cloudinary `f_auto,q_auto` + `srcset/sizes` + `loading="lazy"`; `preconnect` a `res.cloudinary.com`; el preload del LCP replica el `srcset`. Videos `preload="none"`. JS vanilla con `defer`. Objetivo Lighthouse: Perf ≥90 móvil, A11y 100.
 - **Cache busting:** `styles.css?v=N` y `main.js?v=N` en todas las páginas (Caddy cachea 24 h). **Subir N al tocar CSS o JS**, si no los visitantes recurrentes no ven el cambio hasta un día después.
 - **Motion:** reveal on-scroll con IntersectionObserver (`once`, ≤500ms); `prefers-reduced-motion` desactiva animaciones, contadores y los `scale` de imágenes. Los `transform` de hover van dentro de `@media (hover: hover)` para que no se queden pegados en táctil.
-- **Responsive:** mobile-first 375/768/1024/1280/1440, sin scroll horizontal; grids con `minmax(0, 1fr)` (con `1fr` a secas una palabra larga desborda la columna).
+- **Responsive:** mobile-first 375/768/1024/1280/1440, sin scroll horizontal; grids con `minmax(0, 1fr)` (con `1fr` a secas una palabra larga desborda la columna). Escala objetivo de breakpoints (spec 001, `plan.md` §3): **600 / 768 / 1024 / 1280**. Hoy conviven otros (559, 640, 700, 860, 900, 960, 980); consolidarlos es la tarea T200.
+- **Barra superior en teléfono (spec 001):** bajo 1024px la `.emergency-bar` es **una sola fila** (`nowrap`, sin etiqueta ni separadores, 44px) y bajo 600px `--header-h` es 60px: barra fija total ≈ 105px. No volver a permitir que se parta en dos filas: además de comerse la pantalla, el salto de 1 a 2 filas al cargar la fuente Inter producía un CLS de 0,119.
+- **Patrón icono + texto:** un párrafo con icono y texto mezclado con `<a>`/`<strong>` (`.hero__emergency`, `.services__foot-text`) va en **bloque con el icono en `position:absolute`**, nunca en `flex`/`inline-flex`: en flex cada trozo de texto se vuelve un ítem y la frase sale partida en columnas («Llama ya al │ 119 │ o al │ 123 │ .»).
+- **Orden de las reglas móviles:** los bloques `@media (max-width: …)` del final de `styles.css` pisan a las reglas base con la misma especificidad. Ejemplo real: `.framed img { aspect-ratio: 16/10 }` (767px) pisaba a `.framed--poster img { aspect-ratio: auto }` y dejaba los flyers como miniaturas; la excepción del póster va **después** dentro del mismo bloque.
+- **Hero de Inicio en teléfono (< 600px):** la foto va arriba, en flujo y en 16:10, y el texto debajo sobre fondo oscuro; desde 600px vuelve la foto de fondo con velo. Es el mismo `<img>`: no tocar `srcset`, `sizes` ni el preload por este cambio.
+- **Capa táctil:** `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation` en controles, `user-select: none` solo en botones/tiles, `:active` como respuesta al toque, y los `transform` de hover dentro de `@media (hover: hover) and (pointer: fine)`. **Nunca** desactivar el zoom en el meta viewport. Teléfonos en texto con `nowrap` (no en `.btn`, que bajo 600px sí puede bajar de línea).
+- **Verificación responsive:** `scripts/auditoria/` (arnés por CDP; ver su README). El desborde real se lee en `innerWidth` mayor que el ancho emulado, no solo en `scrollWidth`.
 - **SEO:** `<title>`/`description` únicos y dentro de límite; Open Graph + `twitter:image`; JSON-LD `NGO/FireStation/LocalBusiness` **idéntico y completo en todas las páginas** (incluye `legalName`, `taxID`, `email`); `FAQPage` en prevención; `Service` en certificado-y-ventas.
 - **Sin emojis como iconos.** Una sola familia (Lucide SVG, trazo 2px, `currentColor`).
 

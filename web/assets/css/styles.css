@@ -41,6 +41,8 @@
   /* Tipografía */
   --font-head: 'Archivo', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Título del hero de Inicio: 32px en teléfono → 48px en PC (antes topaba en 41,6px) */
+  --fs-display: clamp(2rem, 1.2rem + 2.6vw, 3rem);
 
   /* Espaciado 4/8 */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
@@ -106,6 +108,16 @@ button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 3px; }
 ::selection { background: var(--color-primary); color: #fff; }
 
+/* Capa táctil (spec 001, T025): sin el destello gris al tocar, sin la espera del doble toque
+   y sin seleccionar el texto de los controles con una pulsación larga. El zoom NO se desactiva. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, input, select, textarea, [role="button"] { touch-action: manipulation; }
+.btn, .tile, .nav__toggle, .nav__close, .modal__close, .video__play { -webkit-user-select: none; user-select: none; }
+
+/* Teléfonos en texto: nunca partidos en dos líneas («310 399 / 7890»). Los .btn quedan fuera
+   porque en teléfono sí pueden bajar de línea (ver BOTONES). */
+a[href^="tel:"]:not(.btn), a[href*="wa.me"]:not(.btn) { white-space: nowrap; }
+
 /* ---------- UTILIDADES ---------- */
 .container { width: 100%; max-width: var(--container-xl); margin-inline: auto; padding-inline: var(--gutter); }
 
@@ -164,12 +176,26 @@ button { font: inherit; cursor: pointer; }
   display: inline-flex; align-items: center; gap: 6px;
   color: #fff; font-weight: 500; text-decoration: none;
   padding: 6px 8px; border-radius: var(--radius-sm);
-  min-height: 44px;
+  min-height: 44px; white-space: nowrap;
 }
 .emergency-bar__line strong { font-weight: 800; font-variant-numeric: tabular-nums; }
 .emergency-bar__line:hover, .emergency-bar__line:focus-visible { background: rgba(0,0,0,.18); text-decoration: none; }
+.emergency-bar__line:active { background: rgba(0,0,0,.24); }
 .emergency-bar__sep { color: rgba(255,255,255,.5); }
-@media (min-width: 600px) { .emergency-bar__inner { justify-content: flex-start; } }
+
+/* Bajo 1024px: UNA sola fila de tres accesos (119 · 123 · estación), 44px de alto.
+   Antes la barra se partía en 2 filas (167px de barra fija a 360px, 21 % de la pantalla) y,
+   al llegar la fuente Inter, el salto de 1 a 2 filas empujaba la página (CLS 0,119).
+   Con nowrap y sin etiqueta ni separadores no puede volver a partirse. */
+@media (max-width: 1023px) {
+  .emergency-bar__inner {
+    flex-wrap: nowrap; justify-content: space-between; gap: 2px;
+    padding-block: 0; min-height: 44px;
+  }
+  .emergency-bar__label, .emergency-bar__sep { display: none; }
+  .emergency-bar__line { flex: 1 1 0; justify-content: center; padding-inline: 4px; }
+}
+@media (min-width: 1024px) { .emergency-bar__inner { justify-content: flex-start; } }
 
 /* ---------- SITE HEADER / NAV ---------- */
 /* OJO: nada de backdrop-filter/filter/transform aquí: crearía un bloque contenedor
@@ -192,6 +218,18 @@ button { font: inherit; cursor: pointer; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand__name { font-family: var(--font-head); font-weight: 800; font-size: 1.02rem; letter-spacing: -.01em; }
 .brand__place { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-primary-hover); font-weight: 700; }
+
+/* Encabezado compacto en teléfono (T011): con la barra de emergencia en una fila,
+   la barra fija completa queda en ~105px (antes 167px); en tablet, ~109px. */
+.brand { min-height: 44px; }
+@media (max-width: 1023px) {
+  :root { --header-h: 64px; }
+}
+@media (max-width: 599px) {
+  :root { --header-h: 60px; }
+  .brand__logo { width: 40px; height: 40px; }
+  .brand { gap: var(--space-2); }
+}
 
 .nav { display: flex; align-items: center; }
 .nav__toggle {
@@ -290,9 +328,14 @@ button { font: inherit; cursor: pointer; }
   .nav__toggle { display: none; }
   .nav__close { display: none; }
   .nav__menu { transform: none !important; visibility: visible; gap: var(--space-3); flex: none; }
+  /* Marca en una sola línea (T030): antes se partía en «Bomberos / Voluntarios». Para que
+     quepa sin montarse sobre «Inicio» (le faltaban 52px), el menú se compacta: gap de la
+     lista 8→2px y padding lateral de los enlaces 9→7px (64px libres). Medido a 1280/1440/1920. */
+  .brand__name { white-space: nowrap; }
+  .nav__list { gap: 2px; }
   /* 7 ítems + CTA dentro de 1140px: la escala por defecto no cabe */
-  .nav__link { padding: 8px 9px; font-size: .9rem; }
-  .nav__link[aria-current="page"]::after { left: 9px; right: 9px; }
+  .nav__link { padding: 8px 7px; font-size: .9rem; }
+  .nav__link[aria-current="page"]::after { left: 7px; right: 7px; }
   .nav__cta { margin-left: 0; }
 }
 
@@ -308,10 +351,17 @@ button { font: inherit; cursor: pointer; }
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:hover { text-decoration: none; }
+/* El "levantado" solo con puntero real: en táctil el :hover se queda pegado después del toque */
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
 .btn:active { transform: scale(.985); }
 .btn--lg { min-height: 52px; padding: 14px 26px; font-size: 1.05rem; }
 .btn--block { width: 100%; }
+/* Teléfono (T015): un botón con texto largo baja de línea en vez de salirse de la pantalla
+   (body tiene overflow-x:hidden, así que lo que se sale queda inalcanzable). */
+@media (max-width: 599px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+}
 
 .btn--primary { background: var(--color-primary); color: #fff; box-shadow: 0 4px 14px rgba(231,17,24,.28); }
 .btn--primary:hover, .btn--primary:focus-visible { background: var(--color-primary-hover); box-shadow: 0 6px 18px rgba(231,17,24,.34); }
@@ -343,14 +393,15 @@ button { font: inherit; cursor: pointer; }
   background-image: var(--chevron-band);
   opacity: .95;
 }
+/* max-width en los hijos y no en el .container: el texto arranca alineado con el logo en PC (T102) */
 .hero__content {
   position: relative; z-index: 1;
   padding-block: clamp(var(--space-6), 7vh, 76px);
-  max-width: 720px;
 }
+.hero__content > * { max-width: 720px; }
 .hero__title {
   color: #fff;
-  font-size: clamp(2rem, 1.2rem + 2.6vw, 2.6rem);
+  font-size: var(--fs-display);
   font-weight: 900; line-height: 1.05; letter-spacing: -.02em;
   text-shadow: 0 2px 20px rgba(0,0,0,.45);
   margin-bottom: var(--space-4);
@@ -362,15 +413,39 @@ button { font: inherit; cursor: pointer; }
   color: rgba(255,255,255,.92); max-width: 58ch; margin-bottom: var(--space-5);
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6); }
+/* Patrón icono + texto (T012): bloque con el icono posicionado, NO flex. Con inline-flex cada
+   trozo de texto, <a> o <strong> se volvía una columna («Llama ya al │ 119 │ o al │ 123 │ .»). */
 .hero__emergency {
-  display: inline-flex; align-items: center; gap: var(--space-2);
+  display: inline-block; position: relative; max-width: 100%;
   font-size: .95rem; color: #fff; font-weight: 600;
-  background: rgba(0,0,0,.35); padding: 10px 16px; border-radius: var(--radius-pill);
+  background: rgba(0,0,0,.35); padding: 10px 16px 10px calc(16px + 18px + var(--space-2));
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(4px);
 }
+.hero__emergency > .ico { position: absolute; left: 16px; top: calc(10px + .825em - 9px); }
 .hero__emergency a { color: var(--color-accent); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 599px) {
+  /* En teléfono ocupa dos líneas: una píldora de dos líneas se ve deforme */
+  .hero__emergency { border-radius: var(--radius-lg); }
+}
 @media (max-width: 559px) {
   .hero__actions .btn { width: 100%; }
+}
+
+/* Hero de Inicio en teléfono — opción A de la spec 001 (T013): la foto del equipo arriba,
+   completa y sin texto encima, y el contenido debajo sobre fondo oscuro. Antes la foto quedaba
+   casi oculta bajo el velo y el texto. Mismo <img>, srcset, sizes y preload: no cambia la
+   imagen que se descarga. Desde 600px el hero sigue como siempre (foto de fondo con velo). */
+@media (max-width: 599px) {
+  .hero { background: linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink) 45%, #4a0a0d 100%); }
+  .hero__media { position: relative; inset: auto; z-index: 0; aspect-ratio: 16 / 10; }
+  .hero__img { object-position: center 40%; }
+  /* El velo se limita a la foto: un degradado al pie que la funde con el fondo */
+  .hero__overlay {
+    inset: 0 0 auto 0; aspect-ratio: 16 / 10; z-index: 1;
+    background: linear-gradient(180deg, rgba(21,23,26,0) 62%, var(--color-ink) 100%);
+  }
+  .hero__content { padding-block: var(--space-4) var(--space-7); }
 }
 
 /* ============================================================
@@ -491,7 +566,13 @@ button { font: inherit; cursor: pointer; }
   background: var(--color-tint-red); border: 1px solid var(--color-tint-red-border); border-radius: var(--radius-xl);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
 }
-.services__foot-text { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-primary-hover); font-weight: 600; }
+/* Patrón icono + texto (T012): bloque con el icono posicionado, no flex (ver .hero__emergency) */
+.services__foot-text {
+  position: relative; flex: 1 1 18rem; min-width: 0;
+  padding-left: calc(20px + var(--space-2));
+  color: var(--color-primary-hover); font-weight: 600;
+}
+.services__foot-text > .ico { position: absolute; left: 0; top: calc(.825em - 10px); }
 .services__foot-text strong { font-weight: 800; }
 /* Variante neutra: evita dos bandas rojas seguidas cuando hay dos pies en la misma sección */
 .services__foot--neutral { background: var(--color-surface); border-color: var(--color-border); }
@@ -524,7 +605,7 @@ button { font: inherit; cursor: pointer; }
   box-shadow: var(--shadow-2);
 }
 .framed__badge strong { font-family: var(--font-head); font-weight: 900; font-size: 1.7rem; }
-.framed__badge small { font-size: .72rem; opacity: .92; margin-top: 3px; }
+.framed__badge small { font-size: .75rem; opacity: .92; margin-top: 3px; }
 
 /* :not(.kicker) — si no, el gris del párrafo le gana al rojo del kicker por especificidad */
 .split__body > p:not(.kicker) { color: var(--color-text-muted); margin-bottom: var(--space-4); font-size: 1rem; }
@@ -569,7 +650,9 @@ button { font: inherit; cursor: pointer; }
   transition: transform var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
 }
 .video__play svg { margin-left: 4px; }
-.video__play:hover, .video__play:focus-visible { transform: scale(1.06); background: var(--color-primary-hover); }
+.video__play:hover, .video__play:focus-visible { background: var(--color-primary-hover); }
+@media (hover: hover) and (pointer: fine) { .video__play:hover { transform: scale(1.06); } }
+.video__play:focus-visible { transform: scale(1.06); }
 .video__play.is-hidden { display: none; }
 .video-info h2 { margin-bottom: var(--space-4); }
 .video-info > p { color: var(--color-text-muted); font-size: 1rem; margin-bottom: var(--space-4); }
@@ -586,6 +669,7 @@ button { font: inherit; cursor: pointer; }
   padding-block: clamp(var(--space-7), 7vw, var(--space-8));
 }
 @media (min-width: 860px) { .cta-band__inner { grid-template-columns: 1.6fr 1fr; gap: var(--space-7); } }
+.cta-band__inner h2 { margin-bottom: var(--space-3); }
 .cta-band--volunteer h2 { color: #fff; }
 .cta-band--volunteer p { color: rgba(255,255,255,.92); font-size: 1.08rem; max-width: 56ch; }
 .cta-band--support p { color: var(--color-text-muted); font-size: 1.08rem; max-width: 60ch; }
@@ -635,7 +719,9 @@ button { font: inherit; cursor: pointer; }
   color: var(--color-text); font-weight: 600; background: #fff;
   transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.social-link:hover, .social-link:focus-visible { color: var(--color-primary-hover); border-color: var(--color-primary); transform: translateY(-1px); text-decoration: none; }
+.social-link:hover, .social-link:focus-visible { color: var(--color-primary-hover); border-color: var(--color-primary); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .social-link:hover { transform: translateY(-1px); } }
+.contact h3 + .contact__social { margin-top: var(--space-3); }
 
 .contact__map { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-2); min-height: 320px; position: relative; display: flex; flex-direction: column; }
 .contact__map iframe { flex: 1; min-height: 280px; }
@@ -675,6 +761,18 @@ button { font: inherit; cursor: pointer; }
 .site-footer__col a:hover, .site-footer__col a:focus-visible { color: #fff; }
 .site-footer__contact li { line-height: 1.5; }
 .site-footer__contact { display: grid; gap: var(--space-3); }
+/* Táctil (T020): enlaces del footer de ≥44px de alto (antes 20px). Solo bajo 1024px: en PC
+   el footer conserva su ritmo compacto. */
+@media (max-width: 1023px) {
+  .site-footer__col ul { gap: 0; }
+  /* padding/margin lateral que se compensan: «Inicio» llega a 44px de ancho sin correrse */
+  .site-footer__col ul a {
+    display: inline-block; min-width: 44px; padding: 10px 4px; margin-inline: -4px;
+    overflow-wrap: anywhere;
+  }
+  .site-footer__contact a { text-align: center; }
+  .site-footer__contact li { padding-block: 2px; }
+}
 
 .site-footer__social { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); }
 .site-footer__social a {
@@ -700,7 +798,7 @@ button { font: inherit; cursor: pointer; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
   .btn:hover, .card--tip:hover, .card--post:hover, .social-link:hover, .video__play:hover, .video__play:focus-visible { transform: none; }
-  .tile:hover { transform: none; }
+  .tile:hover, .tile:active { transform: none; }
   .tile:hover .tile__icon { transform: none; }
   .card--post:hover .card__media img, .card--post:focus-within .card__media img,
   .gallery-item:hover img, .gallery-item:focus-visible img { transform: none; }
@@ -711,13 +809,27 @@ button { font: inherit; cursor: pointer; }
    ============================================================ */
 .page-hero { position: relative; isolation: isolate; color: #fff; overflow: hidden; background: var(--color-navy); }
 .page-hero__chevrons { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background-image: var(--chevron-band); z-index: 0; }
-.page-hero__inner { position: relative; z-index: 1; padding-block: clamp(var(--space-7), 7vw, var(--space-8)); max-width: 760px; }
+/* El ancho máximo va en los hijos, no en el .container (que se centraría): así el texto del
+   hero arranca en el mismo borde que el logo y el contenido en PC (T102). */
+.page-hero__inner { position: relative; z-index: 1; padding-block: clamp(var(--space-7), 7vw, var(--space-8)); }
+.page-hero__inner > * { max-width: 760px; }
+/* 404: bloque centrado */
+.page-hero__inner--center { max-width: 760px; }
 .page-hero h1 { color: #fff; font-size: clamp(1.7rem, 1.1rem + 2.2vw, 2.3rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: var(--space-3); text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.4); }
 .page-hero__lede { color: rgba(255,255,255,.92); font-size: clamp(1rem, .96rem + .3vw, 1.12rem); max-width: 60ch; }
+.page-hero__lede + .hero__actions { margin-top: var(--space-5); margin-bottom: 0; }
 
 .breadcrumbs { font-size: .85rem; }
-.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: var(--space-3); }
-.breadcrumbs a { color: var(--color-text-muted); }
+/* El padding vertical pasa del <ol> al enlace: misma altura total, pero el área táctil
+   de «Inicio» crece de 34×16 a ≥44×44 (T020). */
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: 0; }
+.breadcrumbs li { padding-block: var(--space-3); }
+.breadcrumbs li:has(a) { padding-block: 0; }
+.breadcrumbs a {
+  display: inline-block; min-width: 44px; min-height: 44px;
+  padding: 11px 6px; margin-inline: -6px; text-align: center;
+  color: var(--color-text-muted);
+}
 .breadcrumbs a:hover, .breadcrumbs a:focus-visible { color: var(--color-primary-hover); }
 .breadcrumbs [aria-current] { color: var(--color-text); font-weight: 600; }
 .breadcrumbs li:not(:last-child)::after { content: "/"; margin-left: 6px; color: var(--color-text-muted); }
@@ -753,9 +865,13 @@ button { font: inherit; cursor: pointer; }
   border-color: var(--color-focus); outline: none; box-shadow: 0 0 0 3px rgba(27,42,74,.16);
 }
 .field__help { font-size: .82rem; color: var(--color-text-muted); }
-.field--check { display: flex; gap: var(--space-2); align-items: flex-start; margin-top: var(--space-2); }
-.field--check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; flex: none; }
-.field--check label { font-weight: 400; font-size: .9rem; color: var(--color-text-muted); }
+/* Consentimiento (T022): casilla de 24px y fila de ≥44px; el <label> también marca la casilla */
+.field--check { display: flex; gap: var(--space-3); align-items: flex-start; margin-top: var(--space-2); min-height: 44px; }
+.field--check input { min-height: 0; width: 24px; height: 24px; margin-top: 1px; flex: none; accent-color: var(--color-primary); }
+.field--check label { font-weight: 400; font-size: .9rem; color: var(--color-text-muted); padding-block: 2px; }
+@media (max-width: 599px) {
+  .form button[type="submit"] { width: 100%; }
+}
 .form__note { font-size: .85rem; color: var(--color-text-muted); margin-top: var(--space-3); display: inline-flex; gap: var(--space-2); align-items: flex-start; }
 
 /* Proceso por pasos */
@@ -765,7 +881,7 @@ button { font: inherit; cursor: pointer; }
 .step-card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-5); box-shadow: var(--shadow-1); }
 .step-card__num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary); color: #fff; font-family: var(--font-head); font-weight: 800; margin-bottom: var(--space-3); }
 .step-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-.step-card p { color: var(--color-text-muted); font-size: .92rem; }
+.step-card p { color: var(--color-text-muted); font-size: 1rem; }
 
 /* Checklist (requisitos, en qué se invierte, etc.) */
 .checklist { display: grid; gap: var(--space-3); }
@@ -851,6 +967,8 @@ button { font: inherit; cursor: pointer; }
   transition: opacity var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 .tile:focus-visible::after { opacity: 1; background-color: var(--color-tint-red); color: var(--color-primary); }
+/* Respuesta al toque en táctil (no hay hover) */
+.tile:active { transform: scale(.98); border-color: var(--color-border-strong); }
 @media (hover: hover) {
   .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: var(--color-border-strong); }
   .tile:hover::after { opacity: 1; background-color: var(--color-tint-red); color: var(--color-primary); }
@@ -884,7 +1002,7 @@ button { font: inherit; cursor: pointer; }
 
 .modal__close {
   position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1;
-  display: grid; place-items: center; width: 40px; height: 40px;
+  display: grid; place-items: center; width: 44px; height: 44px;
   border: 1px solid var(--color-border); border-radius: var(--radius-pill);
   background: #fff; color: var(--color-text-muted); cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
@@ -893,7 +1011,7 @@ button { font: inherit; cursor: pointer; }
 
 .modal__head {
   flex: none; display: flex; align-items: center; gap: var(--space-3);
-  padding: var(--space-5) calc(40px + var(--space-3) * 2) var(--space-4) var(--space-5);
+  padding: var(--space-5) calc(44px + var(--space-3) * 2) var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--color-border);
 }
 .modal__icon {
@@ -948,13 +1066,17 @@ button { font: inherit; cursor: pointer; }
 
   /* Tiles y ventana de detalle en pantalla pequeña */
   .grid--tiles { gap: var(--space-2); }
-  .tile { padding: var(--space-4) var(--space-2) var(--space-3); gap: var(--space-2); font-size: .82rem; }
+  /* Etiqueta a 14px (antes 13,1px) */
+  .tile { padding: var(--space-4) var(--space-2) var(--space-3); gap: var(--space-2); font-size: .875rem; }
+  /* Sin tile huérfano: con un número impar, el último ocupa las dos columnas */
+  .grid--tiles > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .tile__icon { width: 40px; height: 40px; border-radius: var(--radius-md); }
   .tile__icon svg { width: 20px; height: 20px; }
   .tile::after { top: 6px; right: 6px; width: 18px; height: 18px; background-size: 8px 1.6px, 1.6px 8px; }
   .modal { width: calc(100% - var(--space-3) * 2); max-height: 92dvh; }
-  .modal__close { width: 36px; height: 36px; top: var(--space-2); right: var(--space-2); }
-  .modal__head { padding: var(--space-4) calc(36px + var(--space-2) * 2) var(--space-3) var(--space-4); }
+  /* Cerrar a 44×44 también en teléfono (antes 36px) */
+  .modal__close { width: 44px; height: 44px; top: var(--space-2); right: var(--space-2); }
+  .modal__head { padding: var(--space-4) calc(44px + var(--space-2) * 2) var(--space-3) var(--space-4); }
   .modal__icon { width: 40px; height: 40px; }
   .modal__title { font-size: 1.02rem; }
   .modal__body { padding: var(--space-4); gap: var(--space-3); }
@@ -966,13 +1088,17 @@ button { font: inherit; cursor: pointer; }
   .split { gap: var(--space-5); }
   .framed { max-width: 340px; margin-inline: auto; }
   .framed img { aspect-ratio: 16 / 10; }
+  /* Flyers verticales completos (T014): la regla de arriba (misma especificidad, más abajo en
+     el archivo) pisaba a .framed--poster img y los dejaba como miniaturas de ~160px dentro de
+     una caja gris. Esta va DESPUÉS a propósito: no moverla por encima de .framed img. */
+  .framed--poster img { aspect-ratio: auto; object-fit: contain; }
   .framed::before { display: none; }
   .framed__badge {
     left: 6px; top: 8px; padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-md);
   }
   .framed__badge strong { font-size: 1.3rem; }
-  .framed__badge small { font-size: .66rem; }
+  .framed__badge small { font-size: .75rem; }
   .quote p { font-size: 1.02rem; }
 
   /* Campaña · Certificación bomberil: video vertical más pequeño */
