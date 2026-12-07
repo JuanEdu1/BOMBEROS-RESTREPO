@@ -19,9 +19,11 @@
 
 El usuario y la contraseña del panel no se escriben en el repositorio.
 
-El sitio público todavía no enlaza la consulta: el botón «Consultar mi certificado» solo está en la rama
-`portal-certificados` y apunta a `certificados.bomberosrestrepo.org`, que aún no existe. En la demo se
-entra directo por la URL de la consulta.
+Desde `3cc5977` (en `main` y en línea desde el 7 de diciembre), el menú del sitio público tiene un
+grupo **«Accesos»** que lleva al inicio del portal y al panel, y desde el inicio del portal se llega a
+la consulta con su tarjeta. El botón «Consultar mi certificado» de `certificado-y-ventas.html` sigue
+solo en la rama `portal-certificados`, apuntando a `certificados.bomberosrestrepo.org`, que aún no
+existe.
 
 ## Datos de muestra
 
@@ -44,8 +46,9 @@ devuelven `application/pdf`.
 
 ## Guion (unos 5 minutos)
 
-1. **Lo que ve la persona.** Abrir la consulta en el celular o en el proyector. Señalar que no pide
-   cuenta ni contraseña, solo la cédula, y que debajo está el aviso de tratamiento de datos.
+1. **Lo que ve la persona.** Abrir la consulta en el celular o en el proyector, directo por su URL o
+   desde el sitio: menú → **Accesos** → portal → tarjeta de la consulta. Señalar que no pide cuenta ni
+   contraseña, solo la cédula, y que debajo está el aviso de tratamiento de datos.
 2. Escribir **1.234.567.890**, con o sin puntos, y pulsar **Consultar**.
 3. **Resultados:** los dos certificados, cada uno con el curso, el número, las fechas y el estado. La
    cédula no queda en la dirección del navegador.
