@@ -5,6 +5,11 @@
 > Documentación consolidada con corte al **6 de diciembre de 2026**.
 > Último commit del repositorio: **3 de agosto de 2026** (`9c31e6d`, rama `portal-certificados`).
 >
+> **Actualización del 7 de diciembre de 2026** (rama `portal-certificados`): [04](04-portal-certificados.md),
+> [05](05-despliegue-y-operacion.md), [08](08-historial-y-estado.md) y
+> [09](09-pendientes-y-riesgos.md) incluyen la consulta del certificado bomberil por cédula (spec
+> [`002-certificado-bomberil`](../specs/002-certificado-bomberil/)). El resto conserva el corte del 6.
+>
 > **Fuente de verdad:** el código. Esta carpeta se escribió leyendo el código y contrastándolo con
 > los documentos anteriores (`README.md`, `CONTEXTO-DESARROLLO.md`, `PLAN-DE-ACCION.md`,
 > `PREGUNTAS-LEGALES-CLIENTE.md`, `portal/README.md`). Cuando un documento anterior dice otra cosa
@@ -39,7 +44,7 @@ administrativo de la estación.
 | Sitio estático (`web/`) | Construido, en `main` | 11 páginas, desplegado en la URL provisional de Railway (la URL exacta no está en el repo: **Por confirmar**). |
 | Dominio `bomberosrestrepo.org` | No comprado a agosto de 2026 | Estado actual **Por confirmar**. El código sigue preparado para ese dominio. |
 | Bloqueo de indexación temporal | Activo | Verificado el 2026-12-06: `noindex` en las 9 páginas públicas y `Disallow: /` en `robots.txt`. Mientras siga, el sitio no aparece en Google. |
-| Portal de certificados (`portal/`) | Construido y probado, **solo en la rama `portal-certificados`** | 27 pruebas automáticas pasan (ejecutadas el 2026-12-06). No está fusionado en `main`. Despliegue en Railway: **Por confirmar** (los documentos lo dan como no desplegado). |
+| Portal de certificados (`portal/`) | Construido y probado, **solo en la rama `portal-certificados`** | Portal de establecimientos y, desde el 7 de diciembre de 2026, consulta del certificado bomberil por cédula (construida con supuestos pendientes de confirmar con la entidad). 74 pruebas automáticas pasan (ejecutadas el 2026-12-07). No está fusionado en `main`. Despliegue en Railway: **Por confirmar** (los documentos lo dan como no desplegado). |
 | Formularios (voluntariado y contacto) | Funcionan por WhatsApp | No hay backend: no queda registro en base de datos. |
 | Términos y condiciones | No existen | Se espera la respuesta de la entidad al cuestionario legal (`PREGUNTAS-LEGALES-CLIENTE.md`). Si ya se envió o se respondió: **Por confirmar**. |
 | Política de datos | Texto modelo | Pendiente de revisión legal; no menciona WhatsApp ni el portal. |
@@ -49,9 +54,9 @@ administrativo de la estación.
 
 1. Comprar el dominio, conectarlo en Railway y retirar el bloqueo de indexación
    ([05](05-despliegue-y-operacion.md#bloqueo-de-indexación-temporal)).
-2. Decidir cuándo fusionar `portal-certificados` en `main`: al fusionar, el botón «Entrar al portal de
-   certificados» queda publicado apuntando a un subdominio que todavía no existe
-   ([09](09-pendientes-y-riesgos.md)).
+2. Decidir cuándo fusionar `portal-certificados` en `main`: al fusionar, los botones «Entrar al portal
+   de certificados» y «Consultar mi certificado» quedan publicados apuntando a un subdominio que
+   todavía no existe ([09](09-pendientes-y-riesgos.md)).
 3. Obtener de la entidad las respuestas pendientes (cuestionario legal, cifras, servicios oficiales,
    requisitos de voluntariado, datos de donación, horario, logo SVG).
 4. Antes de abrir el portal a establecimientos reales: respaldos del volumen `/data`, bloqueo de

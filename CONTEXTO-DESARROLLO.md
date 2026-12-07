@@ -4,10 +4,12 @@
 > Aquí está lo que se necesita para escribir código: marca, tokens, URLs de media reales,
 > contenido confirmado y decisiones de implementación.
 >
-> Última actualización: **6 de diciembre de 2026** (rediseño mobile-first, spec
-> `specs/001-rediseno-mobile-first/`: barra de emergencia en una fila, hero de Inicio con la foto
-> arriba en teléfono, objetivos táctiles de 44px y capa táctil). Anterior: 2 de agosto de 2026
-> (datos legales, misión/visión oficiales, flyers nuevos y página de certificado/ventas).
+> Última actualización: **7 de diciembre de 2026** (certificado bomberil por cédula, spec
+> `specs/002-certificado-bomberil/`, en la rama `portal-certificados`: §6, §8-bis y §9). Anteriores:
+> 6 de diciembre de 2026 (rediseño mobile-first, spec `specs/001-rediseno-mobile-first/`: barra de
+> emergencia en una fila, hero de Inicio con la foto arriba en teléfono, objetivos táctiles de 44px y
+> capa táctil) y 2 de agosto de 2026 (datos legales, misión/visión oficiales, flyers nuevos y página de
+> certificado/ventas).
 >
 > Documentación consolidada del proyecto: `docs/`. Specs (SDD): `specs/`.
 
@@ -208,7 +210,7 @@ Incendios estructurales · incendios forestales · atención prehospitalaria/pri
 
 **Footer (4 columnas):** identidad+lema / navegación (8 enlaces) / contacto (dirección, tel, correo, emergencias, política) / redes + CTA. Franja legal: `© <año> Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8`.
 
-**Anclas por página (deep-linking):** quienes-somos (`#mision`, `#vision`, `#lema`, `#naturaleza`, `#principios`, `#financiacion`, `#equipo`), certificado-y-ventas (`#certificado`, `#verificacion`, `#tramite`, `#ventas`, `#transparencia`), prevencion (`#campanas`, `#faq`), voluntariado (`#proceso`, `#formulario`).
+**Anclas por página (deep-linking):** quienes-somos (`#mision`, `#vision`, `#lema`, `#naturaleza`, `#principios`, `#financiacion`, `#equipo`), certificado-y-ventas (`#certificado`, `#verificacion`, `#tramite`, `#descargar` y `#consulta-cedula` —estos dos, solo en la rama `portal-certificados` hasta fusionarla—, `#ventas`, `#transparencia`), prevencion (`#campanas`, `#faq`), voluntariado (`#proceso`, `#formulario`).
 
 ---
 
@@ -308,7 +310,8 @@ entrega del certificado de seguridad humana sin que el establecimiento vuelva a 
 
 **Técnico**
 - **Comprar `bomberosrestrepo.org` y apuntarlo en Railway** (README §Dominio propio). Al hacerlo, retirar el bloqueo de indexación temporal — mientras siga puesto, el sitio no aparece en Google.
-- **Desplegar `portal/` y conectar `certificados.bomberosrestrepo.org`**: hasta entonces el botón «Entrar al portal de certificados» de `certificado-y-ventas.html` no lleva a ninguna parte. Requiere volumen en `/data` y respaldo periódico (ver `portal/README.md`).
+- **Desplegar `portal/` y conectar `certificados.bomberosrestrepo.org`**: hasta entonces los botones «Entrar al portal de certificados» (`#descargar`) y «Consultar mi certificado» (`#consulta-cedula`) de `certificado-y-ventas.html` no llevan a ninguna parte. Requiere volumen en `/data` y respaldo periódico (ver `portal/README.md`).
+- **Certificado bomberil por cédula (spec 002):** confirmar con la entidad las preguntas PA-1 a PA-8 (spec §7). Se construyó con los supuestos del borrador: PA-1 (qué es el certificado bomberil) y PA-2 (si basta la cédula o se pide un segundo dato) son las que más cambiarían el código. La carga masiva (fase P2) depende de PA-4. Falta medir con el personal el tiempo de carga de un curso (CE-4) y construir la imagen Docker del portal.
 - Backend real de formularios (hoy van a WhatsApp, no queda registro en BD).
 - CSP estricta con nonces.
 - Revisión legal de `politica-de-datos.html` (es texto modelo).

@@ -1,8 +1,9 @@
 # 09 · Pendientes y riesgos
 
-> Corte: 6 de diciembre de 2026. Consolida los pendientes de `CONTEXTO-DESARROLLO.md` §9,
-> `portal/README.md` («Pendientes») y `PREGUNTAS-LEGALES-CLIENTE.md`, más los riesgos detectados al
-> revisar el código para esta documentación.
+> Corte: 7 de diciembre de 2026. Consolida los pendientes de `CONTEXTO-DESARROLLO.md` §9,
+> `portal/README.md` («Pendientes»), `PREGUNTAS-LEGALES-CLIENTE.md` y la spec
+> `specs/002-certificado-bomberil/` (consulta del certificado bomberil por cédula), más los riesgos
+> detectados al revisar el código para esta documentación.
 
 ## Pendientes con la entidad
 
@@ -50,6 +51,29 @@ entidad y qué respondió: **Por confirmar**. Las 9 preguntas prioritarias:
 
 Cada pregunta del cuestionario trae el supuesto que se usa si la entidad no responde.
 
+La sección 9 del cuestionario (9.1 a 9.4) recoge las preguntas legales de la consulta por cédula; el
+cierre pasó a ser la sección 10.
+
+### Certificado bomberil por cédula (spec 002)
+
+La función está construida en la rama `portal-certificados` **con los supuestos del borrador** (spec
+§7), por decisión del usuario del 6 de diciembre de 2026. Las preguntas se llevan a una reunión con la
+entidad. Si una respuesta difiere del supuesto, se corrige primero la spec y después el código.
+
+| Pregunta | Supuesto con el que se construyó | Qué cambia si la respuesta es otra |
+|---|---|---|
+| **PA-1** ¿Qué es el «certificado bomberil»? | Certificados de personas (cursos y capacitaciones), distintos del de seguridad humana. | Mucho: si es el de seguridad humana consultado por cédula (o ambos), hay que replantear las cuentas y contraseñas de establecimientos (`plan.md` §12). |
+| **PA-2** ¿Basta la cédula sola? | Sí, con freno por IP, campo trampa y registro de consultas. | Se añade un segundo dato en el formulario; el punto de extensión está en `bomberil/views.py` (`consultar`). |
+| **PA-3** ¿La entidad recoge la autorización del titular? | Sí: casilla obligatoria en el panel. Se recomienda sumarla al formato de inscripción de los cursos. | Si no la recoge, no se debería publicar nada hasta tenerla. |
+| **PA-4** ¿Hace falta la carga masiva? | No por ahora: «Grabar y añadir otro». | Fase P2 (T-12 a T-14). |
+| **PA-5** ¿Los certificados vencen? | Cada curso define su vigencia en meses, o ninguna. | Solo datos en el panel. |
+| **PA-6** ¿Lista fija de cursos? | Sí, administrada en el panel. | Pasar a texto libre. |
+| **PA-7** ¿Cómo lo llama la entidad? | «Certificado bomberil». | Cambiar textos. |
+| **PA-8** ¿Cuánto se guardan los registros de consultas? | 90 días (`BOMBERIL_RETENCION_DIAS`). | Una variable de entorno. |
+
+También queda por medir con una persona del personal cuánto tarda en cargar 30 certificados (CE-4 de
+la spec).
+
 ## Pendientes técnicos
 
 Ordenados por prioridad sugerida.
@@ -69,12 +93,14 @@ Ordenados por prioridad sugerida.
 | T11 | Auto-alojar las fuentes (Archivo e Inter) | Media | Rendimiento y privacidad. |
 | T12 | Subtítulos de video | Media | Depende de la entidad o de transcribirlos. |
 | T13 | Eliminar o reescribir `scripts/build_pages.mjs` | Media | Obsoleto y con datos incorrectos. |
-| T14 | Recuperación de contraseña por correo, avisos de vencimiento y carga masiva por CSV en el portal | Media | `portal/README.md`. |
+| T14 | Recuperación de contraseña por correo, avisos de vencimiento y carga masiva por CSV en el portal | Media | `portal/README.md`. La carga masiva de certificados bomberiles es la fase P2 de la spec 002 y depende de PA-4. |
 | T15 | Páginas 404 y 500 propias en el portal | Baja | — |
 | T16 | Actualizar los documentos desfasados (`CONTEXTO-DESARROLLO.md`, `portal/README.md`, `README.md`) | Baja | Lista en [08](08-historial-y-estado.md#documentos-desfasados-frente-al-código). |
 | T17 | Revisión legal de `politica-de-datos.html` (hoy dice «texto modelo») | Alta | Junto con T6. |
 | T18 | Excluir `portal/` del contexto de Docker del sitio (`.dockerignore` de la raíz) | Baja | Solo afecta a builds locales. |
 | T19 | Portar el sitio a Django | Fase siguiente | Definir en `specs/`. |
+| T20 | Aplicar las respuestas de la reunión (PA-1 a PA-8) a la spec 002 y después al código | Alta (antes de publicar la consulta) | Ver la tabla de la spec 002 arriba. |
+| T21 | Construir la imagen Docker del portal con la consulta incluida | Media | No se pudo en el equipo de trabajo (Docker apagado); se simuló el arranque `migrate` → `clearsessions` → `crear_admin` sobre una carpeta de datos vacía. |
 
 ## Riesgos
 
@@ -83,12 +109,12 @@ Escala: **A** alto, **M** medio, **B** bajo.
 | # | Riesgo | Prob. | Impacto | Mitigación propuesta |
 |---|---|---|---|---|
 | R1 | **El sitio no aparece en Google** mientras siga el bloqueo de indexación y no haya dominio. | A | A | T1. Mientras tanto, difundir el enlace por WhatsApp y redes. |
-| R2 | **Enlace roto al portal** si se fusiona `portal-certificados` en `main` antes de que exista `certificados.bomberosrestrepo.org`. | M | M | T2 antes de fusionar, o fusionar ocultando el bloque `#descargar`. |
-| R3 | **El panel `/gestion/` no tiene freno a la fuerza bruta.** El bloqueo de `IntentoFallido` solo está en la vista de login del portal; el login del admin de Django usa el mismo backend pero sin contador. La ruta configurable (`ADMIN_URL`) solo oculta. | M | A | T5 (por ejemplo, aplicar el mismo contador en el login del admin o usar `django-axes`), contraseñas largas para el personal. |
+| R2 | **Enlaces rotos al portal** si se fusiona `portal-certificados` en `main` antes de que exista `certificados.bomberosrestrepo.org`: son dos botones en `certificado-y-ventas.html`, «Entrar al portal de certificados» (`#descargar`) y «Consultar mi certificado» (`#consulta-cedula`). | M | M | T2 antes de fusionar, o fusionar ocultando los dos bloques. |
+| R3 | **El panel `/gestion/` no tiene freno a la fuerza bruta.** El bloqueo de `IntentoFallido` solo está en la vista de login del portal; el login del admin de Django usa el mismo backend pero sin contador. La ruta configurable (`ADMIN_URL`) solo oculta. Con la spec 002 el riesgo crece: quien entre al panel puede abrir todos los certificados de personas sin consultar. | M | A | T5 (por ejemplo, aplicar el mismo contador en el login del admin o usar `django-axes`), contraseñas largas para el personal. |
 | R4 | **`ADMIN_PASSWORD` olvidada en Railway** restablece la contraseña del superusuario y sus permisos en cada despliegue o reinicio (`crear_admin` corre siempre). | M | A | Borrarla tras el primer arranque; añadirlo a la checklist de despliegue. |
 | R5 | **Pérdida de certificados o de la base** del portal: sin respaldos; sin volumen se pierden en cada despliegue. | M | A | T4; verificar el volumen antes de cargar datos. |
 | R6 | **Postulaciones y mensajes sin registro**: dependen de que el visitante envíe el WhatsApp y de que alguien lo lea; la evidencia del consentimiento queda solo en el chat. | A | M | T9. |
-| R7 | **Política de datos que no refleja lo que hace el sistema**: dice que no se ceden datos a terceros, pero los formularios pasan por WhatsApp (Meta); no menciona los datos del portal (responsable, teléfono, correo, IP y navegador de cada descarga, conservados sin plazo). | A | A | T6, T17. |
+| R7 | **Política de datos que no refleja lo que hace el sistema**: dice que no se ceden datos a terceros, pero los formularios pasan por WhatsApp (Meta); no menciona los datos del portal de establecimientos (responsable, teléfono, correo, IP y navegador de cada descarga, conservados sin plazo). La consulta por cédula sí tiene su finalidad y su plazo de 90 días. | A | A | T6, T17. |
 | R8 | **Afirmaciones publicadas sin confirmar** (convenio y recaudo municipal, constancia de donación, equipos certificados, formación gratuita, cobertura rural, turnos todos los días). Pueden generar compromisos que la entidad no pueda sostener. | M | M | Validar con la entidad o suavizar el texto (lista en [07](07-datos-de-la-entidad.md#afirmaciones-publicadas-que-no-están-en-la-ficha-confirmada)). |
 | R9 | **Cookies de terceros sin aviso**: mapas de Google en Inicio y Contacto, y fuentes de Google en todas las páginas. | A | M | T8, T11, actualizar la política. |
 | R10 | **Imágenes con personas identificables** (posibles menores) sin autorización confirmada. | M | A | Cuestionario 7.3; retirar lo que no tenga autorización. |
@@ -103,6 +129,9 @@ Escala: **A** alto, **M** medio, **B** bajo.
 | R19 | **Recursos públicos y Ley 1712 de 2014**: si la entidad recibe dinero del municipio, podría tener que publicar una sección de transparencia. | M | M | Cuestionario 8.1. |
 | R20 | **Correo de Hotmail** como canal oficial: menos confianza y sin control del dominio. | B | B | Cuestionario 1.4; correo con el dominio cuando exista. |
 | R21 | **Conocimiento concentrado y cuatro meses sin actividad** (agosto–diciembre de 2026). | M | M | Esta carpeta `docs/` y el flujo SDD de `specs/`. |
+| R22 | **La consulta por cédula solo pide la cédula**: quien conozca la de otra persona puede descargar su certificado (nombre completo y curso). Es lo que se pidió, y hay consultas oficiales en Colombia que funcionan igual, pero el riesgo existe. | M | M | Freno por IP, campo trampa, registro de consultas y mismo mensaje con o sin registro. Si la entidad lo pide, segundo dato (PA-2, T20). |
+| R23 | **Personas tras una misma IP**: los asistentes a un curso que consultan a la vez desde la misma red (la de una empresa o la de la estación) comparten el freno de 20 consultas cada 15 minutos. | M | B | `BOMBERIL_MAX_CONSULTAS` se ajusta por entorno; el aviso del freno da los canales de contacto. |
+| R24 | **Certificados publicados sin autorización del titular** si la entidad no la recoge al inscribir (la casilla del panel solo deja constancia de que alguien la marcó). | M | A | PA-3: sumar la autorización al formato de inscripción de los cursos. |
 
 ## Revisión de secretos
 
@@ -117,4 +146,5 @@ Revisión hecha el 2026-12-06 sobre todos los commits de todas las ramas:
     `SECRET_KEY`. Con `DEBUG` apagado, la aplicación se niega a arrancar sin una clave real.
   - `portal/Dockerfile` línea 21: valores de usar y tirar para `SECRET_KEY` y `ALLOWED_HOSTS`, solo para
     ejecutar `collectstatic` durante la construcción de la imagen.
-  - `portal/cuentas/tests.py` y `portal/certificados/tests.py`: contraseñas de prueba.
+  - `portal/cuentas/tests.py`, `portal/certificados/tests.py` y `portal/bomberil/tests.py`: contraseñas
+    de prueba.

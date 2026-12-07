@@ -147,7 +147,8 @@ Pasos completos en [04](04-portal-certificados.md#despliegue-en-railway) y en `p
 operativo:
 
 - Root Directory `portal`; volumen en `/data`; Postgres recomendado.
-- El arranque ejecuta `migrate` y `crear_admin` antes de gunicorn.
+- El arranque ejecuta `migrate`, `clearsessions` (borra las sesiones vencidas, incluidas las de la
+  consulta por cédula) y `crear_admin` antes de gunicorn.
 - Healthcheck `/salud/`, exento de la redirección a HTTPS.
 - Tras el primer despliegue, **borrar `ADMIN_PASSWORD`**.
 - Respaldos del volumen y de la base: **no hay**. Definir el procedimiento antes de cargar
@@ -172,6 +173,9 @@ operativo:
 | `SITIO_WEB` | Portal | No | Enlace «Volver al sitio web». |
 | `CERTIFICADO_MAX_MB` | Portal | No | 15 por defecto. |
 | `LOGIN_MAX_INTENTOS`, `LOGIN_VENTANA_MINUTOS` | Portal | No | 8 y 15 por defecto. |
+| `BOMBERIL_MAX_CONSULTAS`, `BOMBERIL_VENTANA_MINUTOS` | Portal | No | Freno de la consulta por cédula: 20 consultas cada 15 minutos por IP. |
+| `BOMBERIL_RESULTADOS_MINUTOS` | Portal | No | Duración de los resultados en la sesión (15). |
+| `BOMBERIL_RETENCION_DIAS` | Portal | No | Días que se guarda el registro de consultas (90). |
 | `SECURE_SSL_REDIRECT` | Portal | No | Activa por defecto en producción. |
 | `WEB_CONCURRENCY` | Portal | No | Workers de gunicorn (2). |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER` | Script de subida (local) | Sí para subir media | En el `.env` de la raíz. No se usan en ningún despliegue. |

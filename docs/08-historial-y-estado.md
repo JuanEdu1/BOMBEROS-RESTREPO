@@ -56,6 +56,17 @@ Sin commits. La entidad entregó en julio los flyers nuevos y los datos legales 
 
 Se crean `docs/` (esta documentación) y `specs/` (especificaciones). Nada de esto está commiteado aún.
 
+### Hito 5 · Certificado bomberil por cédula (7 de diciembre de 2026, rama `portal-certificados`)
+
+Añadido el 7 de diciembre de 2026; el resto de este documento conserva el corte del 6.
+
+| Commit | Hora | Qué cambió |
+|---|---|---|
+| `3c9a758` | 00:28 | `specs/002-certificado-bomberil/reunion.html`: guía para la reunión con la entidad, usable en celular y PC. |
+| `a2d6261` | 00:39 | Spec, plan y tareas de la 002, y `specs/README.md`. |
+| `af7c137` | 00:43 | **App `portal/bomberil/`**: cursos y certificados en el panel, consulta en `/consulta/` solo con el documento y sin cuenta, descarga autorizada por la sesión, freno por IP, campo trampa, revisión del contenido del archivo y registros con purga a 90 días. 47 pruebas nuevas (74 en total). `clearsessions` en el arranque. Tarjeta en el login del portal, bloque `#consulta-cedula` en `certificado-y-ventas.html`, finalidad nueva en `politica-de-datos.html` y sección 9 del cuestionario legal. |
+| `a3475e3` | 00:43 | Fusión de `main` (hasta `8910534`, rediseño mobile-first y esta carpeta `docs/`) en `portal-certificados`, sin conflictos. |
+
 ## Qué hay en `portal-certificados` que no está en `main`
 
 `git diff --stat main..portal-certificados`: 51 archivos, 3718 inserciones, 1 borrado.
@@ -70,10 +81,16 @@ Se crean `docs/` (esta documentación) y `specs/` (especificaciones). Nada de es
 | `.gitignore` | `*.sqlite3` y `portal/.data/`. |
 | `.gitattributes` | Archivo nuevo: LF obligatorio en `Dockerfile` y `*.sh`. |
 
-**Antes de fusionar en `main`** hay que tener en cuenta que el push a `main` despliega el sitio y que el
-botón «Entrar al portal de certificados» quedaría publicado apuntando a un subdominio que aún no existe.
-Opciones: desplegar primero el portal y conectar el subdominio, o fusionar ocultando o adaptando ese
-bloque. Decisión: **Por confirmar**.
+Desde el 7 de diciembre de 2026 la rama suma la spec 002 (hito 5): `portal/bomberil/`,
+`portal/templates/bomberil/`, `specs/002-certificado-bomberil/`, el bloque `#consulta-cedula`, la
+finalidad nueva de la política de datos y la sección 9 del cuestionario. Ya incluye todo `main`, así
+que la fusión inversa no tiene conflictos pendientes. `git diff --stat origin/main..a3475e3` (justo
+después de esa fusión): 69 archivos, 7119 inserciones, 1 borrado.
+
+**Antes de fusionar en `main`** hay que tener en cuenta que el push a `main` despliega el sitio y que los
+botones «Entrar al portal de certificados» y «Consultar mi certificado» quedarían publicados apuntando a
+un subdominio que aún no existe. Opciones: desplegar primero el portal y conectar el subdominio, o
+fusionar ocultando o adaptando esos bloques. Decisión: **Por confirmar**.
 
 ## Estado actual por área
 
@@ -82,7 +99,7 @@ bloque. Decisión: **Por confirmar**.
 | Sitio público | Completo para una primera publicación. Contenido real salvo los pendientes de la entidad. |
 | Publicación | En la URL provisional de Railway con bloqueo de indexación. |
 | Dominio | No comprado a agosto de 2026; hoy **Por confirmar**. |
-| Portal | Código terminado y probado (27/27). Sin fusionar, sin desplegar según la documentación. |
+| Portal | Código terminado y probado (74/74 el 2026-12-07), con la consulta del certificado bomberil por cédula construida sobre supuestos pendientes de confirmar con la entidad. Sin fusionar, sin desplegar según la documentación. |
 | Legal | Política de datos como texto modelo; términos y condiciones a la espera del cuestionario. |
 | Proceso | Se inicia SDD; la fase siguiente prevista es portar el sitio a Django. |
 
@@ -90,7 +107,7 @@ bloque. Decisión: **Por confirmar**.
 
 | Documento | Qué dice | Qué hay en el código |
 |---|---|---|
-| `portal/README.md` línea 89 y `CONTEXTO-DESARROLLO.md` línea 263 | 25 pruebas | 27 pruebas (y el commit `463212d` ya decía 27). |
+| `portal/README.md` línea 89 y `CONTEXTO-DESARROLLO.md` línea 263 | 25 pruebas | 27 pruebas (y el commit `463212d` ya decía 27). **Corregido el 7 de diciembre de 2026**: los dos dicen ahora 74, con la consulta por cédula. |
 | `CONTEXTO-DESARROLLO.md` líneas 113–114 | `importancia-del-extintor-flayer` e `importancia-del-botiquin-flayer` «sin uso» | Se usan en `certificado-y-ventas.html` y `comunidad.html`. |
 | `CONTEXTO-DESARROLLO.md` línea 37 | `main.js`: navbar, menú, contadores, reveal, video, formularios | También el bloque `tiles` (ventana de detalle), añadido en `9747ebd`. |
 | `CONTEXTO-DESARROLLO.md` línea 84 | Archivo 600–800, Inter 400/500/600 | El HTML carga Archivo 500–900 e Inter 400–700. |

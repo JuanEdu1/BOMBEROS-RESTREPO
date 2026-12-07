@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Fases 0 a 4 hechas el 6 de diciembre de 2026, con los supuestos del borrador. Pendientes: confirmar las PA con la entidad, la parte de T-11 que espera a traer `main`, y la fase 5 (P2). |
+| **Estado** | Fases 0 a 4 hechas el 6 de diciembre de 2026, con los supuestos del borrador; la documentación (T-11) se cerró el 7, tras traer `main`. Pendientes: confirmar las PA con la entidad y la fase 5 (P2). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `portal-certificados` |
 
@@ -140,7 +140,7 @@ P2:                                                      T-10 → T-12 → T-13 
       teclado y freno 429 en la consulta 21.
     - Además, `check --deploy` sin avisos.
 
-- [ ] **T-11 · Documentación** · P0 (portal) / P1 (resto) · **parcial: falta lo que espera a traer `main`**
+- [x] **T-11 · Documentación** · P0 (portal) / P1 (resto)
   - Archivos: los de `plan.md` §16.
   - Pasos: `portal/README.md` es P0. `docs/`, `CONTEXTO-DESARROLLO.md`, `PREGUNTAS-LEGALES-CLIENTE.md` y la
     política de datos son P1, y antes de editarlos hay que comprobar que ninguna otra sesión los esté
@@ -151,9 +151,15 @@ P2:                                                      T-10 → T-12 → T-13 
     - Hecho: `portal/README.md` (uso del personal, cómo funciona, variables, permisos, 74 pruebas),
       `CONTEXTO-DESARROLLO.md` §8-bis, `README.md` raíz, `PREGUNTAS-LEGALES-CLIENTE.md` (nueva
       sección 9; el cierre pasa a ser la 10) y la finalidad nueva en `web/politica-de-datos.html`.
-    - **Falta, después de traer `main` a esta rama:** `docs/04-portal-certificados.md`,
-      `docs/09-pendientes-y-riesgos.md` y `CONTEXTO-DESARROLLO.md` §6 y §9. `main` ya los tiene con
-      seguimiento y cambiados por el rediseño; editarlos aquí ahora obligaría a reconciliarlos a mano.
+    - El 7 de diciembre de 2026, después de traer `main` a esta rama (merge `a3475e3`, sin conflictos;
+      la rama de la 001 y su carpeta de trabajo no tocaban estos archivos): `docs/04-portal-certificados.md`
+      (modelos, roles, flujos, URLs, seguridad, variables, pruebas, despliegue, enlace y limitaciones),
+      `docs/09-pendientes-y-riesgos.md` (tabla de las PA, T20 y T21, R2 y R3 ampliados, R22 a R24),
+      `CONTEXTO-DESARROLLO.md` §6 (anclas `#descargar` y `#consulta-cedula`) y §9, y por coherencia
+      `docs/README.md`, `docs/05` (arranque y variables) y `docs/08` (hito 5 y estado). 74 pruebas en
+      verde tras la fusión.
+    - Sin hacer: la prueba con un administrativo nuevo que cargue un certificado leyendo solo
+      `portal/README.md`. Se puede hacer junto con la medición de CE-4.
     - La spec sigue **En curso**: pasa a **Hecha** con la conformidad del usuario y las respuestas de
       la entidad.
 
