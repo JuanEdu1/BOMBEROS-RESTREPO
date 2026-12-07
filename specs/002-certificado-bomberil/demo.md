@@ -65,7 +65,7 @@ devuelven `application/pdf`.
 - **Límite de consultas por conexión.** Son 20 cada 15 minutos (`BOMBERIL_MAX_CONSULTAS`). Si el
   público prueba desde el mismo wifi, desde la consulta 21 verá un aviso de esperar. Para la demo se
   puede subir esa variable en Railway, lo que reinicia el portal unos 2 minutos, y devolverla después.
-  Al 7 de diciembre, el usuario todavía no ha decidido si subirla.
+  **Para esta demo se subió a 200** el 7 de diciembre (T-17).
 - **Los resultados duran 15 minutos.** Pasado ese tiempo, «Descargar» pide consultar de nuevo.
 - **Bloqueo del panel.** Desde `64afdf8`, 8 intentos fallidos en 15 minutos desde la misma conexión
   bloquean el panel y el portal durante 15 minutos. Escribir la clave con calma; si pasa, esperar.
@@ -79,7 +79,7 @@ devuelven `application/pdf`.
 2. Borrar los dos cursos. El panel no deja borrar un curso que todavía tenga certificados.
 3. Las descargas de la demo se borran junto con los certificados. Las consultas quedan en el registro
    y se purgan solas a los 90 días (`BOMBERIL_RETENCION_DIAS`).
-4. Si se subió `BOMBERIL_MAX_CONSULTAS` para la demo, devolverla a 20 o borrar la variable.
+4. Devolver `BOMBERIL_MAX_CONSULTAS` a 20, o borrar la variable: para la demo quedó en 200.
 5. Marcar T-18 en [tasks.md](tasks.md) y quitar la fila «Datos de muestra» de
    [`docs/04`](../../docs/04-portal-certificados.md#servicio-desplegado-7-de-diciembre-de-2026).
 

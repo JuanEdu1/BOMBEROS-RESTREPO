@@ -209,10 +209,12 @@ Tras la entrega:                                         T-15 · T-16 → T-17 �
   - **Resultado:** la cédula de muestra devuelve los dos certificados y las dos descargas son PDF. Lo
     mismo después del redespliegue de `64afdf8`, así que los datos están en el volumen.
 
-- [ ] **T-17 · Decidir el límite de consultas para la demo** · P0 para la demo · decide el usuario
+- [x] **T-17 · Decidir el límite de consultas para la demo** · P0 para la demo · decide el usuario
   - Pasos: si el público va a probar desde el mismo wifi, subir `BOMBERIL_MAX_CONSULTAS` en Railway (por
     ejemplo a 200) antes de la demo. Reinicia el portal unos 2 minutos.
   - Verificación: la variable queda en Railway y `/salud/` responde 200 tras el reinicio.
+  - **Resultado:** el usuario pidió subirlo a 200 el 7 de diciembre de 2026. `BOMBERIL_MAX_CONSULTAS=200`
+    quedó en el servicio `portal-certificados`. Hay que devolverlo a 20 en la limpieza (T-18).
 
 - [ ] **T-18 · Limpiar la demo** · P0 después de la demo
   - Pasos: los de [demo.md](demo.md#después-de-la-demo). Borrar los certificados uno por uno, luego
