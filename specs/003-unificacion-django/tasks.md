@@ -1,0 +1,186 @@
+# 003 · Web pública y portal en un solo Django — Tareas
+
+| | |
+|---|---|
+| **Estado** | **En espera.** T300 hecha a medias: PA-1, PA-2 y PA-3 decididas el 7 de diciembre de 2026. La construcción empieza **después de la demo**, cuando el usuario avise. |
+| **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
+| **Rama** | `unificacion-django` |
+
+- Prioridades: **P0** = sin esto no hay unificación · **P1** = mejora clara, no bloquea el corte ·
+  **P2** = después.
+- Las órdenes se ejecutan desde `portal/` con `DEBUG=1 .venv/Scripts/python.exe manage.py …`
+  (Python 3.13; nunca `py`).
+- Si al implementar algo contradice la spec o el plan, **se para y se corrige el documento primero**.
+- Nada se despliega ni se fusiona en `main` o en `portal-certificados` sin OK del usuario.
+
+```
+T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 → T315 → T316 → T317 → T318 → T319 → T320
+                      Fase 2: T330 → T331 → T332 → T333 → T334 → T335 → T336 → T337 → T338 → T339
+                      Fase 3: T340 → T341 → T342
+                      Fase 4 (después de la demo): T350 → T351 → T352 → T353
+                      Fase 5: T360 → T361
+```
+
+---
+
+## Fase 0 · Decisiones y línea base
+
+- [ ] **T300 · P0** — El usuario aprueba la spec y responde PA-1 a PA-10 (o acepta las recomendadas).
+  - Archivos: `spec.md` (estado y decisiones).
+  - Verificación: decisiones anotadas en spec §7.
+- [ ] **T301 · P0** — Línea base de la web estática en `main` (53abc24):
+  - `texto_visible.mjs` (nuevo): `innerText` normalizado, `id` y `href` de las 11 páginas;
+  - arnés responsive de 88 combinaciones;
+  - `perf.mjs` de Inicio.
+  - Archivos: `scripts/auditoria/texto_visible.mjs`; salida en `specs/003-unificacion-django/linea-base/`.
+  - Verificación: 11 archivos de texto y un resumen con las medidas de la spec 001.
+- [ ] **T302 · P0** — Fusionar en la rama el último `portal-certificados` (al 7-dic: `0015b57`, ya con el
+  freno en `/gestion/login/`) y el último `main` (al 7-dic: `3cc5977`, menú hamburguesa con accesos).
+  - Verificación: `manage.py test` en verde, sin conflictos.
+
+## Fase 1 · Paridad (contenido fijo en plantillas)
+
+- [ ] **T310 · P0** — App `sitio`: `apps.py`, `urls.py`, vista genérica por slug con lista blanca y
+  301 de `/index.html`.
+  - Verificación: prueba de humo, 10 rutas en 200.
+- [ ] **T311 · P0** — Copiar `web/assets/css/styles.css` y `web/assets/js/main.js` a
+  `portal/static/sitio/`, cargarlos con `{% static %}` y añadir la vista `/favicon.ico` → Cloudinary.
+  - Verificación: `collectstatic` con manifest genera los nombres con hash.
+- [ ] **T312 · P0** — `sitio/base.html`:
+  - `<head>` con bloques y el script `.js` antes del CSS;
+  - barra de emergencia, cabecera y menú con `aria-current` según el slug;
+  - pie, JSON-LD de la organización (fijo por ahora) y `main.js` con `defer`.
+  - Verificación: el HTML de la barra, el menú y el pie es igual al de `web/index.html`.
+- [ ] **T313 · P0** — Etiquetas `{% icono %}` (los ~42 SVG como parciales) y `{% cld %}`.
+  - Verificación: cada icono renderiza el mismo SVG que hoy; pruebas de la etiqueta.
+- [ ] **T314 · P0** — Componentes: tarjeta (con `.tile__detail`), figura, publicación, consejo, preguntas
+  frecuentes, migas, las dos bandas de llamado a la acción y la info-card.
+  - Verificación: la tarjeta se abre en la ventana de detalle igual que hoy.
+- [ ] **T315 · P0** — Portar las 11 páginas, en este orden de entregas:
+  1. Inicio;
+  2. Quiénes somos y Servicios;
+  3. Certificado y ventas;
+  4. Prevención y Comunidad;
+  5. Voluntariado, Donaciones y Contacto;
+  6. Política de datos y 404.
+  - Verificación: `texto_visible.mjs` sin diferencias por entrega.
+- [ ] **T316 · P0** — El portal pasa a `/certificados/`:
+  - `include()` con prefijo en `config/urls.py` y 301 desde las 4 rutas viejas;
+  - revisar `LOGIN_URL`, `LOGOUT_REDIRECT_URL` y `aviso_credenciales`;
+  - actualizar las pruebas del portal.
+  - Coordinar con la sesión 002 antes de tocar `cuentas/admin.py`.
+  - Verificación: las ≈74 pruebas en verde; el login funciona en la ruta nueva.
+- [ ] **T317 · P0** — Enlaces cruzados:
+  - `#descargar` y `#consulta-cedula` en certificado → `{% url %}`;
+  - «Volver al sitio web» y el logo del portal → `/`;
+  - el enlace a la política en `/consulta/` → `{% url %}`;
+  - el grupo «Accesos» del menú (spec 001, T051): «Descargar certificados» → `{% url 'portal:login' %}`
+    y «Panel administrativo» → `{% url 'admin:index' %}`;
+  - retirar `SITIO_WEB`.
+  - Verificación: ningún enlace a `certificados.bomberosrestrepo.org` ni a la URL estática.
+- [ ] **T318 · P0** — Indexación: `SITIO_INDEXABLE` y `SITIO_URL_CANONICA`; `robots.txt` y
+  `sitemap.xml` del sitio; el `robots` del portal sale.
+  - Verificación: pruebas en los dos modos (HU-8).
+- [ ] **T319 · P0** — `handler404` y `handler500` con las plantillas del sitio, más el middleware de
+  `Permissions-Policy`.
+  - Verificación: una ruta inexistente da 404 con el diseño de la web; las cabeceras salen igual que en
+    Caddy.
+- [ ] **T320 · P0** — Verificación de la Fase 1: CE-01, CE-02, CE-03 y CE-09 contra Django local.
+  - Verificación: registro en la tabla de la Fase 6.
+
+## Fase 2 · Contenido editable
+
+- [ ] **T330 · P0** — Modelos y migración `0001`:
+  - P0: `ConfiguracionSitio`, `Tarjeta`, `Publicacion`, `ImagenGaleria`;
+  - P1: `ImagenDestacada`, `Consejo`, `PreguntaFrecuente`, `Pagina`.
+  - Verificación: `makemigrations --check` limpio; ninguna tabla del portal cambia.
+- [ ] **T331 · P0** — `scripts/extraer_contenido.py` (una sola vez) → `fixtures/contenido_inicial.json`,
+  más la migración `0002`, que lo carga solo si las tablas están vacías.
+  - Si el texto de las tarjetas de Inicio difiere del de Servicios, se agregan campos `*_inicio` y se
+    anota en el plan.
+  - Verificación: la migración es idempotente; los conteos coinciden (35 tarjetas, 7 publicaciones, 14
+    imágenes de galería…).
+- [ ] **T332 · P0** — La configuración alimenta la barra, el pie, el contacto, los botones de WhatsApp,
+  el JSON-LD y el `ENTIDAD` del portal, con reserva en `settings.ENTIDAD`.
+  - Verificación: CE-05 (prueba automática).
+- [ ] **T333 · P0** — Las plantillas leen de la base las tarjetas, publicaciones y galerías (P0) y los
+  consejos, preguntas frecuentes, páginas e imágenes destacadas (P1).
+  - Verificación: `texto_visible.mjs` sin diferencias después de cada grupo.
+- [ ] **T334 · P0** — Filtro `texto_simple`: escape, `**negrita**`, `_{x}` y saltos de línea.
+  - Verificación: pruebas con `<script>`, comillas y marcas anidadas.
+- [ ] **T335 · P0** — Panel:
+  - sección «Contenido de la web» con ayudas y miniaturas;
+  - `orden` y `visible` editables desde la lista;
+  - las filas únicas o fijas sin añadir ni borrar;
+  - enlace «Ver en la web».
+  - Verificación: recorrido manual en el panel y capturas.
+- [ ] **T336 · P0** — Subida a Cloudinary (PA-2 A): validación de tipo, tamaño y firma; carpeta
+  `contenido/`; vista previa; campo desactivado si falta `CLOUDINARY_URL`.
+  - Verificación: pruebas con el SDK simulado y una subida real en la prueba (T342).
+- [ ] **T337 · P0** — Migración `0003`, grupo «Editor de contenido».
+  - Verificación: CE-07 (pruebas de permisos); las cuentas de editor no salen como establecimientos.
+- [ ] **T338 · P0** — Caché de página en disco con invalidación por señales, y SQLite en WAL con
+  `IMMEDIATE`.
+  - Verificación: una visita en caliente hace 0 consultas (`assertNumQueries(0)`); guardar en el panel
+    vacía la caché.
+- [ ] **T339 · P0** — Verificación de la Fase 2: CE-01 a CE-05, CE-08 y CE-09 contra Django local.
+
+## Fase 3 · Prueba en Railway (PA-4)
+
+- [ ] **T340 · P0** — **Con OK del usuario**: crear el servicio temporal desde `unificacion-django` (raíz
+  `/portal`), con volumen pequeño y variables (§10 del plan).
+  - Verificación: el despliegue sale SUCCESS y `/salud/` responde 200.
+- [ ] **T341 · P0** — Arnés, `perf.mjs`, `texto_visible.mjs` y `curl` de las rutas contra la URL de prueba
+  (CE-02, CE-03, CE-04). Medir el arranque en frío (R8).
+- [ ] **T342 · P0** — El usuario lo prueba en el celular y crea una tarjeta con imagen desde el panel
+  (CE-06).
+  - Verificación: conformidad del usuario anotada.
+
+## Fase 4 · Corte (después de la demo y con OK)
+
+- [ ] **T350 · P0** — Copias programadas del volumen `portal-datos` activadas (PA-9); fusión final de
+  `portal-certificados`; pruebas en verde.
+- [ ] **T351 · P0** — **Paso A**:
+  - fusionar en `main` sin tocar `web/` ni Caddy;
+  - el servicio `portal-certificados` pasa a desplegar `main`;
+  - ajustar las variables;
+  - verificar.
+- [ ] **T352 · P0** — **Paso B**: borrar `web/`, `noindex_temporal.py` y `build_pages.mjs`, y dejar Caddy
+  con una redirección 302. Verificar y ensayar la vuelta atrás (CE-10).
+- [ ] **T353 · P1** — A las 2 semanas estables: pasar a 301, borrar el servicio de prueba y avisar a la
+  entidad de la URL nueva.
+
+## Fase 5 · Documentación
+
+- [ ] **T360 · P0** — Actualizar:
+  - `CONTEXTO-DESARROLLO.md`: arquitectura, reglas de plantillas, el hash que reemplaza a `?v=N` y los
+    gotchas nuevos;
+  - `docs/02`, `03`, `04`, `05`, `06`, `08`, `09` y `10`;
+  - `README.md`, `portal/README.md` y la memoria del proyecto.
+- [ ] **T361 · P1** — `docs/11-guia-del-editor.md`: una guía corta para la entidad (cambiar el teléfono,
+  subir un flyer, publicar en Comunidad, ocultar un servicio), con capturas.
+
+## Fase 6 · Registro de verificación
+
+| CE | Línea base | Fase 1 | Fase 2 | Prueba | ¿Cumple? |
+|---|---|---|---|---|---|
+| CE-01 texto visible | — | | | | |
+| CE-02 arnés | 0 desbordes · 105 px · CLS 0 · 328 px | | | | |
+| CE-03 rutas y anclas | — | | | | |
+| CE-04 LCP / TTFB | 1,4 s / — | | | | |
+| CE-05 WhatsApp en un lugar | — | | | | |
+| CE-06 tarjeta en < 5 min | — | | | | |
+| CE-07 permisos | — | | | | |
+| CE-08 indexación | — | | | | |
+| CE-09 pruebas | ≈74 | | | | |
+| CE-10 corte y vuelta atrás | — | | | | |
+
+---
+
+## P2 · Después
+
+- [ ] **T370** — Unificar el CSS del portal con el de la web (PA-7).
+- [ ] **T371** — Direcciones limpias (`/servicios/`) con 301 desde `.html` (PA-10).
+- [ ] **T372** — Guardar los formularios en el panel, con aviso legal (PA-6).
+- [ ] **T373** — Subir video desde el panel.
+- [ ] **T374** — Textos largos editables: misión, visión, política y textos de sección.
