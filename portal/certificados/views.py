@@ -12,25 +12,11 @@ from django.views.decorators.http import require_GET
 
 from cuentas.forms import CambiarPasswordForm, LoginForm
 from cuentas.models import IntentoFallido
-from cuentas.utils import normalizar_documento
+from cuentas.utils import normalizar_documento, obtener_ip
 
 from .models import Certificado, DescargaCertificado
 
 logger = logging.getLogger("portal")
-
-
-def obtener_ip(request):
-    """IP real del visitante detrás del proxy de Railway.
-
-    Se toma la ÚLTIMA entrada de X-Forwarded-For: el proxy añade ahí la IP que
-    él mismo observa, así que un cliente no puede falsearla anteponiendo la suya.
-    """
-    reenviadas = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if reenviadas:
-        candidata = reenviadas.split(",")[-1].strip()
-        if candidata:
-            return candidata
-    return request.META.get("REMOTE_ADDR") or None
 
 
 class EntrarView(LoginView):

@@ -5,7 +5,7 @@
 > consulta del certificado bomberil por cédula (app `bomberil`, commit `af7c137`, 7 de diciembre de
 > 2026, spec [`specs/002-certificado-bomberil/`](../specs/002-certificado-bomberil/)). Verificado
 > leyendo `config/`, `cuentas/`, `certificados/`, `bomberil/`, `templates/`, `static/`, `Dockerfile`,
-> `railway.json` y `requirements.txt`, y ejecutando las pruebas (74, todas en verde, el 2026-12-07).
+> `railway.json` y `requirements.txt`, y ejecutando las pruebas (81, todas en verde, el 2026-12-07).
 >
 > El manual de uso diario para el personal administrativo está en [`../portal/README.md`](../portal/README.md).
 
@@ -80,8 +80,8 @@ Propiedad útil: `certificado_vigente` (el más reciente que no ha vencido).
 
 ### `cuentas.IntentoFallido`
 
-Registro de intentos de acceso fallidos al **login del portal** (`documento`, `ip`, `momento`). Se
-bloquea cuando, en los últimos `LOGIN_VENTANA_MINUTOS` (15), hay `LOGIN_MAX_INTENTOS` (8) o más intentos
+Registro de intentos de acceso fallidos al **login del portal y al del panel** (`documento`, `ip`,
+`momento`; los dos comparten el contador). Se bloquea cuando, en los últimos `LOGIN_VENTANA_MINUTOS` (15), hay `LOGIN_MAX_INTENTOS` (8) o más intentos
 para **ese documento o esa IP**. Un acceso correcto borra el contador; cada registro nuevo borra los
 intentos más viejos que la ventana.
 
@@ -279,8 +279,12 @@ scroll horizontal a 1280 px; el detalle está en `specs/002-certificado-bomberil
 - **Contraseñas.** Validadores de Django (mínimo 8 caracteres, no comunes, no solo numéricas, no
   parecidas a los datos del usuario). La contraseña generada solo se muestra una vez.
 - **Login.** Un documento inexistente calcula igualmente un hash, para no delatarse por tiempo de
-  respuesta. El bloqueo por intentos aplica **solo al login del portal**; el login del panel
-  (`/gestion/login/`) no tiene ese freno (ver [09](09-pendientes-y-riesgos.md)).
+  respuesta. El bloqueo por intentos aplica al login del portal y, desde el 7 de
+  diciembre de 2026, también al del panel (`/gestion/login/`): `cuentas.forms.PanelLoginForm`,
+  conectado con `admin.site.login_form` en `cuentas/admin.py`. Los dos logins suman al mismo
+  contador, y entrar al panel con la clave correcta de una cuenta sin permiso de panel cuenta como
+  intento fallido. Si alguien del personal queda bloqueado, espera 15 minutos o un superusuario borra
+  sus registros en *Intentos fallidos*.
 - **IP real.** `obtener_ip` toma la **última** entrada de `X-Forwarded-For` (la que añade el proxy de
   Railway), para que un cliente no pueda falsearla anteponiendo la suya.
 - **Sesión.** Cookie `HttpOnly`, `SameSite=Lax`, 8 horas, expira al cerrar el navegador.
@@ -406,8 +410,8 @@ Con `DEBUG=1` no hace falta `SECRET_KEY` ni `ALLOWED_HOSTS`, la base es SQLite e
 DEBUG=1 .venv/Scripts/python.exe manage.py test
 ```
 
-**74 pruebas** (10 en `cuentas/tests.py`, 17 en `certificados/tests.py` y 47 en `bomberil/tests.py`).
-Resultado al 2026-12-07: `Ran 74 tests … OK`.
+**81 pruebas** (17 en `cuentas/tests.py`, 17 en `certificados/tests.py` y 47 en `bomberil/tests.py`).
+Resultado al 2026-12-07: `Ran 81 tests … OK`. Siete de las de `cuentas` cubren el freno del panel.
 
 > Hay que correrlas con el Python del `.venv` (Django 5.2). Con un Django 5.0 instalado aparte fallan
 > dos pruebas del duplicado bomberil: esa versión ignora el mensaje propio de la restricción única y
@@ -525,7 +529,6 @@ subdominio, **los dos botones** quedan rotos en el sitio público.
 - **Bloqueo por intentos**: cuenta por documento **o** IP. Muchos usuarios tras una misma IP pueden
   bloquearse entre sí; y un tercero que conozca el NIT de un establecimiento puede bloquear su acceso
   durante 15 minutos con 8 intentos fallidos.
-- **Panel sin bloqueo por intentos** en `/gestion/login/`.
 - **Sin páginas 404/500 propias**: en producción se ven las genéricas de Django.
 - **Política de datos**: el portal guarda datos de contacto, IP y navegador de los establecimientos; la
   política del sitio no lo menciona. La consulta por cédula sí tiene su finalidad (desde la spec 002),

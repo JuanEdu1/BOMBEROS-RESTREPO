@@ -1,14 +1,16 @@
 """Formularios de acceso y de gestión de cuentas."""
 
 from django import forms
+from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.forms import (
     AuthenticationForm,
     PasswordChangeForm,
     ReadOnlyPasswordHashField,
 )
+from django.core.exceptions import ValidationError
 
-from .models import Usuario
-from .utils import generar_password, normalizar_documento
+from .models import IntentoFallido, Usuario
+from .utils import generar_password, normalizar_documento, obtener_ip
 
 CAMPOS_PERFIL = (
     "documento",
@@ -60,6 +62,37 @@ class LoginForm(AuthenticationForm):
 
     def clean_username(self):
         return normalizar_documento(self.cleaned_data.get("username"))
+
+
+class PanelLoginForm(AdminAuthenticationForm):
+    """Acceso al panel (/gestion/) con el mismo freno que el login del portal.
+
+    Comparte el contador de IntentoFallido con el portal: un atacante no suma
+    intentos aparte por cada puerta. Un acceso con la clave correcta de una
+    cuenta sin permiso de panel también cuenta como fallido.
+    """
+
+    error_messages = {
+        **AdminAuthenticationForm.error_messages,
+        "bloqueado": (
+            "Demasiados intentos fallidos. Espere unos minutos y vuelva a "
+            "intentarlo."
+        ),
+    }
+
+    def clean(self):
+        documento = normalizar_documento(self.data.get("username"))
+        ip = obtener_ip(self.request) if self.request else None
+        if IntentoFallido.bloqueado(documento, ip):
+            raise ValidationError(self.error_messages["bloqueado"], code="bloqueado")
+        try:
+            datos = super().clean()
+        except ValidationError:
+            IntentoFallido.registrar(documento, ip)
+            raise
+        if self.user_cache is not None:
+            IntentoFallido.limpiar(self.user_cache.documento, ip)
+        return datos
 
 
 class CambiarPasswordForm(PasswordChangeForm):

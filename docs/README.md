@@ -44,7 +44,7 @@ administrativo de la estación.
 | Sitio estático (`web/`) | Construido, en `main` | 11 páginas, desplegado en la URL provisional de Railway (la URL exacta no está en el repo: **Por confirmar**). |
 | Dominio `bomberosrestrepo.org` | No comprado a agosto de 2026 | Estado actual **Por confirmar**. El código sigue preparado para ese dominio. |
 | Bloqueo de indexación temporal | Activo | Verificado el 2026-12-06: `noindex` en las 9 páginas públicas y `Disallow: /` en `robots.txt`. Mientras siga, el sitio no aparece en Google. |
-| Portal de certificados (`portal/`) | Construido y probado, **solo en la rama `portal-certificados`** | Portal de establecimientos y, desde el 7 de diciembre de 2026, consulta del certificado bomberil por cédula (construida con supuestos pendientes de confirmar con la entidad). 74 pruebas automáticas pasan (ejecutadas el 2026-12-07). No está fusionado en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde esa rama, en la URL provisional `portal-certificados-production.up.railway.app` ([04](04-portal-certificados.md#servicio-desplegado-7-de-diciembre-de-2026)). |
+| Portal de certificados (`portal/`) | Construido y probado, **solo en la rama `portal-certificados`** | Portal de establecimientos y, desde el 7 de diciembre de 2026, consulta del certificado bomberil por cédula (construida con supuestos pendientes de confirmar con la entidad). 81 pruebas automáticas pasan (ejecutadas el 2026-12-07). No está fusionado en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde esa rama, en la URL provisional `portal-certificados-production.up.railway.app` ([04](04-portal-certificados.md#servicio-desplegado-7-de-diciembre-de-2026)). |
 | Formularios (voluntariado y contacto) | Funcionan por WhatsApp | No hay backend: no queda registro en base de datos. |
 | Términos y condiciones | No existen | Se espera la respuesta de la entidad al cuestionario legal (`PREGUNTAS-LEGALES-CLIENTE.md`). Si ya se envió o se respondió: **Por confirmar**. |
 | Política de datos | Texto modelo | Pendiente de revisión legal; no menciona WhatsApp ni el portal. |
@@ -59,8 +59,9 @@ administrativo de la estación.
    todavía no existe ([09](09-pendientes-y-riesgos.md)).
 3. Obtener de la entidad las respuestas pendientes (cuestionario legal, cifras, servicios oficiales,
    requisitos de voluntariado, datos de donación, horario, logo SVG).
-4. Antes de abrir el portal a establecimientos reales: respaldos del volumen `/data`, bloqueo de
-   intentos también en `/gestion/`, y borrar `ADMIN_PASSWORD` tras el primer arranque.
+4. Antes de abrir el portal a establecimientos reales: respaldos del volumen `/data` y cambiar la
+   contraseña provisional del panel. El bloqueo de intentos en `/gestion/` ya está (7 de diciembre de
+   2026) y `ADMIN_PASSWORD` ya se vació en Railway.
 
 ---
 

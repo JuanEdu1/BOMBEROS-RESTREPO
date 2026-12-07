@@ -16,7 +16,7 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from certificados.views import obtener_ip
+from cuentas.utils import obtener_ip
 
 from .forms import ConsultaForm
 from .models import CertificadoBomberil, ConsultaBomberil, DescargaBomberil

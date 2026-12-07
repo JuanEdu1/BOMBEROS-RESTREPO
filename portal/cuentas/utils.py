@@ -38,3 +38,17 @@ def generar_password(grupos=3, largo=4):
         "".join(secrets.choice(_ALFABETO_CLAVE) for _ in range(largo))
         for _ in range(grupos)
     )
+
+
+def obtener_ip(request):
+    """IP real del visitante detrás del proxy de Railway.
+
+    Se toma la ÚLTIMA entrada de X-Forwarded-For: el proxy añade ahí la IP que
+    él mismo observa, así que un cliente no puede falsearla anteponiendo la suya.
+    """
+    reenviadas = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    if reenviadas:
+        candidata = reenviadas.split(",")[-1].strip()
+        if candidata:
+            return candidata
+    return request.META.get("REMOTE_ADDR") or None

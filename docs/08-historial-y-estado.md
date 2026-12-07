@@ -99,7 +99,7 @@ fusionar ocultando o adaptando esos bloques. Decisión: **Por confirmar**.
 | Sitio público | Completo para una primera publicación. Contenido real salvo los pendientes de la entidad. |
 | Publicación | En la URL provisional de Railway con bloqueo de indexación. |
 | Dominio | No comprado a agosto de 2026; hoy **Por confirmar**. |
-| Portal | Código terminado y probado (74/74 el 2026-12-07), con la consulta del certificado bomberil por cédula construida sobre supuestos pendientes de confirmar con la entidad. Sin fusionar en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde la rama `portal-certificados` (URL provisional). |
+| Portal | Código terminado y probado (81/81 el 2026-12-07), con la consulta del certificado bomberil por cédula construida sobre supuestos pendientes de confirmar con la entidad. Sin fusionar en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde la rama `portal-certificados` (URL provisional). |
 | Legal | Política de datos como texto modelo; términos y condiciones a la espera del cuestionario. |
 | Proceso | Se inicia SDD; la fase siguiente prevista es portar el sitio a Django. |
 

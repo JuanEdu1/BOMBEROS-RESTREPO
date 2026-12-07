@@ -234,8 +234,9 @@ Formato: **Síntoma** · **Causa** · **Regla** · **Dónde**.
 
 - **Causa:** con varios workers de gunicorn, la caché en memoria de cada proceso no compartiría el
   contador.
-- **Regla:** modelo `IntentoFallido`. Recordar que solo protege el login del portal, no el del panel
-  (ver [09](09-pendientes-y-riesgos.md), R3).
+- **Regla:** modelo `IntentoFallido`, compartido por el login del portal (`EntrarView`) y el del panel
+  (`PanelLoginForm`, conectado con `admin.site.login_form`). Si se añade otra puerta de acceso, que
+  pase por el mismo contador (ver [09](09-pendientes-y-riesgos.md), R3).
 
 ### 31. La IP real es la **última** de `X-Forwarded-For`
 

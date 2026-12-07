@@ -88,6 +88,13 @@ a `.pdf` se rechaza).
 Buscar la cuenta por nombre o documento → abrirla → en *Certificados del establecimiento* usar la
 fila vacía del final para subir el nuevo. No se toca nada más: las credenciales siguen sirviendo.
 
+**Su propia contraseña del panel:** arriba a la derecha, *Cambiar contraseña*
+(`/gestion/password_change/`). Cada persona del personal debería tener su cuenta y su clave.
+
+**Si el panel no lo deja entrar** («Demasiados intentos fallidos»): tras 8 intentos fallidos en 15
+minutos, desde ese documento o esa conexión, el panel y el portal se bloquean 15 minutos. Espere, o
+pida a otro superusuario que borre los registros en *Intentos fallidos*.
+
 **Otras acciones del listado:** restablecer contraseña, bloquear el acceso (conserva el historial) y
 reactivarlo. La columna *Certificado* muestra el estado del más reciente: vigente, por vencer (faltan
 30 días o menos) o vencido.
@@ -148,8 +155,8 @@ base es SQLite en `portal/.data/` y los estáticos se sirven sin `collectstatic`
 - Consulta por cédula: <http://127.0.0.1:8000/consulta/>
 - Panel: <http://127.0.0.1:8000/gestion/>
 
-**Pruebas** (74 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
-establecimientos, reutilización de la cuenta, bloqueo por fuerza bruta. Consulta por cédula: modelo,
+**Pruebas** (81 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
+establecimientos, reutilización de la cuenta, bloqueo por fuerza bruta en el portal y en el panel. Consulta por cédula: modelo,
 panel, consulta, descarga y privacidad, cada uno con el criterio de la spec que cubre):
 
 ```bash
@@ -249,6 +256,3 @@ portal/
   las consultas. Hoy funciona con los supuestos del borrador.
 - **Carga masiva de un curso** (varios PDF a la vez): prioridad baja en la spec 002; hoy se usa
   «Grabar y añadir otro».
-- El panel de `/gestion/` no frena los intentos repetidos de contraseña. Con la consulta por cédula
-  el panel da acceso a certificados de personas: conviene resolverlo antes de cargar datos reales
-  (`docs/09-pendientes-y-riesgos.md`).

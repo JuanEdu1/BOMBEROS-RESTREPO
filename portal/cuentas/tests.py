@@ -76,6 +76,71 @@ class Acceso(TestCase):
         self.assertEqual(IntentoFallido.objects.count(), 0)
 
 
+@override_settings(LOGIN_MAX_INTENTOS=3, LOGIN_VENTANA_MINUTOS=15)
+class AccesoAlPanel(TestCase):
+    """El login de /gestion/ tiene el mismo freno que el del portal (riesgo R3)."""
+
+    def setUp(self):
+        self.admin = Usuario.objects.create_superuser(
+            documento="ADMINPRUEBA", password="clave-del-panel-1"
+        )
+        self.url = reverse("admin:login")
+
+    def _entrar(self, documento="ADMINPRUEBA", password="clave-del-panel-1", ip="203.0.113.7"):
+        return self.client.post(
+            self.url,
+            {"username": documento, "password": password, "next": reverse("admin:index")},
+            REMOTE_ADDR=ip,
+        )
+
+    def test_el_panel_usa_el_formulario_con_freno(self):
+        respuesta = self.client.get(self.url)
+        self.assertEqual(type(respuesta.context["form"]).__name__, "PanelLoginForm")
+
+    def test_entra_con_la_clave_correcta(self):
+        respuesta = self._entrar()
+        self.assertRedirects(respuesta, reverse("admin:index"))
+
+    def test_bloquea_tras_varios_intentos_fallidos(self):
+        for _ in range(3):
+            self.assertEqual(self._entrar(password="mal").status_code, 200)
+        self.assertEqual(IntentoFallido.objects.count(), 3)
+
+        # Ni la clave correcta pasa mientras dure el bloqueo.
+        respuesta = self._entrar()
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "Demasiados intentos")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_bloquea_por_ip_aunque_cambie_el_usuario(self):
+        for numero in range(3):
+            self._entrar(documento=f"OTRO{numero}", password="mal")
+        self.assertContains(self._entrar(), "Demasiados intentos")
+        # Desde otra IP y con el documento correcto, sí entra.
+        self.assertEqual(self._entrar(ip="198.51.100.9").status_code, 302)
+
+    def test_comparte_el_contador_con_el_portal(self):
+        for _ in range(3):
+            self.client.post(
+                reverse("portal:login"),
+                {"username": "ADMINPRUEBA", "password": "mal"},
+                REMOTE_ADDR="203.0.113.7",
+            )
+        self.assertContains(self._entrar(), "Demasiados intentos")
+
+    def test_una_cuenta_sin_permiso_de_panel_cuenta_como_intento(self):
+        Usuario.objects.create_user(documento="900123456", password="clave-de-prueba-1")
+        respuesta = self._entrar(documento="900123456", password="clave-de-prueba-1")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(IntentoFallido.objects.count(), 1)
+
+    def test_el_acceso_correcto_limpia_el_contador(self):
+        self._entrar(password="mal")
+        self._entrar(password="mal")
+        self.assertEqual(self._entrar().status_code, 302)
+        self.assertEqual(IntentoFallido.objects.count(), 0)
+
+
 class CambioDeContrasena(TestCase):
     def setUp(self):
         self.usuario = Usuario.objects.create_user(

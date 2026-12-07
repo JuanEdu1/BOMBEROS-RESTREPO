@@ -7,9 +7,12 @@ from django.utils.html import format_html, format_html_join
 
 from certificados.admin import CertificadoInline, etiqueta_estado
 
-from .forms import UsuarioChangeForm, UsuarioCreationForm
+from .forms import PanelLoginForm, UsuarioChangeForm, UsuarioCreationForm
 from .models import IntentoFallido, Usuario
 from .utils import generar_password
+
+# El login del panel pasa por el mismo freno de intentos que el del portal.
+admin.site.login_form = PanelLoginForm
 
 
 def aviso_credenciales(request, usuario, password, titulo):
