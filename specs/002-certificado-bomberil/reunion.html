@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121416">
+<meta name="color-scheme" content="light dark">
+<title>Reunión certificado bomberil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a meeting worksheet for a volunteer fire brigade, read on a phone and on a laptop
+   IDEA the brigade's printed inspection form: numbered boxes to tick, chips to mark, the red-gold chevron
+   PICTURE a 14-box board grouped by the four topics that fills in red as each answer lands; 1 and 6 flagged gold
+   COLOUR white ground, ink #15171a, brigade red band #c40f15, gold #f2a900 for the two key questions
+   TYPE Barlow Condensed 700 display + Barlow text
+   LAYOUT laptop: red band with title and a short-time box at right, board overlapping it, cards in two columns (question | answer); phone: title, board, one-column cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15171a,#f1f2f4);--muted:light-dark(#4a4f55,#a9afb7);--line:light-dark(#d9dce0,#30353b);--panel:light-dark(#f5f6f7,#1a1d20);--red:light-dark(#d10f16,#e0262c);--red-ink:light-dark(#b00d12,#ff7a7e);--band:light-dark(#c40f15,#6f0b0f);--gold:#f2a900;--gold-ink:light-dark(#8a5e00,#f6c14a);--tint:light-dark(#fce7e8,#2b1517);--tint-line:light-dark(#f6c9cb,#5a2226);--focus:light-dark(#1b2a4a,#9fb4e0);--chev:repeating-linear-gradient(-45deg,#e71118 0 14px,#f2a900 14px 28px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,a{touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
+.bar .wrap{display:flex;align-items:center;gap:20px}
+.bar .t{font:600 19px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.bar nav{display:none;gap:4px;margin-left:auto}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:10px;margin-left:auto;white-space:nowrap;font-size:15px;font-weight:600}
+.meter{width:clamp(70px,14vw,140px);height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);border-radius:99px;transition:width .35s ease-out}
+@media(min-width:900px){.bar nav{display:flex}.prog{margin-left:12px}}
+.hero{background:var(--band);color:#fff;padding-bottom:88px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--chev)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px 56px;align-items:end}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;text-wrap:balance;max-width:16ch}
+.lead{margin-top:16px;font-size:18px;max-width:62ch;color:#fff}
+.lead+.lead{margin-top:10px}
+.quick{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:18px 18px 16px}
+.quick p{font-size:16px;line-height:1.45}
+.quick b{font-weight:700}
+.quick .go{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.quick a{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:#fff;color:#8e0b10;font-weight:700;text-decoration:none;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.quick a:active{transform:scale(.97)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}h1{max-width:none}}
+.boardband{padding-top:0;padding-bottom:12px;margin-top:-60px;position:relative;z-index:2}
+.board{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+.bhead h2{font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line);display:inline-block}
+.legend .lk i{border-radius:50%;background:var(--gold);border-color:var(--gold);width:11px;height:11px}
+.legend .ld i{background:var(--red);border-color:var(--red)}
+.groups{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px 8px}
+.grp{grid-column:span var(--n);display:flex;flex-direction:column}
+.grp h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;min-height:96px;padding:10px 10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;text-decoration:none;user-select:none;-webkit-user-select:none;transition:background .2s,border-color .2s,transform .1s}
+.tile b{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--red-ink)}
+.tile span{font-size:13px;line-height:1.25;color:var(--muted);hyphens:auto}
+.tile.key::after{content:"";position:absolute;top:10px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.tile.done{background:var(--red);border-color:var(--red)}
+.tile.done b,.tile.done span{color:#fff}
+.tile.na{background:var(--panel);border-style:dashed}
+.tile.na b{color:var(--muted)}
+.tile:active{transform:scale(.96)}
+.tile.pop{animation:pop .32s ease-out}
+@keyframes pop{40%{transform:scale(1.07)}}
+@media(max-width:900px){.tile{min-height:60px;align-items:center;justify-content:center;padding:8px 4px}.tile span{display:none}.tile b{font-size:28px}.tile.key::after{top:6px;right:6px;width:9px;height:9px}}
+@media(max-width:600px){.groups{--t:52px;display:flex;flex-wrap:wrap;gap:14px 12px}.grp{flex:var(--n) 1 0;min-width:min(100%,calc(var(--n) * var(--t) + (var(--n) - 1) * 8px))}.tile{min-height:56px}.tile b{font-size:26px}}
+.bfoot{margin-top:16px;font-size:15px;color:var(--muted)}
+.sec .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-bottom:14px;border-bottom:3px solid var(--ink);margin-bottom:22px}
+.sh h2{font:700 clamp(30px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;text-wrap:balance}
+.sh p{color:var(--muted);font-size:16px;font-weight:500}
+.slead{font-size:18px;max-width:70ch;margin-bottom:22px}
+.warn{background:var(--tint);border:1px solid var(--tint-line);border-radius:14px;padding:16px 18px;font-size:18px;max-width:none;margin-bottom:22px}
+.warn b{color:var(--red-ink)}
+.list{display:grid;gap:16px}
+.q{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 36px;padding:clamp(18px,2.4vw,28px);border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.q.wide{grid-template-columns:minmax(0,1fr)}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.qn{font:700 46px/.9 "Barlow Condensed",sans-serif;color:var(--red-ink)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--gold);color:#1a1300;font-size:14px;font-weight:700;white-space:nowrap}
+.state{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.q.isdone .state{color:var(--red-ink)}
+.q h3{font-size:22px;line-height:1.25;font-weight:600;text-wrap:pretty}
+.sub{margin-top:8px;color:var(--muted)}
+.why{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.why i{font-style:italic;color:var(--ink)}
+.ans{display:grid;gap:14px;align-content:start}
+.sl{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:16px;font-weight:500;text-align:left;user-select:none;-webkit-user-select:none;transition:background .15s,border-color .15s,transform .1s}
+.chip em{font-style:normal;font-size:13px;font-weight:600;color:var(--gold-ink)}
+.chip.opt{display:block;width:100%;border-radius:12px;padding:12px 16px}
+.chip.opt strong{display:block;font-weight:600}
+.chip.opt span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip[aria-pressed=true] span,.chip[aria-pressed=true] em{color:#fff}
+.chip[aria-pressed=true]::before{content:"✓";font-weight:700}
+.chip.opt[aria-pressed=true]::before{content:none}
+.chip:active{transform:scale(.97)}
+textarea{display:block;width:100%;font:16px/1.45 Barlow,"Segoe UI",sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+textarea::placeholder{color:var(--muted);opacity:.8}
+.hint{font-size:15px;padding:10px 14px;border-radius:10px;background:var(--tint);border:1px solid var(--tint-line)}
+.q.na{opacity:.6}
+.nanote{display:none;font-weight:600;color:var(--muted)}
+.q.na .nanote{display:block}
+.o6s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.o6{display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);user-select:none;-webkit-user-select:none;transition:border-color .15s,box-shadow .15s,transform .1s}
+.o6 .on{font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--red-ink)}
+.o6 .nm{display:block;font-size:18px;font-weight:600;line-height:1.25}
+.o6 .wr{font-size:15px;color:var(--muted)}
+.o6 .tg{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.o6 .ms{display:grid;gap:6px;padding:10px 0;border-block:1px solid var(--line)}
+.m{display:grid;grid-template-columns:8.6em repeat(3,minmax(0,1fr));gap:4px;align-items:center;font-size:14px;color:var(--muted)}
+.m i{height:9px;border-radius:2px;background:var(--line)}
+.m i.f{background:var(--gold)}
+.m i.p{background:var(--ink)}
+.o6 .pc{font-size:15px;line-height:1.4}
+.o6 .pc b{font-weight:600}
+.o6 .x{font-size:14px;font-weight:600;color:var(--red-ink);display:none}
+.o6.blocked .x{display:block}
+.o6[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.o6 .sel{display:none;align-self:flex-start;font-size:14px;font-weight:700;color:#fff;background:var(--red);padding:3px 10px;border-radius:99px}
+.o6[aria-pressed=true] .sel{display:inline-block}
+.o6:active{transform:scale(.98)}
+.fine{font-size:15px;color:var(--muted)}
+.after6{font-size:17px;max-width:75ch}
+@media(max-width:1060px){.o6s{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.q{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.o6s{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--red-ink);width:3.2em}
+td:nth-child(2){width:36%;font-weight:500}
+td.empty{color:var(--muted);font-style:italic}
+td a{color:inherit}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:12px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:700;user-select:none;-webkit-user-select:none;transition:transform .1s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:active{transform:scale(.97)}
+.confirm{display:none;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.confirm.on{display:inline-flex}
+#msg{font-weight:600;color:var(--red-ink);min-height:1.5em}
+#fallback textarea{margin-top:8px;min-height:180px}
+.foot{background:#15171a;color:#d7dade;position:relative;padding-top:calc(clamp(28px,4vw,48px) + 12px)}
+.foot::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:var(--chev)}
+.foot p{font-size:15px;max-width:80ch}
+.foot p+p{margin-top:6px;color:#a9afb7}
+@media(hover:hover) and (pointer:fine){.bar nav a:hover{background:var(--panel);color:var(--ink)}.tile:hover{border-color:var(--red)}.chip:hover{border-color:var(--red)}.o6:hover{border-color:var(--red)}.btn.ghost:hover{border-color:var(--ink)}.quick a:hover{background:#ffe9ea}}
+@media(max-width:600px){body{font-size:16px}.lead{font-size:17px}.q h3{font-size:20px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0;width:auto}.stack td:first-child{grid-row:span 2}.stack td:nth-child(2){width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="t">Certificado bomberil · reunión</span>
+    <nav aria-label="Secciones">
+      <a href="#s-certificado">Qué certificado</a><a href="#s-cedula">Cédula</a><a href="#s-datos">Datos personales</a><a href="#s-carga">Carga</a><a href="#s-respuestas">Respuestas</a>
+    </nav>
+    <span class="prog"><span id="count">0 de 14</span><span class="meter" aria-hidden="true"><i id="fill"></i></span></span>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Preguntas para la reunión: certificado bomberil por cédula</h1>
+      <p class="lead">Queremos que cualquier persona entre a la página de los Bomberos, escriba su número de cédula y descargue su certificado, sin tener que ir a la estación. El personal de la oficina sube los certificados desde el panel administrativo de la página.</p>
+      <p class="lead">Antes de construirlo necesitamos que ustedes nos aclaren 14 cosas.</p>
+    </div>
+    <aside class="quick">
+      <p><b>Si hay poco tiempo</b>, empiecen por la pregunta 1 (qué certificado es) y la 6 (si basta con la cédula): de esas dos depende cómo se construye todo lo demás.</p>
+      <div class="go"><a href="#p1">Ir a la 1</a><a href="#p6">Ir a la 6</a></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band boardband">
+  <div class="wrap board">
+    <div class="bhead">
+      <h2>Tablero de la reunión</h2>
+      <div class="legend"><span class="ld"><i></i>Respondida</span><span><i></i>Pendiente</span><span class="lk"><i></i>Clave: empezar por aquí</span></div>
+    </div>
+    <div class="groups" id="groups"></div>
+    <p class="bfoot">Toque un número para ir a la pregunta. Cada respuesta que marquen pinta su casilla.</p>
+  </div>
+</section>
+
+<main id="qs"></main>
+
+<section class="band sec" id="s-respuestas">
+  <div class="wrap">
+    <header class="sh"><h2>Respuestas</h2><p>Se llena sola mientras marcan</p></header>
+    <p class="slead">Lo que quede sin respuesta se construye con lo que propusimos y se puede cambiar después.</p>
+    <table class="stack">
+      <thead><tr><th>N.º</th><th>Tema</th><th>Respuesta</th></tr></thead>
+      <tbody id="sum"></tbody>
+    </table>
+    <div class="acts">
+      <button type="button" class="btn" id="copy">Copiar respuestas</button>
+      <button type="button" class="btn ghost" id="clear">Borrar respuestas</button>
+      <span class="confirm" id="confirm">¿Borrar todo lo marcado y las notas? <button type="button" class="btn" id="yes">Sí, borrar</button><button type="button" class="btn ghost" id="no">Cancelar</button></span>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div id="fallback" hidden><p class="fine">No se pudo copiar automáticamente. Seleccione este texto y cópielo:</p><textarea id="fbtext" readonly></textarea></div>
+    <p class="fine">Las respuestas y notas se guardan solo en este dispositivo y este navegador. Para pasarlas al computador, use «Copiar respuestas» y péguelas en un correo o un chat.</p>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>Documento de trabajo para la reunión con el Cuerpo de Bomberos Voluntarios de Restrepo sobre la consulta de certificados por cédula en la página web.</p>
+    <p>Preparado el 6 de diciembre de 2026.</p>
+  </div>
+</footer>
+
+<script>
+{
+const KEY = 'reunion-certificado-bomberil-v1';
+const G = [
+  {id:'s-certificado', t:'Qué certificado es', short:'Qué certificado', from:1, to:5},
+  {id:'s-cedula', t:'Cédula sola o un dato más', short:'Cédula o más', from:6, to:7,
+   lead:'<p class="warn">Si basta con la cédula, cualquiera que conozca la cédula de otra persona puede ver y descargar su certificado, con su nombre completo y el curso que hizo. <b>Esta es la decisión más importante de la reunión.</b></p>'},
+  {id:'s-datos', t:'Datos personales', short:'Datos personales', from:8, to:10,
+   lead:'<p class="slead">Poner el certificado de una persona en internet exige que ella lo haya autorizado (Ley 1581 de 2012, de protección de datos personales).</p>'},
+  {id:'s-carga', t:'Cómo van a subir los certificados', short:'Cómo se suben', from:11, to:14}
+];
+const Q = [
+  {n:1, key:true, label:'Qué certificado', tema:'Qué certificado es (cursos, negocios o los dos)',
+   t:'Cuando hablan del «certificado bomberil», ¿a cuál se refieren?',
+   sets:[{id:'a', opts:[
+     {l:'Cursos y capacitaciones', d:'El que recibe una persona al terminar un curso o una capacitación: brigadistas, primeros auxilios, curso básico bomberil.'},
+     {l:'Negocios (seguridad humana)', d:'El de seguridad humana que reciben los negocios después de la inspección.'},
+     {l:'Los dos', d:'Los dos documentos.'}]}],
+   why:'son documentos distintos. El de los negocios ya se entrega en la página, pero con usuario y contraseña.'},
+  {n:2, label:'Cédula o NIT', tema:'Si es el de negocios: cédula o NIT, y qué pasa con las contraseñas',
+   t:'Solo si es el de los negocios: ¿con qué dato lo buscaría la gente?',
+   sub:'¿Con la cédula del dueño o con el NIT del negocio? ¿Y quieren quitar los usuarios y contraseñas que ya tienen los negocios, o que convivan las dos formas?',
+   sets:[{id:'a', label:'Buscar con', opts:['Cédula del dueño','NIT del negocio']},
+         {id:'b', label:'Usuarios y contraseñas actuales', opts:['Quitarlos','Que convivan las dos formas']}],
+   why:'un negocio puede cambiar de dueño, y la cédula de una persona no siempre lo identifica.'},
+  {n:3, label:'Lista de cursos', tema:'Lista de cursos',
+   t:'¿Qué cursos o capacitaciones dan hoy, y cómo se llaman?',
+   sub:'Si pueden, díctennos la lista tal como aparece en el certificado.', sets:[],
+   nl:'Lista de cursos', rows:5, ph:'Un curso por línea, tal como sale en el certificado',
+   why:'la oficina escogerá el curso de una lista al subir cada certificado, y así los nombres no salen escritos de diez formas distintas.'},
+  {n:4, label:'Vencimiento', tema:'Vencimiento de cada curso',
+   t:'¿Esos certificados se vencen? ¿Cada cuánto hay que renovarlos?',
+   sub:'Puede que unos cursos venzan y otros no, o que cada uno tenga su propio plazo.',
+   sets:[{id:'a', opts:['Todos vencen','Ninguno vence','Depende del curso']}],
+   ph:'Plazo de cada curso',
+   why:'la página le mostrará a la persona si su certificado está vigente, por vencer o vencido.'},
+  {n:5, label:'Nombre del documento', tema:'Nombre del documento',
+   t:'¿Cómo le dicen ustedes al documento?',
+   sub:'¿«Certificado bomberil», «certificado de capacitación», «constancia del curso»…?',
+   sets:[{id:'a', opts:['Certificado bomberil','Certificado de capacitación','Constancia del curso','Otro nombre']}],
+   ph:'Si es otro nombre, escríbalo aquí',
+   why:'es el nombre que verá la gente en la página, y conviene que sea el mismo que usan en la estación.'},
+  {n:6, key:true, wide:true, label:'Cédula sola o dato extra', tema:'Cédula sola o un segundo dato (opción 1, 2, 3 o 4)',
+   t:'¿Basta con que la persona escriba su cédula, o le pedimos también un segundo dato?',
+   def:'opción 1, solo la cédula', sets:[{id:'a', o6:true, opts:[]}]},
+  {n:7, label:'Qué trae escrito', tema:'Qué trae escrito el certificado',
+   t:'¿Qué trae escrito el certificado?',
+   sub:'¿Tiene un número o un código propio? ¿Trae algún dato que la persona no quisiera que vieran otros, como la nota del curso o datos de salud?',
+   sets:[{id:'a', label:'¿Trae número o código propio?', opts:['Sí','No']},
+         {id:'b', label:'¿Trae datos delicados (nota, salud)?', opts:['Sí','No']}],
+   why:'si el certificado trae datos delicados, pesa más la opción de pedir un segundo dato.'},
+  {n:8, label:'Autorización', tema:'Autorización de las personas, también en cursos viejos',
+   t:'Cuando alguien se inscribe a un curso, ¿firma una autorización para el uso de sus datos?',
+   sub:'¿Esa autorización dice que su certificado se podrá consultar en la página? ¿Y los que hicieron cursos hace tiempo también la firmaron?',
+   sets:[{id:'a', label:'¿Firman autorización?', opts:['Sí','No','No están seguros']},
+         {id:'b', label:'¿Dice que se podrá consultar en la página?', opts:['Sí','No']},
+         {id:'c', label:'¿La firmaron los de cursos viejos?', opts:['Sí','No','Algunos']}],
+   why:'si el formato de inscripción no lo dice, conviene agregarle una línea antes de subir certificados. Para los certificados viejos sin esa autorización hay que decidir si se suben o no.'},
+  {n:9, label:'Quién atiende retiros', tema:'Quién atiende si piden quitar un certificado',
+   t:'Si alguien pide que quiten su certificado de la página, ¿quién lo atiende?', sets:[],
+   nl:'Quién recibe la solicitud', rows:2, ph:'Nombre y cargo',
+   why:'la ley le da a la persona ese derecho, y la oficina puede ocultar un certificado desde el panel en segundos. Solo falta saber quién recibe la solicitud.'},
+  {n:10, label:'Tiempo del registro', tema:'Tiempo de guardar el registro de consultas',
+   t:'¿Cuánto tiempo guardamos el registro de quién consultó qué cédula?', sub:'Proponemos 90 días.',
+   def:'90 días', sets:[{id:'a', opts:['30 días',{l:'90 días', tag:'propuesto'},'180 días','1 año']}],
+   why:'ese registro sirve para detectar abusos, pero también son datos personales y no conviene guardarlos para siempre.'},
+  {n:11, label:'Quién sube', tema:'Quién sube los certificados',
+   t:'¿Quién va a subir los certificados a la página? ¿Una persona o varias?',
+   sets:[{id:'a', opts:['Una persona','Varias personas']}], ph:'Nombres de quienes van a subir certificados',
+   why:'cada persona que suba certificados necesita su propio usuario en el panel, y así queda registrado quién subió cada uno.'},
+  {n:12, label:'Volumen', tema:'Personas por curso y cursos al año',
+   t:'Más o menos, ¿cuántas personas certifica cada curso, y cuántos cursos hacen al año?',
+   sets:[{id:'a', label:'Personas por curso', opts:['Unas 10','Entre 10 y 50','50 o más']}], ph:'Cursos al año',
+   why:'si son 10 personas por curso, se suben de a una sin problema. Si son 50 o más, vale la pena una opción para subir el curso completo de una vez.'},
+  {n:13, label:'Formato actual', tema:'Forma en que tienen hoy los certificados',
+   t:'¿En qué forma tienen hoy los certificados?', sub:'¿Archivo PDF, foto, escaneado, o solo en papel?',
+   sets:[{id:'a', multi:true, label:'Pueden marcar varias', opts:['PDF','Foto','Escaneado','Solo papel']}],
+   why:'la página recibe PDF y fotos (JPG o PNG). Si solo existen en papel, alguien tendrá que escanearlos.'},
+  {n:14, label:'Cursos pasados', tema:'Certificados viejos por subir y cuántos',
+   t:'¿Quieren subir también certificados de cursos pasados? ¿Cuántos son, más o menos?',
+   sets:[{id:'a', opts:['Sí','No']}], ph:'Cuántos, más o menos',
+   why:'para calcular cuánto trabajo es la carga inicial y si conviene hacerla por lotes. Depende también de la respuesta a la pregunta 8.'}
+];
+const O6 = [
+  {v:'Opción 1: solo la cédula', nm:'Solo la cédula', wr:'El número de cédula', f:3, p:1, tg:'Lo propuesto en el plan',
+   pro:'Lo más fácil. Así funcionan consultas oficiales como la de antecedentes de la Procuraduría.', con:'Quien sepa la cédula de otro ve su certificado.'},
+  {v:'Opción 2: cédula y fecha de expedición', nm:'Cédula y fecha de expedición de la cédula', wr:'El número y la fecha que trae la cédula por detrás', f:2, p:2, tg:'Más seguridad, poca molestia',
+   pro:'La persona la tiene a la mano; un extraño casi nunca la sabe. Muchos trámites en Colombia la piden.', con:'La oficina tiene que pedir ese dato en la inscripción y escribirlo al subir cada certificado.'},
+  {v:'Opción 3: cédula y fecha del certificado', nm:'Cédula y fecha del certificado', wr:'El número y el día en que le dieron el certificado', f:1, p:2,
+   pro:'La oficina no tiene que pedir nada nuevo.', con:'Mucha gente no recuerda la fecha y terminará llamando a la estación.'},
+  {v:'Opción 4: cédula y código del certificado', nm:'Cédula y código del certificado', wr:'El número y un código impreso en el certificado', f:1, p:3,
+   pro:'La opción más segura.', con:'Solo sirve si el certificado trae código, y quien perdió el papel no lo tiene.'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = o => typeof o === 'string' ? {l:o} : o;
+const byN = n => Q.find(q => q.n === n);
+let S = {a:{}, n:{}};
+const load = () => { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const meter = (lab, val, cls) => `<span class="m"><span>${lab}</span>${[1,2,3].map(i => `<i class="${i <= val ? cls : ''}"></i>`).join('')}</span>`;
+const o6html = () => `<div class="o6s" role="group" aria-label="Opciones de la pregunta 6">${O6.map((o, i) => `
+  <button type="button" class="o6" data-q="6" data-s="a" data-v="${esc(o.v)}" aria-pressed="false" id="o6-${i + 1}">
+    <span class="on">Opción ${i + 1}</span>
+    <span class="nm">${o.nm}</span>
+    <span class="wr">Escribe: ${o.wr}</span>
+    ${o.tg ? `<span class="tg">${o.tg}</span>` : ''}
+    <span class="ms">${meter('Fácil para la gente', o.f, 'f')}${meter('Protege el dato', o.p, 'p')}</span>
+    <span class="pc"><b>A favor:</b> ${o.pro}</span>
+    <span class="pc"><b>En contra:</b> ${o.con}</span>
+    ${i === 3 ? '<span class="x">Según la pregunta 7, el certificado no trae código.</span>' : ''}
+    <span class="sel">Elegida</span>
+  </button>`).join('')}</div>
+  <p class="fine">Los medidores resumen los pros y contras de cada opción: son una guía para comparar, no una medición.</p>
+  <p class="after6">En cualquiera de las cuatro, la página frena a quien intente muchas cédulas seguidas y guarda un registro de cada consulta. Lo que propusimos en el plan es la opción 1; si prefieren más seguridad, la opción 2 es la que menos molesta a la gente.</p>`;
+
+const setHtml = (q, s) => s.o6 ? '' : `<div class="set" role="group" aria-label="${esc(s.label || 'Respuesta a la pregunta ' + q.n)}">
+  ${s.label ? `<span class="sl">${s.label}</span>` : ''}
+  <div class="chips">${s.opts.map(norm).map(o => `<button type="button" class="chip${o.d ? ' opt' : ''}" data-q="${q.n}" data-s="${s.id}" data-v="${esc(o.l)}" aria-pressed="false">${o.d ? `<strong>${o.l}</strong><span>${o.d}</span>` : o.l}${o.tag ? `<em>${o.tag}</em>` : ''}</button>`).join('')}</div></div>`;
+
+const note = q => `<div><label class="sl" for="n${q.n}">${q.nl || 'Notas'}</label><textarea id="n${q.n}" data-q="${q.n}" rows="${q.rows || 2}" placeholder="${esc(q.ph || 'Lo que respondan')}"></textarea></div>`;
+
+const card = q => `<article class="q${q.wide ? ' wide' : ''}" id="p${q.n}">
+  <div class="head">
+    <div class="qtop"><span class="qn">${q.n}</span>${q.key ? '<span class="badge">Clave</span>' : ''}<span class="state" id="st${q.n}">Pendiente</span></div>
+    <h3>${q.t}</h3>
+    ${q.sub ? `<p class="sub">${q.sub}</p>` : ''}
+    ${q.n === 2 ? '<p class="nanote" style="margin-top:10px">No aplica: en la pregunta 1 eligieron cursos y capacitaciones.</p>' : ''}
+    ${q.why ? `<p class="why"><i>Por qué lo preguntamos:</i> ${q.why}</p>` : ''}
+  </div>
+  <div class="ans">
+    ${q.n === 6 ? o6html() : q.sets.map(s => setHtml(q, s)).join('')}
+    ${q.n === 7 ? '<p class="hint" id="h7" hidden>Si trae datos delicados, pesan más las opciones 2, 3 y 4 de la pregunta 6.</p>' : ''}
+    ${note(q)}
+  </div>
+</article>`;
+
+function render() {
+  document.getElementById('groups').innerHTML = G.map(g => {
+    const qs = Q.filter(q => q.n >= g.from && q.n <= g.to);
+    return `<div class="grp" style="--n:${qs.length}"><h3>${g.short}</h3><div class="tiles">${qs.map(q => `<a class="tile${q.key ? ' key' : ''}" href="#p${q.n}" id="t${q.n}" aria-label="Pregunta ${q.n}: ${esc(q.label)}"><b>${q.n}</b><span>${q.label}</span></a>`).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('qs').innerHTML = G.map(g => `<section class="band sec" id="${g.id}"><div class="wrap">
+    <header class="sh"><h2>${g.t}</h2><p>Preguntas ${g.from} a ${g.to}</p></header>${g.lead || ''}
+    <div class="list">${Q.filter(q => q.n >= g.from && q.n <= g.to).map(card).join('')}</div></div></section>`).join('');
+}
+
+const val = (n, s) => (S.a[n] || {})[s];
+const has = v => Array.isArray(v) ? v.length > 0 : !!v;
+const answered = q => q.sets.some(s => has(val(q.n, s.id))) || !!(S.n[q.n] || '').trim();
+const isNA = q => q.n === 2 && val(1, 'a') === 'Cursos y capacitaciones' && !answered(q);
+
+function answerText(q) {
+  if (isNA(q)) return {t:'No aplica: en la 1 eligieron cursos y capacitaciones.', empty:true};
+  const parts = q.sets.map(s => {
+    const v = val(q.n, s.id); if (!has(v)) return '';
+    const txt = Array.isArray(v) ? v.join(', ') : v;
+    if (!s.label || s.multi) return txt;
+    return s.label.endsWith('?') ? `${s.label} ${txt}` : `${s.label}: ${txt}`;
+  }).filter(Boolean);
+  const nt = (S.n[q.n] || '').trim().replace(/\s*\n+\s*/g, ', ');
+  if (nt) parts.push(q.sets.length ? `Nota: ${nt}` : nt);
+  if (parts.length) return {t:parts.join('. ').replace(/\.\./g, '.'), empty:false};
+  return {t:q.def ? `Sin respuesta. Se construye con lo propuesto: ${q.def}.` : 'Sin respuesta.', empty:true};
+}
+
+let prevDone = new Set();
+function update() {
+  document.querySelectorAll('button[data-s]').forEach(b => {
+    const v = val(+b.dataset.q, b.dataset.s);
+    const on = Array.isArray(v) ? v.includes(b.dataset.v) : v === b.dataset.v;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  let done = 0; const nowDone = new Set();
+  Q.forEach(q => {
+    const a = answered(q), na = isNA(q);
+    if (a || na) done++;
+    if (a) nowDone.add(q.n);
+    const t = document.getElementById('t' + q.n);
+    t.classList.toggle('done', a); t.classList.toggle('na', na);
+    if (a && !prevDone.has(q.n)) { t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); }
+    const c = document.getElementById('p' + q.n);
+    c.classList.toggle('isdone', a); c.classList.toggle('na', na);
+    document.getElementById('st' + q.n).textContent = a ? 'Respondida' : na ? 'No aplica' : 'Pendiente';
+  });
+  prevDone = nowDone;
+  document.getElementById('count').textContent = `${done} de ${Q.length}`;
+  document.getElementById('fill').style.width = (done / Q.length * 100) + '%';
+  document.getElementById('h7').hidden = val(7, 'b') !== 'Sí';
+  document.getElementById('o6-4').classList.toggle('blocked', val(7, 'a') === 'No');
+  document.getElementById('sum').innerHTML = Q.map(q => {
+    const r = answerText(q);
+    return `<tr><td data-l="N.º"><a href="#p${q.n}">${q.n}</a></td><td data-l="Tema">${esc(q.tema)}</td><td data-l="Respuesta" class="${r.empty ? 'empty' : ''}">${esc(r.t)}</td></tr>`;
+  }).join('');
+}
+
+function today() {
+  try { return new Date().toLocaleDateString('es-CO', {day:'numeric', month:'long', year:'numeric'}); } catch (e) { return ''; }
+}
+const plain = () => [`Reunión certificado bomberil por cédula: respuestas (${today()})`, '']
+  .concat(Q.map(q => `${q.n}. ${q.tema}\n   ${answerText(q).t}`)).join('\n');
+
+function bind() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-s]');
+    if (!b) return;
+    const n = +b.dataset.q, s = b.dataset.s, v = b.dataset.v;
+    const set = byN(n).sets.find(x => x.id === s);
+    S.a[n] = S.a[n] || {};
+    if (set.multi) {
+      const arr = Array.isArray(S.a[n][s]) ? S.a[n][s] : [];
+      S.a[n][s] = arr.includes(v) ? arr.filter(x => x !== v) : arr.concat(v);
+    } else {
+      S.a[n][s] = S.a[n][s] === v ? '' : v;
+    }
+    save(); update();
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.tagName !== 'TEXTAREA' || !t.dataset.q) return;
+    S.n[t.dataset.q] = t.value; save(); update();
+  });
+  const msg = document.getElementById('msg');
+  const fb = document.getElementById('fallback');
+  document.getElementById('copy').addEventListener('click', () => {
+    const txt = plain();
+    const fail = () => { fb.hidden = false; const ta = document.getElementById('fbtext'); ta.value = txt; ta.focus(); ta.select(); msg.textContent = ''; };
+    try {
+      navigator.clipboard.writeText(txt).then(() => { fb.hidden = true; msg.textContent = 'Respuestas copiadas. Péguelas en un correo o un chat.'; }, fail);
+    } catch (err) { fail(); }
+  });
+  const cf = document.getElementById('confirm');
+  document.getElementById('clear').addEventListener('click', () => { cf.classList.add('on'); document.getElementById('no').focus(); });
+  document.getElementById('no').addEventListener('click', () => cf.classList.remove('on'));
+  document.getElementById('yes').addEventListener('click', () => {
+    S = {a:{}, n:{}}; save();
+    document.querySelectorAll('textarea[data-q]').forEach(t => { t.value = ''; });
+    cf.classList.remove('on'); fb.hidden = true; msg.textContent = 'Se borraron las respuestas.'; update();
+  });
+}
+
+function start(d) {
+  const saved = d && d.a ? d : load();
+  if (saved) S = {a:saved.a || {}, n:saved.n || {}};
+  render();
+  document.querySelectorAll('textarea[data-q]').forEach(t => { t.value = S.n[t.dataset.q] || ''; });
+  Q.forEach(q => { if (answered(q)) prevDone.add(q.n); });
+  bind(); update();
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}
+
+window.claude?.hot?.snapshot?.(() => S);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
