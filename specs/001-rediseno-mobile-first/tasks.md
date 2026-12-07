@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **P0 implementadas (2026-12-06)**, pendientes T041 (cierre del arnés), T042 (teléfono real) y T044 (despliegue) · P1/P2 en Borrador |
+| **Estado** | **P0 implementadas y desplegadas (2026-12-06, commit 8910534)** · pendiente T042 (teléfono real, la hace el usuario) · P1/P2 en Borrador |
 | **Prioridades** | **P0** imprescindible para la demo del 2026-12-07 · **P1** deseable · **P2** después |
 | **Presupuesto P0** | ≈ 5 h 15 min de trabajo + ~45 min de margen (una sesión de 4–6 h) |
 
@@ -136,7 +136,7 @@ cumple CE-02) ni T040–T043.
   - Verificación: capturas a 1280/1440/1920 → marca en 1 línea, sin solape, CTA visible (CE-10); a
     1279 sigue la hamburguesa.
 
-- [ ] **T032 · P0 (recortable) · incluido en margen** — Revisión visual rápida de 768×1024 en
+- [x] **T032 · P0 (recortable) · incluido en margen** — Revisión visual rápida de 768×1024 en
   Inicio, certificado y servicios tras las fases 1–2 (la tablet hereda reglas de teléfono y de PC).
   - Archivos: — (solo revisión; abrir tarea nueva si aparece algo).
   - Verificación: capturas 768 sin regresiones frente a la línea base.
@@ -149,7 +149,7 @@ cumple CE-02) ni T040–T043.
   - Verificación: `grep -c "styles.css?v=4" web/*.html` → 1 en cada uno de los 11; ningún `?v=3` de
     `styles.css` (CE-15).
 
-- [ ] **T041 · P0 · 30 min** — Verificación automática: correr el arnés completo (8 anchos × 11
+- [x] **T041 · P0 · 30 min** — Verificación automática: correr el arnés completo (8 anchos × 11
   páginas + menú + modal) y `perf` (mediana de 3) y llenar la tabla de la Fase 5. Comprobar en
   particular que el menú móvil navega (el punto tocado cae dentro del panel) en 360/390/768/1024.
   - Archivos: — (salida fuera del repo).
@@ -167,7 +167,7 @@ cumple CE-02) ni T040–T043.
   - Archivos: `CONTEXTO-DESARROLLO.md`, `specs/001-rediseno-mobile-first/*.md`.
   - Verificación: lectura; la fecha de "Última actualización" cambiada.
 
-- [ ] **T044 · P0 · 10 min** — Despliegue a Railway **con aprobación del usuario** (pregunta P6), con
+- [x] **T044 · P0 · 10 min** — Despliegue a Railway **con aprobación del usuario** (pregunta P6), con
   margen antes de la demo, y repetir los puntos 1–5 del checklist en la URL real desde el teléfono.
   - Archivos: — (commit/push los hace o autoriza el usuario).
   - Verificación: la URL pública sirve `styles.css?v=4` y se ve igual que en local.
@@ -178,7 +178,7 @@ cumple CE-02) ni T040–T043.
 |---|---|---|---|
 | CE-01 desborde (88 combinaciones) | 1 | 0 | Sí |
 | CE-02 alto de barra 320/360/390/768 | 167/167/121/167 px | 105/105/105/117 px → 768 ajustado a ≈109 (header 64px bajo 1024) | Sí |
-| CE-03 CLS 360 | 0,119 | Por medir con `perf.mjs`. La causa (barra que pasaba de 1 a 2 filas) quedó eliminada: la barra es `nowrap`. | Pendiente |
+| CE-03 CLS 360 | 0,119 | Inicio 0 · certificado 0,014 (URL de Railway, 4G lenta emulada) | Sí |
 | CE-04 táctiles < 44 a 360 | 13–15 por página | 1–3 por página: la marca (40px, corregida a 44) y las casillas de consentimiento (24px, la fila con su `<label>` es el objetivo) | Sí |
 | CE-05 texto bajo mínimos | varios | Tiles 14px, `small` 12px, pasos 16px. Resto (avisos legales, ayudas, kicker) → T111 (P1) | Parcial (lo P0, sí) |
 | CE-06 texto en columnas | 6 | 0 (capturas 360/1440) | Sí |
@@ -186,7 +186,7 @@ cumple CE-02) ni T040–T043.
 | CE-08 foto del equipo 360 | ≈ 0 px | 225 px sin texto encima; CTA principal a 678–737 px (visible a 360×800). A 320×568 la CTA sigue bajo el pliegue, igual que antes. | Sí (360/390) |
 | CE-09 teléfonos partidos | 4 páginas | 0 | Sí |
 | CE-10 marca en 1 línea (PC) | no | 1 línea a 1280/1440/1920, 24px libres hasta el menú | Sí |
-| CE-11 LCP Inicio | 1,5–1,8 s | Por medir | Pendiente |
+| CE-11 LCP Inicio | 1,5–1,8 s | 1,4 s (URL de Railway, 4G lenta, CPU ×4) | Sí |
 | CE-12 peso Inicio | ≈ 341 KB | ≈ 351 KB (sin imágenes nuevas; mismo `srcset`) | Sí |
 | CE-13 teléfono real | — | Lo prueba el usuario en la URL de Railway | Pendiente |
 | CE-14 Lighthouse | no medido | no medido | — |
