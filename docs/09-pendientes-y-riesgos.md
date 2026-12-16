@@ -74,6 +74,19 @@ entidad. Si una respuesta difiere del supuesto, se corrige primero la spec y des
 También queda por medir con una persona del personal cuánto tarda en cargar 30 certificados (CE-4 de
 la spec).
 
+### Solicitud del certificado (spec 004)
+
+Construida el 16 de diciembre de 2026 con las decisiones del usuario (datos que se piden y aviso por
+WhatsApp desde el panel) y estos supuestos, que hay que confirmar con la entidad:
+
+| Pregunta | Supuesto | Qué cambia si la respuesta es otra |
+|---|---|---|
+| **PA-3** ¿Cuánto se guardan las solicitudes cerradas? | 180 días (`BOMBERIL_SOLICITUDES_RETENCION_DIAS`). | Una variable de entorno. |
+| **PA-4** ¿Pedir el certificado tiene costo? | La página no cobra; si hay costo, el personal lo informa por WhatsApp. | Texto de la confirmación, o un flujo de pago (fuera del alcance). |
+| **PA-5** ¿En cuánto tiempo responde la estación? | La confirmación no promete plazo. | Texto de la confirmación. |
+| **PA-6** ¿Los establecimientos piden por aquí? | No: solo personas y cursos. | Otro formulario en el portal de establecimientos. |
+| **PA-7** Política de datos | Finalidad nueva redactada en `web/politica-de-datos.html` de la rama del portal. | Revisión legal (T6, T17). |
+
 ## Pendientes técnicos
 
 Ordenados por prioridad sugerida.
@@ -133,6 +146,7 @@ Escala: **A** alto, **M** medio, **B** bajo.
 | R22 | **La consulta por cédula solo pide la cédula**: quien conozca la de otra persona puede descargar su certificado (nombre completo y curso). Es lo que se pidió, y hay consultas oficiales en Colombia que funcionan igual, pero el riesgo existe. | M | M | Freno por IP, campo trampa, registro de consultas y mismo mensaje con o sin registro. Si la entidad lo pide, segundo dato (PA-2, T20). |
 | R23 | **Personas tras una misma IP**: los asistentes a un curso que consultan a la vez desde la misma red (la de una empresa o la de la estación) comparten el freno de 20 consultas cada 15 minutos. | M | B | `BOMBERIL_MAX_CONSULTAS` se ajusta por entorno; el aviso del freno da los canales de contacto. |
 | R24 | **Certificados publicados sin autorización del titular** si la entidad no la recoge al inscribir (la casilla del panel solo deja constancia de que alguien la marcó). | M | A | PA-3: sumar la autorización al formato de inscripción de los cursos. |
+| R25 | **Solicitudes falsas o en masa** desde el formulario público. | M | B | Freno de 5 por hora por IP, campo trampa, sin duplicados; el personal las marca «No encontrada». Spec 004. |
 
 ## Revisión de secretos
 

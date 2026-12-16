@@ -5,7 +5,8 @@
 > consulta del certificado bomberil por cédula (app `bomberil`, commit `af7c137`, 7 de diciembre de
 > 2026, spec [`specs/002-certificado-bomberil/`](../specs/002-certificado-bomberil/)). Verificado
 > leyendo `config/`, `cuentas/`, `certificados/`, `bomberil/`, `templates/`, `static/`, `Dockerfile`,
-> `railway.json` y `requirements.txt`, y ejecutando las pruebas (81, todas en verde, el 2026-12-07).
+> `railway.json` y `requirements.txt`, y ejecutando las pruebas (112, todas en verde, el 2026-12-16). Desde el 16 de diciembre incluye la
+> solicitud del certificado (spec [`specs/004-solicitud-certificado/`](../specs/004-solicitud-certificado/)).
 >
 > El manual de uso diario para el personal administrativo está en [`../portal/README.md`](../portal/README.md).
 
@@ -160,6 +161,31 @@ personal desde el panel no cuentan.
 En el panel, las consultas y las descargas no se pueden crear ni editar, igual que las descargas de
 establecimientos; el borrado queda para quien tenga ese permiso de Django.
 
+### `bomberil.SolicitudCertificado` (spec 004)
+
+Pedido de una persona que no encontró su certificado. Lo crea el público; el panel no permite crearlo.
+
+| Campo | Notas |
+|---|---|
+| `tipo_documento`, `documento` | Documento normalizado al guardar. |
+| `nombre_completo`, `fecha_curso` | La fecha es texto libre («mes y año aproximados»). |
+| `curso` / `curso_otro` | FK a un curso activo (`SET_NULL`) o el texto que escribió la persona; uno de los dos es obligatorio en el formulario. |
+| `whatsapp` | Solo dígitos con código de país (`57` + 10 dígitos en Colombia), listo para `wa.me`. |
+| `comentario`, `autorizacion_datos` | La autorización es obligatoria en el formulario. |
+| `estado` | Pendiente, En proceso, Atendida, No encontrada. |
+| `certificado` | FK al certificado cargado al atenderla (`SET_NULL`). |
+| `nota_interna` | Solo para el personal. |
+| `ip`, `creada_en`, `actualizada_en`, `atendida_por`, `atendida_en` | Registro. |
+
+- **Freno:** `BOMBERIL_MAX_SOLICITUDES` (5) por IP en `BOMBERIL_SOLICITUDES_VENTANA_MINUTOS` (60).
+- **Sin duplicados:** si hay una abierta con el mismo documento y curso (o el mismo «otro curso», sin
+  distinguir mayúsculas), no se crea otra y la respuesta es la misma.
+- **Retención:** cada solicitud nueva borra las cerradas sin cambios hace más de
+  `BOMBERIL_SOLICITUDES_RETENCION_DIAS` (180). Las abiertas no se borran.
+- **Atender desde el panel:** «Cargar el certificado» abre el alta con `?solicitud=<id>` (el número
+  interno, no la cédula) y los datos llenos; al grabar, la solicitud queda Atendida y enlazada.
+  «Escribir por WhatsApp» arma un enlace `wa.me` con el mensaje según el estado.
+
 ## Roles y permisos
 
 | Rol | Cómo se obtiene | Qué puede hacer |
@@ -250,6 +276,9 @@ scroll horizontal a 1280 px; el detalle está en `specs/002-certificado-bomberil
    con los canales de contacto de la estación.
 5. Los resultados duran **15 minutos** en la sesión anónima del navegador. Después, o con «Nueva
    consulta», hay que volver a consultar.
+6. Si su certificado no aparece, pulsa **«Solicitar mi certificado»** (spec 004): llega a
+   `/consulta/solicitar/` con el documento ya escrito, completa sus datos y recibe una confirmación. El
+   personal la atiende en el panel y le escribe por WhatsApp.
 
 ## URLs
 
@@ -264,6 +293,8 @@ scroll horizontal a 1280 px; el detalle está en `specs/002-certificado-bomberil
 | `/consulta/resultados/` | `bomberil:resultados` | Público, con consulta en la sesión | Resultados de la última consulta. Sin consulta, o vencida, vuelve al formulario. |
 | `/consulta/certificado/<id>/descargar/` | `bomberil:descargar` | Consulta en la sesión o permiso de ver | Descarga si el id está en la consulta de la sesión y sigue publicado, o si quien pide tiene `bomberil.view_certificadobomberil`; si no, **404**. |
 | `/consulta/nueva/` | `bomberil:nueva` | Público (POST) | Borra la consulta de la sesión y vuelve al formulario. |
+| `/consulta/solicitar/` | `bomberil:solicitar` | Público | Formulario de solicitud (GET, con el documento de la consulta vigente) y envío (POST, redirige a la confirmación). Con el freno superado responde **429**. |
+| `/consulta/solicitar/enviada/` | `bomberil:solicitud_enviada` | Público, tras enviar | Confirmación, una sola vez por envío; si no hay envío en la sesión, vuelve al formulario. |
 | `/robots.txt` | `portal:robots` | Público | `Disallow: /` permanente. |
 | `/salud/` | `salud` | Público | Healthcheck de Railway: `{"estado": "ok"}`, sin tocar la base de datos. |
 | `/gestion/` | admin | Staff | Panel de Django. La ruta se cambia con `ADMIN_URL`. |
@@ -359,6 +390,8 @@ Variables de entorno (solo nombres; ver `portal/.env.example`):
 | `BOMBERIL_MAX_CONSULTAS`, `BOMBERIL_VENTANA_MINUTOS` | No | Freno de la consulta por cédula (20 consultas cada 15 minutos por IP). |
 | `BOMBERIL_RESULTADOS_MINUTOS` | No | Cuánto duran los resultados en la sesión (15). |
 | `BOMBERIL_RETENCION_DIAS` | No | Días que se guarda el registro de consultas (90). |
+| `BOMBERIL_MAX_SOLICITUDES`, `BOMBERIL_SOLICITUDES_VENTANA_MINUTOS` | No | Freno de la solicitud: 5 por hora por IP. |
+| `BOMBERIL_SOLICITUDES_RETENCION_DIAS` | No | Días que se guardan las solicitudes cerradas (180). |
 | `SECURE_SSL_REDIRECT` | No | Permite desactivar la redirección a HTTPS. No aparece en `.env.example`. |
 | `WEB_CONCURRENCY` | No | Workers de gunicorn (2). No aparece en `.env.example`. |
 | `PORT` | No (la pone Railway) | Puerto de gunicorn (8080 por defecto). |
@@ -410,8 +443,9 @@ Con `DEBUG=1` no hace falta `SECRET_KEY` ni `ALLOWED_HOSTS`, la base es SQLite e
 DEBUG=1 .venv/Scripts/python.exe manage.py test
 ```
 
-**81 pruebas** (17 en `cuentas/tests.py`, 17 en `certificados/tests.py` y 47 en `bomberil/tests.py`).
-Resultado al 2026-12-07: `Ran 81 tests … OK`. Siete de las de `cuentas` cubren el freno del panel.
+**112 pruebas** (17 en `cuentas/tests.py`, 17 en `certificados/tests.py` y 78 en `bomberil/tests.py`).
+Resultado al 2026-12-16: `Ran 112 tests … OK`. Siete de las de `cuentas` cubren el freno del panel y 31
+de las de `bomberil`, la solicitud (spec 004).
 
 > Hay que correrlas con el Python del `.venv` (Django 5.2). Con un Django 5.0 instalado aparte fallan
 > dos pruebas del duplicado bomberil: esa versión ignora el mensaje propio de la restricción única y

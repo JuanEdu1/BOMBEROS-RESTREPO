@@ -394,3 +394,144 @@ class DescargaBomberil(models.Model):
 
     def __str__(self):
         return f"{self.certificado} · {self.momento:%d/%m/%Y %H:%M}"
+
+
+class SolicitudCertificado(models.Model):
+    """Pedido de una persona que no encontró su certificado en la consulta.
+
+    La crea el público desde /consulta/solicitar/ y la atiende el personal en el
+    panel: carga el certificado y le avisa por WhatsApp (spec 004). No guarda
+    archivos: el certificado se sigue entregando por la consulta.
+    """
+
+    class Estado(models.TextChoices):
+        PENDIENTE = "pendiente", "Pendiente"
+        EN_PROCESO = "en_proceso", "En proceso"
+        ATENDIDA = "atendida", "Atendida"
+        NO_ENCONTRADA = "no_encontrada", "No encontrada"
+
+    ABIERTAS = (Estado.PENDIENTE, Estado.EN_PROCESO)
+
+    # -- Lo que escribe la persona ---------------------------------------------
+    tipo_documento = models.CharField(
+        "tipo de documento",
+        max_length=4,
+        choices=CertificadoBomberil.TipoDocumento.choices,
+        default=CertificadoBomberil.TipoDocumento.CC,
+    )
+    documento = models.CharField("número de documento", max_length=DOCUMENTO_MAX, db_index=True)
+    nombre_completo = models.CharField("nombre completo", max_length=160)
+    curso = models.ForeignKey(
+        TipoCertificado,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="solicitudes",
+        verbose_name="curso",
+    )
+    curso_otro = models.CharField(
+        "otro curso",
+        max_length=160,
+        blank=True,
+        help_text="Lo que escribió la persona si su curso no estaba en la lista.",
+    )
+    fecha_curso = models.CharField("fecha aproximada del curso", max_length=60)
+    whatsapp = models.CharField(
+        "WhatsApp",
+        max_length=16,
+        help_text="Solo dígitos, con el código del país (57 para Colombia).",
+    )
+    comentario = models.TextField("comentario de la persona", max_length=500, blank=True)
+    autorizacion_datos = models.BooleanField("autorizó el tratamiento de sus datos", default=False)
+
+    # -- Lo que maneja el personal -----------------------------------------------
+    estado = models.CharField(
+        "estado", max_length=14, choices=Estado.choices, default=Estado.PENDIENTE, db_index=True
+    )
+    certificado = models.ForeignKey(
+        CertificadoBomberil,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="solicitudes",
+        verbose_name="certificado cargado",
+    )
+    nota_interna = models.TextField(
+        "nota interna",
+        blank=True,
+        help_text="Solo la ve el personal. Por ejemplo: «No aparece en las listas del curso de marzo».",
+    )
+
+    # -- Registro --------------------------------------------------------------
+    ip = models.GenericIPAddressField("IP", null=True, blank=True, editable=False)
+    creada_en = models.DateTimeField("recibida el", default=timezone.now, db_index=True, editable=False)
+    actualizada_en = models.DateTimeField("actualizada el", auto_now=True)
+    atendida_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="solicitudes_atendidas",
+        verbose_name="atendida por",
+        editable=False,
+    )
+    atendida_en = models.DateTimeField("atendida el", null=True, blank=True, editable=False)
+
+    class Meta:
+        verbose_name = "solicitud de certificado"
+        verbose_name_plural = "solicitudes de certificado"
+        ordering = ["-creada_en"]
+        indexes = [models.Index(fields=["ip", "creada_en"])]
+
+    def __str__(self):
+        return f"{self.nombre_completo} · {self.documento} · {self.creada_en:%d/%m/%Y}"
+
+    def save(self, *args, **kwargs):
+        self.documento = normalizar_documento(self.documento)
+        super().save(*args, **kwargs)
+
+    # -- Presentación ------------------------------------------------------------
+    @property
+    def curso_texto(self):
+        if self.curso_id:
+            return self.curso.nombre
+        return self.curso_otro or "Sin indicar"
+
+    @property
+    def abierta(self):
+        return self.estado in self.ABIERTAS
+
+    # -- Reglas ----------------------------------------------------------------
+    @classmethod
+    def excedido(cls, ip):
+        """¿Esta conexión ya agotó las solicitudes de la ventana? Sin IP no se limita."""
+        if not ip:
+            return False
+        desde = timezone.now() - timedelta(minutes=settings.BOMBERIL_SOLICITUDES_VENTANA_MINUTOS)
+        return (
+            cls.objects.filter(ip=ip, creada_en__gte=desde).count()
+            >= settings.BOMBERIL_MAX_SOLICITUDES
+        )
+
+    @classmethod
+    def abierta_igual(cls, documento, curso, curso_otro):
+        """La solicitud abierta con el mismo documento y el mismo curso, si existe."""
+        abiertas = cls.objects.filter(documento=normalizar_documento(documento), estado__in=cls.ABIERTAS)
+        if curso is not None:
+            return abiertas.filter(curso=curso).first()
+        return abiertas.filter(curso__isnull=True, curso_otro__iexact=(curso_otro or "").strip()).first()
+
+    @classmethod
+    def purgar_cerradas(cls):
+        """Borra las cerradas más viejas que la retención. Las abiertas no se tocan."""
+        limite = timezone.now() - timedelta(days=settings.BOMBERIL_SOLICITUDES_RETENCION_DIAS)
+        return cls.objects.exclude(estado__in=cls.ABIERTAS).filter(actualizada_en__lt=limite).delete()
+
+    def cerrar(self, estado, usuario, certificado=None):
+        """Marca la solicitud como atendida o no encontrada y deja constancia de quién."""
+        self.estado = estado
+        if certificado is not None:
+            self.certificado = certificado
+        self.atendida_por = usuario
+        self.atendida_en = timezone.now()
+        self.save()

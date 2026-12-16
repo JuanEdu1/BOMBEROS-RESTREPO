@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+{% load bomberil_panel %}
+{# Aviso de solicitudes del certificado bomberil por atender (spec 004 T407). #}
+
+{% block content %}
+{% solicitudes_pendientes request.user as pendientes %}
+{% if pendientes %}
+<ul class="messagelist">
+  <li class="warning">
+    <a href="{% url 'admin:bomberil_solicitudcertificado_changelist' %}?estado__exact=pendiente">
+      {% if pendientes == 1 %}Hay 1 solicitud de certificado pendiente{% else %}Hay {{ pendientes }} solicitudes de certificado pendientes{% endif %}</a>.
+  </li>
+</ul>
+{% endif %}
+{{ block.super }}
+{% endblock %}

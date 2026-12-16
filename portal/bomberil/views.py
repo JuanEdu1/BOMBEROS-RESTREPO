@@ -18,14 +18,18 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from cuentas.utils import obtener_ip
 
-from .forms import ConsultaForm
-from .models import CertificadoBomberil, ConsultaBomberil, DescargaBomberil
+from .forms import ConsultaForm, SolicitudForm
+from .models import CertificadoBomberil, ConsultaBomberil, DescargaBomberil, SolicitudCertificado
 from .utils import CLAVE_SESION, guardar_consulta, leer_consulta, limpiar_consulta
 
 logger = logging.getLogger("portal")
 
 # Tope de certificados por consulta: nadie tiene tantos, y acota la sesión.
 MAX_RESULTADOS = 50
+
+# Marca en la sesión de que la solicitud se envió: la confirmación se muestra
+# una vez y sin datos en la dirección (spec 004 DT-2).
+CLAVE_SOLICITUD = "bomberil_solicitud_enviada"
 
 
 @never_cache
@@ -149,3 +153,59 @@ def descargar(request, pk):
 def nueva_consulta(request):
     limpiar_consulta(request)
     return redirect("bomberil:consultar")
+
+
+# ---------------------------------------------------------------------------
+# Solicitud del certificado (spec 004)
+# ---------------------------------------------------------------------------
+
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def solicitar(request):
+    if request.method == "GET":
+        inicial = {}
+        consulta = leer_consulta(request)
+        if consulta and consulta.get("consultado"):
+            # Llega desde «No encontramos»: el documento sale de la sesión, nunca
+            # de la dirección (DT-3).
+            inicial["documento"] = consulta["consultado"]
+        return render(request, "bomberil/solicitud.html", {"form": SolicitudForm(initial=inicial)})
+
+    ip = obtener_ip(request)
+    if SolicitudCertificado.excedido(ip):
+        return render(
+            request,
+            "bomberil/solicitud.html",
+            {"form": SolicitudForm(initial=request.POST.dict()), "excedido": True},
+            status=429,
+        )
+
+    form = SolicitudForm(request.POST)
+    if not form.is_valid():
+        return render(request, "bomberil/solicitud.html", {"form": form})
+
+    datos = form.cleaned_data
+    if datos["sitio_web"]:
+        # Campo trampa lleno: un programa. Misma respuesta, sin guardar (CA-7.2).
+        logger.info("Solicitud bomberil descartada por el campo trampa")
+    elif SolicitudCertificado.abierta_igual(datos["documento"], datos["curso"], datos["curso_otro"]):
+        # Ya hay una abierta igual: no se duplica ni se le dice a quien envía (CA-7.3).
+        pass
+    else:
+        solicitud = form.save(commit=False)
+        solicitud.ip = ip
+        solicitud.save()
+        SolicitudCertificado.purgar_cerradas()
+        logger.info("Solicitud de certificado bomberil %s recibida", solicitud.pk)
+
+    request.session[CLAVE_SOLICITUD] = True
+    return redirect("bomberil:solicitud_enviada")
+
+
+@never_cache
+@require_GET
+def solicitud_enviada(request):
+    if not request.session.pop(CLAVE_SOLICITUD, False):
+        return redirect("bomberil:solicitar")
+    return render(request, "bomberil/solicitud_enviada.html")

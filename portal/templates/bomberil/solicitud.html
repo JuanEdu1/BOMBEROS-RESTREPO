@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Solicite su certificado bomberil{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta tarjeta--estrecha">
+  <span class="kicker">Certificado bomberil</span>
+  <h1>Solicite su certificado</h1>
+  <p class="lead">
+    Si hizo un curso con nosotros y su certificado no aparece en la consulta,
+    déjenos sus datos. Revisaremos el registro del curso y le escribiremos por
+    WhatsApp cuando esté listo.
+  </p>
+
+  {% if excedido %}
+  <div class="aviso aviso--warning" role="alert">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <p>
+      Se enviaron muchas solicitudes desde esta conexión. Espere un rato y vuelva
+      a intentarlo, o escríbanos por
+      <a href="{{ entidad.whatsapp }}" target="_blank" rel="noopener">WhatsApp al {{ entidad.telefono }}</a>.
+    </p>
+  </div>
+  {% endif %}
+
+  {% if form.non_field_errors %}
+  <div class="aviso aviso--error" role="alert">
+    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'bomberil:solicitar' %}" novalidate>
+    {% csrf_token %}
+
+    {% with campo=form.tipo_documento %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.documento %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.nombre_completo %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.curso %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.curso_otro %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.fecha_curso %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.whatsapp %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.comentario %}{% include "portal/_campo.html" %}{% endwith %}
+
+    {% with campo=form.autorizacion_datos %}
+    <div class="campo campo--casilla{% if campo.errors %} campo--error{% endif %}">
+      {{ campo }}
+      <label for="{{ campo.id_for_label }}">{{ campo.label }} <span class="campo__obligatorio" title="Obligatorio">*</span></label>
+      {% for error in campo.errors %}
+      <p class="campo__error">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>{{ error }}</span>
+      </p>
+      {% endfor %}
+    </div>
+    {% endwith %}
+
+    {# Campo trampa: fuera de pantalla y fuera del orden de tabulación. #}
+    <div class="campo-trampa" aria-hidden="true">
+      <label for="{{ form.sitio_web.id_for_label }}">{{ form.sitio_web.label }}</label>
+      {{ form.sitio_web }}
+    </div>
+
+    <button class="boton boton--primario boton--ancho" type="submit">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      Enviar solicitud
+    </button>
+  </form>
+
+  <p class="nota-datos">
+    Usamos estos datos solo para buscar el registro de su curso, cargar su
+    certificado y escribirle por WhatsApp.
+    <a href="{{ entidad.sitio }}politica-de-datos.html">Política de tratamiento de datos</a>.
+  </p>
+</div>
+
+<div class="tarjeta tarjeta--estrecha tarjeta--ayuda">
+  <h2>¿Ya tiene su certificado cargado?</h2>
+  <p>Consúltelo y descárguelo con su número de documento.</p>
+  <a class="boton boton--secundario boton--ancho" href="{% url 'bomberil:consultar' %}">Consultar mi certificado</a>
+</div>
+{% endblock %}

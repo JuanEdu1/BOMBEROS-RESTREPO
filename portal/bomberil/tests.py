@@ -9,6 +9,7 @@ import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
+from urllib.parse import unquote
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
@@ -21,7 +22,13 @@ from django.utils import timezone
 from certificados.tests import PDF_MINIMO
 
 from . import utils
-from .models import CertificadoBomberil, ConsultaBomberil, DescargaBomberil, TipoCertificado
+from .models import (
+    CertificadoBomberil,
+    ConsultaBomberil,
+    DescargaBomberil,
+    SolicitudCertificado,
+    TipoCertificado,
+)
 from .utils import sumar_meses
 
 Usuario = get_user_model()
@@ -601,3 +608,386 @@ class Privacidad(BaseBomberil):
         self.assertIn("Ana María Ruiz", resultados)
         for dato in ("acta-interna-2026.pdf", "1122334455", "Funcionaria Interna"):
             self.assertNotIn(dato, resultados)
+
+
+# ---------------------------------------------------------------------------
+# Solicitud del certificado (spec 004). Cada prueba nombra el criterio de
+# specs/004-solicitud-certificado/spec.md que cubre.
+# ---------------------------------------------------------------------------
+
+
+class WhatsAppSolicitud(TestCase):
+    def test_acepta_celulares_colombianos_e_internacionales(self):  # CA-3.2
+        for escrito, esperado in (
+            ("310 123 4567", "573101234567"),
+            ("3101234567", "573101234567"),
+            ("+57 (310) 123-4567", "573101234567"),
+            ("57 310 123 4567", "573101234567"),
+            ("+1 415 555 0101", "14155550101"),
+            ("0034 612 345 678", "34612345678"),
+        ):
+            with self.subTest(escrito=escrito):
+                self.assertEqual(utils.normalizar_whatsapp(escrito), esperado)
+
+    def test_rechaza_lo_que_no_es_un_celular(self):  # CA-3.2
+        for escrito in ("", "12345", "6012345678", "+57 601 234 5678", "+12", "abc"):
+            with self.subTest(escrito=escrito), self.assertRaises(ValidationError):
+                utils.normalizar_whatsapp(escrito)
+
+    def test_formato_legible(self):
+        self.assertEqual(utils.whatsapp_legible("573101234567"), "+57 310 123 4567")
+        self.assertEqual(utils.whatsapp_legible("14155550101"), "+14155550101")
+
+
+class BaseSolicitud(BaseBomberil):
+    def datos_solicitud(self, **extra):
+        datos = {
+            "tipo_documento": "CC",
+            "documento": "1.121.234.567",
+            "nombre_completo": "Ana María Ruiz",
+            "curso": str(self.curso.pk),
+            "curso_otro": "",
+            "fecha_curso": "marzo de 2026",
+            "whatsapp": "310 123 4567",
+            "comentario": "",
+            "autorizacion_datos": "on",
+            "sitio_web": "",
+        }
+        datos.update(extra)
+        return datos
+
+    def solicitar(self, ip="203.0.113.10", **extra):
+        return self.client.post(
+            reverse("bomberil:solicitar"), self.datos_solicitud(**extra), REMOTE_ADDR=ip
+        )
+
+    def crear_solicitud(self, **datos):
+        valores = {
+            "documento": "1121234567",
+            "nombre_completo": "Ana María Ruiz",
+            "curso": self.curso,
+            "fecha_curso": "marzo de 2026",
+            "whatsapp": "573101234567",
+            "autorizacion_datos": True,
+        }
+        valores.update(datos)
+        return SolicitudCertificado.objects.create(**valores)
+
+
+class SolicitudPublica(BaseSolicitud):
+    def test_pide_el_certificado(self):  # CA-1.1, CA-1.2, CA-1.3
+        respuesta = self.solicitar()
+        self.assertRedirects(respuesta, reverse("bomberil:solicitud_enviada"), fetch_redirect_response=False)
+        self.assertNotIn("1121234567", respuesta["Location"])
+
+        solicitud = SolicitudCertificado.objects.get()
+        self.assertEqual(solicitud.documento, "1121234567")
+        self.assertEqual(solicitud.whatsapp, "573101234567")
+        self.assertEqual(solicitud.curso, self.curso)
+        self.assertEqual(solicitud.estado, SolicitudCertificado.Estado.PENDIENTE)
+        self.assertEqual(solicitud.ip, "203.0.113.10")
+        self.assertTrue(solicitud.autorizacion_datos)
+
+        confirmacion = self.client.get(respuesta["Location"])
+        self.assertContains(confirmacion, "Recibimos su solicitud")
+        self.assertContains(confirmacion, "le escribiremos por WhatsApp")
+
+    def test_la_confirmacion_solo_se_ve_tras_enviar(self):  # CA-1.1 (PRG)
+        self.assertRedirects(
+            self.client.get(reverse("bomberil:solicitud_enviada")), reverse("bomberil:solicitar")
+        )
+        self.solicitar()
+        self.assertEqual(self.client.get(reverse("bomberil:solicitud_enviada")).status_code, 200)
+        # Al recargar ya no se repite.
+        self.assertEqual(self.client.get(reverse("bomberil:solicitud_enviada")).status_code, 302)
+
+    def test_sin_cache(self):  # RNF-4
+        respuesta = self.client.get(reverse("bomberil:solicitar"))
+        self.assertIn("no-store", respuesta["Cache-Control"])
+
+    def test_curso_de_la_lista_u_otro_es_obligatorio(self):  # CA-3.1
+        respuesta = self.solicitar(curso="", curso_otro="")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "Elija su curso en la lista o escriba cuál fue.")
+        self.assertFalse(SolicitudCertificado.objects.exists())
+
+        self.solicitar(curso="", curso_otro="  Manejo de   extintores ")
+        solicitud = SolicitudCertificado.objects.get()
+        self.assertIsNone(solicitud.curso)
+        self.assertEqual(solicitud.curso_otro, "Manejo de extintores")
+        self.assertEqual(solicitud.curso_texto, "Manejo de extintores")
+
+    def test_si_elige_curso_no_guarda_el_otro(self):  # CA-3.1
+        self.solicitar(curso_otro="algo escrito por error")
+        self.assertEqual(SolicitudCertificado.objects.get().curso_otro, "")
+
+    def test_solo_ofrece_cursos_activos(self):  # CA-3.1
+        TipoCertificado.objects.create(nombre="Curso que ya no se dicta", activo=False)
+        respuesta = self.client.get(reverse("bomberil:solicitar"))
+        self.assertContains(respuesta, self.curso.nombre)
+        self.assertNotContains(respuesta, "Curso que ya no se dicta")
+        self.assertContains(respuesta, "Otro o no lo recuerdo")
+
+    def test_errores_junto_al_campo_y_conserva_lo_escrito(self):  # HU-3, CA-3.2
+        respuesta = self.solicitar(whatsapp="12345", nombre_completo="Ana María Ruiz")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "Escriba su número de celular de 10 dígitos")
+        self.assertContains(respuesta, 'value="Ana María Ruiz"')
+        self.assertFalse(SolicitudCertificado.objects.exists())
+
+    def test_pide_nombre_y_apellidos(self):  # HU-3
+        respuesta = self.solicitar(nombre_completo="Ana")
+        self.assertContains(respuesta, "Escriba su nombre y sus apellidos.")
+
+    def test_la_autorizacion_de_datos_es_obligatoria(self):  # CA-8.1
+        datos = self.datos_solicitud()
+        del datos["autorizacion_datos"]
+        respuesta = self.client.post(reverse("bomberil:solicitar"), datos)
+        self.assertContains(respuesta, "Sin su autorización no podemos atender la solicitud.")
+        self.assertFalse(SolicitudCertificado.objects.exists())
+        self.assertContains(respuesta, "politica-de-datos.html")
+
+    def test_llega_desde_la_consulta_sin_resultados(self):  # HU-2
+        respuesta = self.consultar("1.121.234.567", sitio_web="")
+        resultados = self.client.get(respuesta["Location"])
+        self.assertContains(resultados, reverse("bomberil:solicitar"))
+        self.assertContains(resultados, "Solicitar mi certificado")
+
+        formulario = self.client.get(reverse("bomberil:solicitar"))
+        self.assertContains(formulario, 'value="1121234567"')
+
+    def test_la_consulta_enlaza_la_solicitud(self):  # HU-2
+        self.assertContains(self.client.get(reverse("bomberil:consultar")), reverse("bomberil:solicitar"))
+
+    @override_settings(BOMBERIL_MAX_SOLICITUDES=2, BOMBERIL_SOLICITUDES_VENTANA_MINUTOS=60)
+    def test_freno_por_conexion(self):  # CA-7.1
+        self.solicitar(documento="1000000001")
+        self.solicitar(documento="1000000002")
+        respuesta = self.solicitar(documento="1000000003")
+        self.assertEqual(respuesta.status_code, 429)
+        self.assertContains(respuesta, "muchas solicitudes", status_code=429)
+        self.assertEqual(SolicitudCertificado.objects.count(), 2)
+        # Desde otra conexión sí entra.
+        self.assertEqual(self.solicitar(ip="198.51.100.7", documento="1000000003").status_code, 302)
+
+    def test_campo_trampa(self):  # CA-7.2
+        respuesta = self.solicitar(sitio_web="https://spam.example")
+        self.assertRedirects(respuesta, reverse("bomberil:solicitud_enviada"), fetch_redirect_response=False)
+        self.assertFalse(SolicitudCertificado.objects.exists())
+        self.assertContains(self.client.get(respuesta["Location"]), "Recibimos su solicitud")
+
+    def test_sin_duplicados_abiertos(self):  # CA-7.3, CE-4
+        primera = self.solicitar()
+        segunda = self.solicitar(documento="1121234567", whatsapp="3009998877")
+        self.assertEqual(primera["Location"], segunda["Location"])
+        self.assertEqual(SolicitudCertificado.objects.count(), 1)
+
+        # Otro curso es otra solicitud.
+        self.solicitar(curso=str(self.curso_sin_vigencia.pk))
+        self.assertEqual(SolicitudCertificado.objects.count(), 2)
+
+        # «Otro curso» igual sin distinguir mayúsculas.
+        self.solicitar(curso="", curso_otro="Rescate vehicular")
+        self.solicitar(curso="", curso_otro="rescate VEHICULAR")
+        self.assertEqual(SolicitudCertificado.objects.count(), 3)
+
+        # Cerrada la primera, se puede volver a pedir.
+        SolicitudCertificado.objects.filter(curso=self.curso).update(
+            estado=SolicitudCertificado.Estado.NO_ENCONTRADA
+        )
+        self.solicitar()
+        self.assertEqual(SolicitudCertificado.objects.count(), 4)
+
+    @override_settings(BOMBERIL_SOLICITUDES_RETENCION_DIAS=180)
+    def test_las_cerradas_viejas_se_borran_solas(self):  # CA-8.2
+        vieja_cerrada = self.crear_solicitud(documento="1000000001", estado="atendida")
+        vieja_abierta = self.crear_solicitud(documento="1000000002")
+        reciente_cerrada = self.crear_solicitud(documento="1000000003", estado="no_encontrada")
+        hace_un_anio = timezone.now() - timedelta(days=365)
+        SolicitudCertificado.objects.filter(pk__in=[vieja_cerrada.pk, vieja_abierta.pk]).update(
+            actualizada_en=hace_un_anio
+        )
+
+        self.solicitar(documento="1000000009")
+
+        quedan = set(SolicitudCertificado.objects.values_list("pk", flat=True))
+        self.assertNotIn(vieja_cerrada.pk, quedan)
+        self.assertIn(vieja_abierta.pk, quedan)
+        self.assertIn(reciente_cerrada.pk, quedan)
+
+
+class SolicitudPanel(BaseSolicitud):
+    def setUp(self):
+        self.admin = Usuario.objects.create_superuser(
+            documento="1122334455", password="clave-administrativa-larga"
+        )
+        self.client.force_login(self.admin)
+
+    def test_lista_con_las_abiertas_primero(self):  # CA-4.1
+        pendiente = self.crear_solicitud(documento="1000000001")
+        atendida = self.crear_solicitud(documento="1000000002", estado="atendida")
+        SolicitudCertificado.objects.filter(pk=pendiente.pk).update(
+            creada_en=timezone.now() - timedelta(days=3)
+        )
+        respuesta = self.client.get(reverse("admin:bomberil_solicitudcertificado_changelist"))
+        orden = [s.pk for s in respuesta.context["cl"].result_list]
+        self.assertEqual(orden, [pendiente.pk, atendida.pk])
+        self.assertContains(respuesta, "Pendiente")
+
+    def test_busca_el_documento_con_puntos(self):  # CA-4.2
+        self.crear_solicitud()
+        self.crear_solicitud(documento="1000000001", nombre_completo="Pedro Gómez")
+        respuesta = self.client.get(
+            reverse("admin:bomberil_solicitudcertificado_changelist"), {"q": "1.121.234.567"}
+        )
+        self.assertEqual(len(respuesta.context["cl"].result_list), 1)
+
+    def test_la_ficha_muestra_los_certificados_del_documento(self):  # CA-4.3
+        solicitud = self.crear_solicitud()
+        self.crear(numero="BOM-1")
+        respuesta = self.client.get(
+            reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk])
+        )
+        self.assertContains(respuesta, self.curso.nombre)
+        self.assertContains(respuesta, "+57 310 123 4567")
+        self.assertContains(respuesta, "expedido el")
+
+    def test_no_se_crean_desde_el_panel(self):  # DT-10
+        respuesta = self.client.get(reverse("admin:bomberil_solicitudcertificado_add"))
+        self.assertEqual(respuesta.status_code, 403)
+
+    def test_cargar_el_certificado_desde_la_solicitud(self):  # HU-5, CE-3
+        solicitud = self.crear_solicitud(tipo_documento="CE", nombre_completo="Luis Pérez Gil")
+        ficha = self.client.get(reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk]))
+        url_alta = ficha.context["enlace_cargar"]
+        self.assertEqual(url_alta, reverse("admin:bomberil_certificadobomberil_add") + f"?solicitud={solicitud.pk}")
+
+        alta = self.client.get(url_alta)
+        inicial = alta.context["adminform"].form.initial
+        self.assertEqual(inicial["documento"], "1121234567")
+        self.assertEqual(inicial["nombre_titular"], "Luis Pérez Gil")
+        self.assertEqual(inicial["tipo_documento"], "CE")
+        self.assertEqual(inicial["tipo"], self.curso.pk)
+
+        respuesta = self.client.post(
+            url_alta,
+            {
+                "tipo_documento": "CE",
+                "documento": "1121234567",
+                "nombre_titular": "Luis Pérez Gil",
+                "tipo": str(self.curso.pk),
+                "numero": "",
+                "fecha_expedicion": "01/12/2026",
+                "fecha_vencimiento": "",
+                "observaciones": "",
+                "archivo": pdf(),
+                "publicado": "on",
+                "autorizacion_titular": "on",
+                "_save": "Guardar",
+            },
+        )
+        self.assertRedirects(
+            respuesta, reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk])
+        )
+        solicitud.refresh_from_db()
+        certificado = CertificadoBomberil.objects.get()
+        self.assertEqual(solicitud.estado, SolicitudCertificado.Estado.ATENDIDA)
+        self.assertEqual(solicitud.certificado, certificado)
+        self.assertEqual(solicitud.atendida_por, self.admin)
+        self.assertIsNotNone(solicitud.atendida_en)
+
+    def test_una_solicitud_cerrada_no_llena_el_alta(self):  # HU-5
+        solicitud = self.crear_solicitud(estado="atendida")
+        alta = self.client.get(
+            reverse("admin:bomberil_certificadobomberil_add") + f"?solicitud={solicitud.pk}"
+        )
+        self.assertNotIn("documento", alta.context["adminform"].form.initial)
+
+    def test_boton_de_whatsapp_con_el_mensaje_segun_el_estado(self):  # HU-6
+        solicitud = self.crear_solicitud()
+        url = reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk])
+        enlace = self.client.get(url).context["enlace_whatsapp"]
+        self.assertTrue(enlace.startswith("https://wa.me/573101234567?text="))
+        self.assertIn("por su solicitud del certificado del curso", unquote(enlace))
+
+        solicitud.estado = SolicitudCertificado.Estado.ATENDIDA
+        solicitud.save()
+        texto = unquote(self.client.get(url).context["enlace_whatsapp"])
+        self.assertIn("ya está cargado", texto)
+        self.assertIn("http://testserver" + reverse("bomberil:consultar"), texto)
+
+        solicitud.estado = SolicitudCertificado.Estado.NO_ENCONTRADA
+        solicitud.save()
+        texto = unquote(self.client.get(url).context["enlace_whatsapp"])
+        self.assertIn("No encontramos el registro del curso", texto)
+
+    def _guardar_ficha(self, solicitud, **datos):
+        valores = {"estado": solicitud.estado, "certificado": "", "nota_interna": "", "_save": "Guardar"}
+        valores.update(datos)
+        return self.client.post(
+            reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk]), valores
+        )
+
+    def test_cerrarla_a_mano_deja_constancia(self):  # HU-4
+        solicitud = self.crear_solicitud()
+        respuesta = self._guardar_ficha(solicitud, estado="no_encontrada", nota_interna="No aparece.")
+        self.assertEqual(respuesta.status_code, 302)
+        solicitud.refresh_from_db()
+        self.assertEqual(solicitud.estado, "no_encontrada")
+        self.assertEqual(solicitud.atendida_por, self.admin)
+        self.assertEqual(solicitud.nota_interna, "No aparece.")
+
+        # Si se reabre, se borra quién la cerró.
+        self._guardar_ficha(solicitud, estado="en_proceso")
+        solicitud.refresh_from_db()
+        self.assertIsNone(solicitud.atendida_por)
+
+    def test_enlazar_un_certificado_la_atiende(self):  # HU-5
+        solicitud = self.crear_solicitud()
+        certificado = self.crear()
+        self._guardar_ficha(solicitud, certificado=str(certificado.pk))
+        solicitud.refresh_from_db()
+        self.assertEqual(solicitud.estado, SolicitudCertificado.Estado.ATENDIDA)
+        self.assertEqual(solicitud.certificado, certificado)
+
+    def test_accion_marcar_en_proceso(self):  # HU-4
+        pendiente = self.crear_solicitud(documento="1000000001")
+        atendida = self.crear_solicitud(documento="1000000002", estado="atendida")
+        self.client.post(
+            reverse("admin:bomberil_solicitudcertificado_changelist"),
+            {"action": "marcar_en_proceso", "_selected_action": [pendiente.pk, atendida.pk]},
+        )
+        pendiente.refresh_from_db()
+        atendida.refresh_from_db()
+        self.assertEqual(pendiente.estado, "en_proceso")
+        self.assertEqual(atendida.estado, "atendida")
+
+    def test_la_portada_avisa_las_pendientes(self):  # T407
+        self.assertNotContains(self.client.get(reverse("admin:index")), "solicitud de certificado pendiente")
+        self.crear_solicitud()
+        respuesta = self.client.get(reverse("admin:index"))
+        self.assertContains(respuesta, "Hay 1 solicitud de certificado pendiente")
+        self.assertContains(respuesta, "?estado__exact=pendiente")
+
+    def test_un_visitante_no_ve_las_solicitudes(self):  # CA-8.3
+        solicitud = self.crear_solicitud()
+        self.client.logout()
+        for url in (
+            reverse("admin:bomberil_solicitudcertificado_changelist"),
+            reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk]),
+        ):
+            respuesta = self.client.get(url)
+            self.assertEqual(respuesta.status_code, 302)
+            self.assertIn(reverse("admin:login"), respuesta["Location"])
+
+    def test_personal_sin_permiso_no_las_ve(self):  # CA-8.3
+        self.crear_solicitud()
+        personal = Usuario.objects.create_user(
+            documento="1999888777", password="clave-del-personal-1", is_staff=True
+        )
+        self.client.force_login(personal)
+        self.assertEqual(
+            self.client.get(reverse("admin:bomberil_solicitudcertificado_changelist")).status_code, 403
+        )
+        self.assertNotContains(self.client.get(reverse("admin:index")), "solicitud de certificado pendiente")
+

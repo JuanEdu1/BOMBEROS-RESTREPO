@@ -71,6 +71,16 @@ Los archivos van al mismo almacenamiento privado, en `CERTIFICADOS_ROOT/bomberil
 extensión y el tamaño, se comprueba que el contenido corresponda al formato (una página web renombrada
 a `.pdf` se rechaza).
 
+### Solicitud del certificado (spec 004)
+
+Si la persona no encuentra su certificado, lo pide en `/consulta/solicitar/` (enlazado desde la consulta
+y desde «No encontramos certificados», con el documento ya escrito). Deja tipo y número de documento,
+nombre completo, curso (de la lista o escrito), fecha aproximada, WhatsApp y la autorización de datos.
+El envío va por POST y redirige a una confirmación, sin la cédula en la dirección. Frenos: **5
+solicitudes por hora por conexión**, el mismo campo trampa y **sin duplicados**: si ya hay una abierta
+con el mismo documento y curso, no se crea otra y la respuesta es la misma. Las solicitudes cerradas se
+borran solas a los **180 días**.
+
 ---
 
 ## Uso diario del personal administrativo
@@ -129,6 +139,25 @@ titular. Si se repite curso, documento y fecha, el panel avisa en vez de crear u
 **Registros.** *Consultas* y *Descargas* (dentro de *Certificados bomberiles*) se pueden revisar pero no
 modificar.
 
+### Solicitudes de certificado
+
+Cuando hay solicitudes pendientes, la portada del panel lo avisa arriba con un enlace.
+
+1. **Certificados bomberiles → Solicitudes de certificado**. Las pendientes salen primero. El buscador
+   acepta la cédula con o sin puntos o el nombre.
+2. Abrir la solicitud: arriba están los datos de la persona y, más abajo, los certificados que ya
+   tiene cargados con esa cédula (por si ya estaba y solo escribió mal el número al consultar).
+3. Si va a tardar, cambiar el estado a **En proceso** (o usar la acción del listado).
+4. **Cargar el certificado** (botón de arriba a la derecha): abre el alta con el documento, el nombre y
+   el curso ya escritos. Se completan la fecha y el archivo, se marca la autorización y **Grabar**. La
+   solicitud queda **Atendida** y el panel vuelve a ella.
+5. **Escribir por WhatsApp**: abre WhatsApp con el número de la persona y el mensaje listo («ya está
+   cargado, descárguelo con su documento en…»). Revisarlo y enviarlo.
+6. Si no se encuentra el registro del curso: estado **No encontrada**, una **nota interna** con el
+   motivo y **Escribir por WhatsApp**, que en ese estado pide más datos a la persona.
+
+Las solicitudes no se crean desde el panel: solo las envía el público.
+
 **Personal sin superusuario.** La cuenta que crea `crear_admin` es superusuario y ve todo. Una cuenta
 de personal sin superusuario necesita que se le den los permisos de los modelos de `bomberil`
 (*Cuentas* → abrir la cuenta → *Permisos*). Sin el permiso «Can view certificado bomberil» tampoco
@@ -155,9 +184,10 @@ base es SQLite en `portal/.data/` y los estáticos se sirven sin `collectstatic`
 - Consulta por cédula: <http://127.0.0.1:8000/consulta/>
 - Panel: <http://127.0.0.1:8000/gestion/>
 
-**Pruebas** (81 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
+**Pruebas** (112 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
 establecimientos, reutilización de la cuenta, bloqueo por fuerza bruta en el portal y en el panel. Consulta por cédula: modelo,
-panel, consulta, descarga y privacidad, cada uno con el criterio de la spec que cubre):
+panel, consulta, descarga y privacidad. Solicitud: formulario, freno, duplicados, retención y panel.
+Cada una nombra el criterio de la spec que cubre):
 
 ```bash
 DEBUG=1 .venv/Scripts/python.exe manage.py test
@@ -190,7 +220,8 @@ Se añade como **segundo servicio** del mismo proyecto, junto al sitio estático
 
    Opcionales de la consulta por cédula (los valores por defecto sirven):
    `BOMBERIL_MAX_CONSULTAS` (20), `BOMBERIL_VENTANA_MINUTOS` (15), `BOMBERIL_RESULTADOS_MINUTOS` (15) y
-   `BOMBERIL_RETENCION_DIAS` (90).
+   `BOMBERIL_RETENCION_DIAS` (90). De la solicitud: `BOMBERIL_MAX_SOLICITUDES` (5),
+   `BOMBERIL_SOLICITUDES_VENTANA_MINUTOS` (60) y `BOMBERIL_SOLICITUDES_RETENCION_DIAS` (180).
 
 6. **Settings → Networking → Generate Domain** para probar, y luego **Custom Domain** con
    `certificados.bomberosrestrepo.org` (registro `CNAME` en el DNS).
@@ -230,10 +261,10 @@ portal/
 │   ├── models.py        Certificado · DescargaCertificado
 │   └── views.py         login, panel, descarga, cambio de contraseña
 ├── bomberil/            certificados de cursos: consulta por cédula sin cuenta
-│   ├── models.py        TipoCertificado · CertificadoBomberil · ConsultaBomberil · DescargaBomberil
-│   ├── views.py         consulta · resultados · descarga · nueva consulta
-│   ├── utils.py         vencimiento por meses · firma del archivo · sesión de la consulta
-│   └── admin.py         alta, búsqueda con puntos, ocultar/publicar, registros de solo lectura
+│   ├── models.py        TipoCertificado · CertificadoBomberil · ConsultaBomberil · DescargaBomberil · SolicitudCertificado
+│   ├── views.py         consulta · resultados · descarga · nueva consulta · solicitud
+│   ├── utils.py         vencimiento por meses · firma del archivo · sesión de la consulta · WhatsApp
+│   └── admin.py         alta, búsqueda con puntos, ocultar/publicar, registros, solicitudes
 ├── templates/           base + portal + consulta + branding del admin de Django
 ├── static/portal/css/   tokens de marca del sitio público
 └── Dockerfile · railway.json · requirements.txt

@@ -163,6 +163,13 @@ BOMBERIL_RESULTADOS_MINUTOS = int(os.getenv("BOMBERIL_RESULTADOS_MINUTOS", "15")
 # Días que se guarda el registro de consultas (son datos personales).
 BOMBERIL_RETENCION_DIAS = int(os.getenv("BOMBERIL_RETENCION_DIAS", "90"))
 
+# Solicitudes del certificado bomberil (spec 004).
+# Freno por conexión: solicitudes guardadas dentro de la ventana.
+BOMBERIL_MAX_SOLICITUDES = int(os.getenv("BOMBERIL_MAX_SOLICITUDES", "5"))
+BOMBERIL_SOLICITUDES_VENTANA_MINUTOS = int(os.getenv("BOMBERIL_SOLICITUDES_VENTANA_MINUTOS", "60"))
+# Días que se guardan las solicitudes ya cerradas (son datos personales).
+BOMBERIL_SOLICITUDES_RETENCION_DIAS = int(os.getenv("BOMBERIL_SOLICITUDES_RETENCION_DIAS", "180"))
+
 LOGIN_URL = "portal:login"
 LOGIN_REDIRECT_URL = "portal:panel"
 LOGOUT_REDIRECT_URL = "portal:login"
