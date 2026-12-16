@@ -34,11 +34,11 @@ Formato: **Síntoma** · **Causa** · **Regla** · **Dónde**.
 
 - **Síntoma:** si se cambia en un solo sitio, entre los dos valores el menú se comporta mal (trampa de
   foco, bloqueo de scroll o panel visible en escritorio).
-- **Regla:** menú móvil hasta **1279 px**, escritorio desde **1280 px**. Cambiar a la vez
-  `@media (max-width: 1279px)` y `@media (min-width: 1280px)` en `styles.css` (líneas 243 y 289) y
-  `MOBILE_NAV = '(max-width: 1279px)'` en `web/assets/js/main.js` línea 12.
-- **Historia:** el commit `c6a94db` lo subió a 1080 px y el `0488155` a 1280 px (7 ítems + CTA no caben
-  antes dentro de 1140 px).
+- **Regla actual (7-dic-2026):** no hay punto de corte. El menú es hamburguesa en todos los anchos:
+  `MOBILE_NAV = 'all'` en `web/assets/js/main.js` y el bloque del panel de `styles.css` sin media
+  query. Si vuelve un menú horizontal, la media query va en los dos sitios a la vez.
+- **Historia:** el commit `c6a94db` lo subió a 1080 px, el `0488155` a 1280 px (7 ítems + CTA no caben
+  antes dentro de 1140 px) y la spec 001 (T050) lo dejó en hamburguesa siempre, a pedido del usuario.
 
 ### 4. El panel móvil cerrado no debe recibir foco
 
