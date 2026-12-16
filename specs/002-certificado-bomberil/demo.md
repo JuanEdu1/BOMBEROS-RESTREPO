@@ -5,7 +5,7 @@
 | **Para qué** | Mostrar a la entidad cómo una persona descarga el certificado de su curso solo con la cédula, y cómo lo sube el personal desde el panel. |
 | **Cuándo** | 8 de diciembre de 2026. Preparada el 7 de diciembre (tareas T-16 y T-18 de [tasks.md](tasks.md)). |
 | **Dónde** | El portal desplegado en Railway, en su URL provisional. |
-| **Datos** | De muestra, cargados en producción. **Se borran después de la demo** (ver «Después de la demo»). |
+| **Datos** | De muestra, cargados en producción el 7 de diciembre. **Ya borrados** el 15 de diciembre, con el límite de consultas de vuelta en 20 (T-18). |
 
 ---
 

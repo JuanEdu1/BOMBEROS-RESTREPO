@@ -216,11 +216,16 @@ Tras la entrega:                                         T-15 · T-16 → T-17 �
   - **Resultado:** el usuario pidió subirlo a 200 el 7 de diciembre de 2026. `BOMBERIL_MAX_CONSULTAS=200`
     quedó en el servicio `portal-certificados`. Hay que devolverlo a 20 en la limpieza (T-18).
 
-- [ ] **T-18 · Limpiar la demo** · P0 después de la demo
+- [x] **T-18 · Limpiar la demo** · P0 después de la demo
   - Pasos: los de [demo.md](demo.md#después-de-la-demo). Borrar los certificados uno por uno, luego
     los cursos, y devolver el límite si se subió.
   - Verificación: la cédula de muestra da «No encontramos certificados» y el listado de cursos está
     vacío (o solo tiene los reales).
+  - **Resultado:** hecho el 15 de diciembre de 2026, cuando el usuario avisó que la demo había
+    terminado. Los dos certificados se borraron uno por uno desde su ficha (así se borra también el PDF)
+    y después los dos cursos; en el panel quedan 0 certificados bomberiles y 0 cursos.
+    `BOMBERIL_MAX_CONSULTAS` volvió a 20 (despliegue `0a3b4174`, con éxito). La cédula de muestra da
+    «No encontramos certificados».
 
 - [ ] **T-19 · El borrado en lote deja el archivo en el disco** · P1 · encontrado al preparar la limpieza y reproducido en local el 7 de diciembre
   - Causa: `CertificadoBomberil.delete()` y `Certificado.delete()` borran el PDF, pero la acción
