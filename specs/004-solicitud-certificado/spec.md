@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **Aprobada — En curso.** El 15 de diciembre de 2026 el usuario eligió las respuestas recomendadas a PA-1, PA-2 y el orden de trabajo, y pidió construir enseguida («Construye de una»). Revisará la spec después; si algo no le cuadra, se corrige aquí primero y luego el código. |
+| **Estado** | **Aprobada — Desplegada el 16 de diciembre de 2026** ([tasks.md](tasks.md), T411). El 15 de diciembre de 2026 el usuario eligió las respuestas recomendadas a PA-1, PA-2 y el orden de trabajo, y pidió construir enseguida («Construye de una»). Revisará la spec después; si algo no le cuadra, se corrige aquí primero y luego el código. |
 | **Fecha** | 15 de diciembre de 2026 |
 | **Pieza** | Portal (`portal/`, app `bomberil`) |
 | **Rama** | `portal-certificados` |

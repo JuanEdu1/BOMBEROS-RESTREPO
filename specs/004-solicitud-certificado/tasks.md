@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | En curso desde el 15 de diciembre de 2026. |
+| **Estado** | Terminada y desplegada en Railway el 16 de diciembre de 2026 (P0 y P1). Quedan las P2. |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `portal-certificados` |
 
@@ -62,7 +62,13 @@ T400 → T401 → T402 → T403 → T404 → T405 → T406 → T407 → T408 →
   finalidad nueva en `web/politica-de-datos.html` (PA-7).
   - Resultado (16-dic): también `docs/05`, `docs/08`, `portal/.env.example` y el riesgo R25 en
     `docs/09`. La política cambia solo en esta rama; llega al sitio público cuando se una a `main`.
-- [ ] **T411 · P0** — **Con OK del usuario**: commit, push y despliegue; recorrido contra Railway.
+- [x] **T411 · P0** — **Con OK del usuario**: commit, push y despliegue; recorrido contra Railway.
+  - Resultado (16-dic): con el OK del usuario, push de `768cc5c` a `portal-certificados`. Despliegue
+    `dc8cba53` en SUCCESS; el log muestra `Applying bomberil.0002_solicitud_certificado... OK`.
+    Comprobación contra producción, solo lectura (31/31): formulario con la cédula de la consulta y
+    todos sus campos, sin caché, enlaces desde la consulta y desde «No encontramos», confirmación sin
+    envío que vuelve al formulario, lista de solicitudes en el panel y alta manual bloqueada (403). No se
+    envió ninguna solicitud de prueba para no dejar datos falsos en producción.
 
 ## P2 · Después
 
