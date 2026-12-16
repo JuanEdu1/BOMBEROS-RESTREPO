@@ -1,0 +1,54 @@
+=== ESTADO HTTP
+200
+
+=== META
+html lang=es-CO
+title=Página no encontrada — Bomberos Voluntarios de Restrepo
+viewport=width=device-width, initial-scale=1
+theme-color=#E71118
+robots=noindex
+description=La página que buscas no existe. Vuelve al inicio del sitio de los Bomberos Voluntarios de Restrepo (Meta).
+link icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link preconnect https://res.cloudinary.com
+link preconnect https://fonts.googleapis.com
+link preconnect https://fonts.gstatic.com
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet (propio)
+
+=== TEXTO VISIBLE
+ERROR 404
+No encontramos esta página
+Puede que el enlace esté roto o que la página se haya movido. Desde el inicio puedes llegar a todo el sitio.
+Ir al inicio
+Contacto
+¿Es una emergencia? Llama ya al 119 o al 123.
+
+=== TEXTOS (todos los nodos, también ocultos)
+Error 404
+No encontramos esta página
+Puede que el enlace esté roto o que la página se haya movido. Desde el inicio puedes llegar a todo el sitio.
+Ir al inicio
+Contacto
+¿Es una emergencia? Llama ya al
+119
+o al
+123
+.
+
+=== IDS
+main#main
+
+=== ENLACES
+/
+/contacto.html
+tel:119
+tel:123
+
+=== IMÁGENES Y MEDIOS
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_160,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=88 | height=88
+
+=== FORMULARIOS
+
+
+=== JSON-LD
+

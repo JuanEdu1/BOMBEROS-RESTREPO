@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "cuentas.apps.CuentasConfig",
     "certificados.apps.CertificadosConfig",
     "bomberil.apps.BomberilConfig",
+    "sitio.apps.SitioConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -89,6 +90,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "sitio.middleware.PermissionsPolicyMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -105,6 +107,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "config.context.entidad",
+                "sitio.context_processors.sitio",
             ],
         },
     },
@@ -248,12 +251,20 @@ ENTIDAD = {
     "telefono_e164": "+573103997890",
     "whatsapp": "https://wa.me/573103997890",
     "correo": "bomberosrestrepo@hotmail.es",
-    "sitio": os.getenv("SITIO_WEB", "https://bomberosrestrepo.org/"),
     "logo": (
         "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_160/v1/"
         "bomberos-restrepo/loogo-bomberos-sin-fondo"
     ),
 }
+
+# ---------------------------------------------------------------------------
+# Web pública (app sitio, spec 003)
+# ---------------------------------------------------------------------------
+# Mientras no haya dominio propio la web no se indexa: noindex y robots.txt con
+# «Disallow: /». Al conectar el dominio, SITIO_INDEXABLE=1 (plan D11).
+SITIO_INDEXABLE = env_bool("SITIO_INDEXABLE", False)
+# Dirección pública para canonical, og:url, JSON-LD y sitemap.
+SITIO_URL_CANONICA = os.getenv("SITIO_URL_CANONICA", "https://bomberosrestrepo.org/").rstrip("/") + "/"
 
 LOGGING = {
     "version": 1,

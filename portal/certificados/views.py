@@ -5,7 +5,7 @@ import logging
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, PasswordChangeView
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_GET
@@ -116,9 +116,3 @@ class CambiarPasswordView(PasswordChangeView):
             usuario.save(update_fields=["debe_cambiar_password"])
         messages.success(self.request, "Contraseña actualizada.")
         return respuesta
-
-
-@require_GET
-def robots(request):
-    """El portal no se indexa: son datos de establecimientos."""
-    return HttpResponse("User-agent: *\nDisallow: /\n", content_type="text/plain")

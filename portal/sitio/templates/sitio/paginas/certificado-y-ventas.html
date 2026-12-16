@@ -1,0 +1,469 @@
+{% extends "sitio/base.html" %}
+{% block jsonld %}  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Certificado de seguridad humana y prevención contra incendios",
+    "serviceType": "Inspección técnica y certificación bomberil",
+    "description": "Inspección de establecimientos, empresas, eventos y edificaciones y expedición del certificado de seguridad humana y prevención contra incendios, conforme a la Ley 1575 de 2012, artículo 42.",
+    "areaServed": "Restrepo, Meta, Colombia",
+    "provider": {
+      "@type": "NGO",
+      "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+      "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
+      "taxID": "822006554-8",
+      "telephone": "+573103997890",
+      "email": "bomberosrestrepo@hotmail.es",
+      "url": "{{ sitio_url }}"
+    }
+  }
+  </script>
+{% endblock %}
+{% block contenido %}
+<!-- =================== PAGE HERO =================== -->
+<section class="page-hero" aria-labelledby="cert-title">
+  <div class="page-hero__chevrons" aria-hidden="true"></div>
+
+  <div class="container page-hero__inner">
+    <p class="kicker kicker--light">Servicios técnicos · Empresas y comercio</p>
+    <h1 id="cert-title">Certificado de seguridad humana y venta de equipos</h1>
+    <p class="page-hero__lede">Inspeccionamos y certificamos las condiciones de seguridad de tu
+      establecimiento, y te suministramos los equipos que la normatividad exige. Cada trámite y cada compra
+      sostienen el servicio voluntario de emergencias del municipio.</p>
+    <div class="hero__actions">
+      <a class="btn btn--on-red btn--lg" href="https://wa.me/573103997890?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20certificado%20de%20seguridad%20humana." target="_blank" rel="noopener">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-2.6 4.03c-.15 0-.4.06-.61.29-.21.23-.8.79-.8 1.92s.82 2.23.94 2.38c.11.15 1.6 2.44 3.87 3.42.54.23.96.37 1.29.48.54.17 1.04.15 1.43.09.44-.06 1.34-.55 1.53-1.08.19-.53.19-.98.13-1.08-.06-.09-.21-.15-.44-.26-.23-.12-1.34-.66-1.55-.74-.21-.08-.36-.11-.5.12-.15.22-.58.73-.71.88-.13.15-.26.17-.49.06-.23-.12-.96-.36-1.83-1.13-.68-.6-1.13-1.35-1.27-1.57-.13-.23-.01-.35.1-.47.1-.1.23-.27.34-.4.11-.14.15-.23.23-.38.08-.16.04-.29-.02-.4-.06-.12-.5-1.24-.7-1.69-.18-.44-.37-.38-.5-.39z"/></svg>
+      Escribir por WhatsApp</a>
+      <a class="btn btn--ghost-light btn--lg" href="#ventas">
+        Ver equipos disponibles
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== BREADCRUMBS =================== -->
+<nav class="container breadcrumbs" aria-label="Ruta">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li aria-current="page">Certificado y ventas</li>
+  </ol>
+</nav>
+
+<!-- =================== QUÉ ES EL CERTIFICADO =================== -->
+<section class="section" id="certificado" aria-labelledby="que-es-title">
+  <div class="container split">
+    <div class="split__media reveal">
+      <div class="framed framed--poster">
+        <img
+          src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-certificado-seguridad-humana"
+          srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/flyer-certificado-seguridad-humana 640w,
+                  https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/flyer-certificado-seguridad-humana 960w"
+          sizes="(min-width: 768px) 45vw, 90vw"
+          alt="Flyer de los Bomberos de Restrepo: expida su certificado de seguridad humana y prevención contra incendios, Ley 1575 de 2012, artículo 42."
+          width="800" height="1067" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <div class="split__body reveal" data-reveal-delay="80">
+      <p class="kicker">Ley 1575 de 2012 · Artículo 42</p>
+      <h2 id="que-es-title">Qué es el certificado de seguridad humana</h2>
+      <p>Es el documento con el que el cuerpo de bomberos verifica que un establecimiento cumple las
+        condiciones mínimas de seguridad humana y prevención contra incendios. La ley asigna a los cuerpos de
+        bomberos la función de realizar las inspecciones y emitir los conceptos técnicos en esta materia.</p>
+      <p>Lo solicitan comercios, empresas, edificaciones y organizadores de eventos, tanto para cumplir la
+        normatividad como para reducir el riesgo real de las personas que ocupan el lugar.</p>
+
+      <ul class="feature-list">
+        <li>
+          <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><strong>Medidas de prevención de incendios</strong> y equipos de control disponibles y operativos.</span>
+        </li>
+        <li>
+          <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><strong>Condiciones de evacuación</strong>: salidas, rutas y señalización adecuadas.</span>
+        </li>
+        <li>
+          <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><strong>Cumplimiento de las normas de seguridad</strong> aplicables a tu actividad.</span>
+        </li>
+      </ul>
+
+      <a class="btn btn--primary" href="https://wa.me/573103997890?text=Hola%2C%20quiero%20solicitar%20una%20visita%20de%20inspecci%C3%B3n%20para%20el%20certificado%20de%20seguridad%20humana." target="_blank" rel="noopener">Solicitar la visita
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== QUÉ SE VERIFICA =================== -->
+<section class="section section--surface" id="verificacion" aria-labelledby="verifica-title">
+  <div class="container">
+    <header class="section-heading reveal">
+      <p class="kicker">Visita técnica</p>
+      <h2 id="verifica-title">Qué revisamos en la inspección</h2>
+      <p class="section-heading__sub">Nuestro personal capacitado verifica punto por punto las condiciones
+        de seguridad del lugar y te acompaña con las recomendaciones del caso.</p>
+    </header>
+
+    <ul class="checklist checklist--2 reveal" data-reveal-delay="40">
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Extintores operativos</strong>, con carga y vigencia al día.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Salidas de emergencia</strong> libres y correctamente dispuestas.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Rutas de evacuación</strong> señalizadas y despejadas.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Sistema contra incendios</strong> y equipos de control disponibles.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Botiquines de primeros auxilios</strong> completos y accesibles.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Señales de seguridad</strong> visibles y normalizadas.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Instalaciones eléctricas</strong> sin condiciones de riesgo.</span>
+      </li>
+      <li>
+        <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span><strong>Condiciones generales</strong> de seguridad humana del establecimiento.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- =================== CÓMO SE TRAMITA =================== -->
+<section class="section" id="tramite" aria-labelledby="tramite-title">
+  <div class="container">
+    <header class="section-heading reveal">
+      <p class="kicker">Paso a paso</p>
+      <h2 id="tramite-title">Cómo realizar el trámite</h2>
+    </header>
+
+    <div class="steps reveal" data-reveal-delay="40">
+      <article class="step-card">
+        <span class="step-card__num" aria-hidden="true">1</span>
+        <h3>Acércate a la estación</h3>
+        <p>Estamos en la Calle 10 #2A, barrio La Plazuela, Restrepo (Meta). También puedes escribirnos
+          antes por WhatsApp para resolver dudas.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-card__num" aria-hidden="true">2</span>
+        <h3>Radica la solicitud</h3>
+        <p>Presenta por escrito la solicitud de visita e inspección para tu establecimiento, empresa o evento.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-card__num" aria-hidden="true">3</span>
+        <h3>Recibe la visita técnica</h3>
+        <p>Nuestro personal capacitado realiza la inspección y te acompaña con las recomendaciones necesarias.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-card__num" aria-hidden="true">4</span>
+        <h3>Obtén tu certificado</h3>
+        <p>Cumplidas las condiciones, se expide el certificado de seguridad humana y prevención contra incendios.</p>
+      </article>
+    </div>
+
+    <!-- Portal de descarga. La URL apunta al subdominio definitivo, igual que el
+         resto del SEO del sitio: solo funciona cuando el servicio "portal" esté
+         desplegado y el subdominio conectado (ver portal/README.md). -->
+    <div class="info-card reveal" data-reveal-delay="60" id="descargar" style="margin-top:var(--space-6)">
+      <h3>¿Ya tienes tu certificado? Descárgalo cuando lo necesites</h3>
+      <p>Cada establecimiento certificado recibe un usuario y una contraseña para entrar al portal y
+        descargar su certificado las veces que quiera, sin volver a la estación. El mismo usuario sirve
+        año tras año: cuando renuevas, el certificado nuevo aparece ahí y el anterior queda en el historial.
+        Si no recuerdas tus datos de ingreso, escríbenos por WhatsApp.</p>
+      <p style="margin-top:var(--space-4)">
+        <a class="btn btn--primary" href="{% url 'portal:login' %}">
+          Entrar al portal de certificados
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        </a>
+      </p>
+    </div>
+
+    <div class="info-card reveal" data-reveal-delay="70" id="consulta-cedula" style="margin-top:var(--space-6)">
+      <h3>¿Hiciste un curso con nosotros? Descarga tu certificado con tu cédula</h3>
+      <p>Si hiciste un curso o una capacitación con el Cuerpo de Bomberos, puedes consultar y descargar tu
+        certificado escribiendo solo tu número de cédula, sin usuario ni contraseña.</p>
+      <p style="margin-top:var(--space-4)">
+        <a class="btn btn--secondary" href="{% url 'bomberil:consultar' %}">
+          Consultar mi certificado
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>
+      </p>
+    </div>
+
+    <div class="info-card reveal" data-reveal-delay="80" style="margin-top:var(--space-6)">
+      <h3>¿Dudas sobre el trámite?</h3>
+      <p>Escríbenos por WhatsApp al
+        <a href="https://wa.me/573103997890" target="_blank" rel="noopener">310 399 7890</a>
+        o al correo <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a>.
+        Recuerda que las líneas <strong>119</strong> y <strong>123</strong> son exclusivas para emergencias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =================== VENTA DE EQUIPOS =================== -->
+<section class="section section--surface" id="ventas" aria-labelledby="ventas-title">
+  <div class="container">
+    <header class="section-heading reveal">
+      <p class="kicker">Equipos de seguridad</p>
+      <h2 id="ventas-title">Venta y recarga de equipos</h2>
+      <p class="section-heading__sub">Suministramos equipos certificados que cumplen la normatividad
+        colombiana vigente, con asesoría de nuestro personal sobre cuál necesitas y dónde ubicarlo.</p>
+    </header>
+
+    <ul class="grid grid--tiles grid--tiles--4">
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2h4a1.5 1.5 0 0 1 1.5 1.5V6H7V3.5A1.5 1.5 0 0 1 8.5 2Z"/><path d="M7 6h7v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z"/><path d="M14 8h2a2 2 0 0 1 2 2v2"/></svg></span>
+            <span class="tile__label">Venta de extintores</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Extintores certificados para vehículo, vivienda, comercio e industria, según el tipo de riesgo.</p>
+          <ul class="modal-points">
+            <li>Multipropósito ABC, CO<sub>2</sub>, agua a presión o solkaflam según la actividad.</li>
+            <li>Te indicamos la capacidad y la cantidad que exige tu establecimiento.</li>
+            <li>Se entregan con señalización y recomendación de ubicación.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-venta-recarga-extintores" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-venta-recarga-extintores"
+                alt="Flyer de venta y recarga de extintores de los Bomberos Voluntarios de Restrepo." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="https://wa.me/573103997890?text=Hola%2C%20quiero%20cotizar%20equipos%20de%20seguridad." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+          </div>
+        </div>
+      </li>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.36-7"/><path d="M21 3v6h-6"/></svg></span>
+            <span class="tile__label">Recarga de extintores</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Mantenimiento y recarga periódica para que tu extintor funcione cuando más lo necesitas.</p>
+          <ul class="modal-points">
+            <li>La recarga es anual, aunque el extintor nunca se haya usado.</li>
+            <li>Revisamos manómetro, válvula, manguera y estado del cilindro.</li>
+            <li>Un extintor vencido no sirve en el momento de la emergencia.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-extintor-al-dia" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-extintor-al-dia"
+                alt="Flyer sobre la importancia de mantener el extintor al día en el vehículo y en el establecimiento." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="https://wa.me/573103997890?text=Hola%2C%20quiero%20cotizar%20equipos%20de%20seguridad." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+          </div>
+        </div>
+      </li>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v8"/><path d="M18 8v8"/><path d="M10 12h4"/></svg></span>
+            <span class="tile__label">Camillas y tabla FEL</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Camillas de emergencia y férula espinal larga con inmovilizadores y correas de sujeción.</p>
+          <ul class="modal-points">
+            <li>Incluye inmovilizador de cabeza y correas de tres puntos.</li>
+            <li>Exigida en botiquines empresariales y para brigadas de emergencia.</li>
+            <li>La entregamos con instrucción básica de uso.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-botiquin-tabla-fel" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-botiquin-tabla-fel"
+                alt="Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="tile-item reveal" data-reveal-delay="120">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon tile__icon--accent" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <span class="tile__label">Señalización</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Señales de evacuación, salidas de emergencia, extintores y riesgos, normalizadas y visibles.</p>
+          <ul class="modal-points">
+            <li>Rutas de evacuación, salidas y punto de encuentro.</li>
+            <li>Material fotoluminiscente para zonas que quedan sin luz.</li>
+            <li>La ubicamos según la norma y el recorrido real del lugar.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tile-item reveal">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M12 11v5"/><path d="M9.5 13.5h5"/></svg></span>
+            <span class="tile__label">Botiquines</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Botiquines de primeros auxilios dotados con los elementos básicos exigidos para empresas y hogares.</p>
+          <ul class="modal-points">
+            <li>Dotación básica exigida para empresas, colegios y vehículos.</li>
+            <li>Reposición de los insumos que se vencen o se consumen.</li>
+            <li>Entregamos la lista de contenido para que puedas revisarlo tú mismo.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/importancia-del-botiquin-flayer" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/importancia-del-botiquin-flayer"
+                alt="Flyer de los Bomberos de Restrepo sobre la importancia de tener un botiquín dotado." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="tile-item reveal" data-reveal-delay="40">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="tile__label">Flotadores para piscinas</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Elementos de salvamento acuático para piscinas de conjuntos, hoteles y fincas.</p>
+          <ul class="modal-points">
+            <li>Aros salvavidas con cuerda y ganchos de rescate.</li>
+            <li>Exigidos en piscinas de uso colectivo y de alquiler.</li>
+            <li>Se instalan visibles y al alcance de cualquier persona.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="tile-item reveal" data-reveal-delay="80">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/><path d="M14 9h4l4 4v4a1 1 0 0 1-1 1h-2"/></svg></span>
+            <span class="tile__label">Kit de carreteras</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Equipo de prevención vial completo para tu vehículo, conforme a la normatividad de tránsito.</p>
+          <ul class="modal-points">
+            <li>Extintor, botiquín, señales reflectivas, gato, cruceta y linterna.</li>
+            <li>Cumple lo exigido por el Código Nacional de Tránsito.</li>
+            <li>Revísalo cada año: el extintor y los insumos del botiquín se vencen.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-accidentes-de-transito-fotos" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-accidentes-de-transito-fotos"
+                alt="Campaña conduce con seguridad: respetar los límites de velocidad, no usar el teléfono y usar el cinturón." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="tile-item reveal" data-reveal-delay="120">
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg></span>
+            <span class="tile__label">Asesoría profesional</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">Te orientamos sobre qué equipos exige tu actividad y cómo mantenerlos vigentes.</p>
+          <ul class="modal-points">
+            <li>Te decimos qué necesitas antes de que compres de más.</li>
+            <li>Revisión en sitio para definir cantidad y ubicación de los equipos.</li>
+            <li>Acompañamiento para llegar listo a la visita de inspección.</li>
+          </ul>
+          <figure class="modal-figure">
+            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/importancia-del-extintor-flayer" target="_blank" rel="noopener">
+              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/importancia-del-extintor-flayer"
+                alt="Flyer de los Bomberos de Restrepo sobre la importancia de contar con un extintor." width="800" height="1067" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>
+          <div class="modal__cta">
+            <a class="btn btn--secondary" href="#certificado">Ver el trámite del certificado</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="services__foot reveal">
+      <p class="services__foot-text">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Todos los equipos cumplen la <strong>normatividad colombiana vigente</strong>.
+      </p>
+      <a class="btn btn--secondary" href="https://wa.me/573103997890?text=Hola%2C%20quiero%20cotizar%20equipos%20de%20seguridad." target="_blank" rel="noopener">Cotizar por WhatsApp
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TRANSPARENCIA =================== -->
+<section class="section" id="transparencia">
+  <div class="container split">
+    <div class="split__body reveal">
+      <p class="kicker">A dónde va tu aporte</p>
+      <h2>Cada trámite sostiene el servicio de emergencias</h2>
+      <p>Somos una entidad sin ánimo de lucro conformada por voluntarios. Los recursos que genera esta línea
+        de servicios técnicos se destinan al funcionamiento del cuerpo de bomberos: dotación, equipos,
+        formación del personal y mantenimiento de las máquinas con las que atendemos las emergencias del
+        municipio.</p>
+      <p>Cuando certificas tu establecimiento o compras tus equipos con nosotros, también fortaleces la
+        capacidad de respuesta de Restrepo.</p>
+      <a class="btn btn--secondary" href="/donaciones.html">Otras formas de apoyarnos
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+
+    <div class="split__media reveal" data-reveal-delay="80">
+      <div class="framed framed--poster">
+        <img
+          src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-venta-recarga-extintores"
+          srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/flyer-venta-recarga-extintores 640w,
+                  https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/flyer-venta-recarga-extintores 960w"
+          sizes="(min-width: 768px) 45vw, 90vw"
+          alt="Flyer de los Bomberos de Restrepo sobre venta y recarga de extintores certificados."
+          width="800" height="1067" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CTA =================== -->
+<section class="cta-band cta-band--support">
+  <div class="container cta-band__inner reveal">
+    <div class="cta-band__text">
+      <p class="kicker">Estamos para ayudarte</p>
+      <h2>¿Necesitas tu certificado o cotizar equipos?</h2>
+      <p>Cuéntanos qué necesitas y te orientamos sobre el trámite, los tiempos y los equipos que exige tu
+        actividad.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--primary btn--lg" href="https://wa.me/573103997890?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20certificados%20y%20equipos%20de%20seguridad." target="_blank" rel="noopener">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+      Escribir por WhatsApp</a>
+      <p class="cta-band__note">o escríbenos a <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

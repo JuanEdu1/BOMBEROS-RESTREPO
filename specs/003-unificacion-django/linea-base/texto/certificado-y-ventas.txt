@@ -1,0 +1,530 @@
+=== ESTADO HTTP
+200
+
+=== META
+html lang=es-CO
+title=Certificado de seguridad humana y venta de equipos | Bomberos Restrepo
+viewport=width=device-width, initial-scale=1
+theme-color=#E71118
+robots=noindex, follow
+description=Certificado de seguridad humana y prevención de incendios (Ley 1575 de 2012) y venta y recarga de extintores, botiquines y señalización en Restrepo, Meta.
+og:type=website
+og:url=https://bomberosrestrepo.org/certificado-y-ventas.html
+og:locale=es_CO
+og:site_name=Bomberos Voluntarios de Restrepo
+og:title=Certificado de seguridad humana y venta de equipos
+og:description=Inspección y certificado de seguridad humana (Ley 1575 de 2012), venta y recarga de extintores, botiquines, camillas y señalización.
+og:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/flyer-certificado-seguridad-humana
+og:image:width=1200
+og:image:height=630
+og:image:alt=Flyer del certificado de seguridad humana y prevención contra incendios de los Bomberos de Restrepo.
+twitter:card=summary_large_image
+twitter:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/flyer-certificado-seguridad-humana
+twitter:image:alt=Flyer del certificado de seguridad humana y prevención contra incendios de los Bomberos de Restrepo.
+link canonical https://bomberosrestrepo.org/certificado-y-ventas.html
+link icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link apple-touch-icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_180,h_180,c_fit,b_white/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link preconnect https://res.cloudinary.com
+link preconnect https://fonts.googleapis.com
+link preconnect https://fonts.gstatic.com
+link preload https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap as=style
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet (propio)
+
+=== TEXTO VISIBLE
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+RESTREPO · META
+Menú
+SERVICIOS TÉCNICOS · EMPRESAS Y COMERCIO
+Certificado de seguridad humana y venta de equipos
+Inspeccionamos y certificamos las condiciones de seguridad de tu establecimiento, y te suministramos los equipos que la normatividad exige. Cada trámite y cada compra sostienen el servicio voluntario de emergencias del municipio.
+Escribir por WhatsApp
+Ver equipos disponibles
+Inicio
+Certificado y ventas
+LEY 1575 DE 2012 · ARTÍCULO 42
+Qué es el certificado de seguridad humana
+Es el documento con el que el cuerpo de bomberos verifica que un establecimiento cumple las condiciones mínimas de seguridad humana y prevención contra incendios. La ley asigna a los cuerpos de bomberos la función de realizar las inspecciones y emitir los conceptos técnicos en esta materia.
+Lo solicitan comercios, empresas, edificaciones y organizadores de eventos, tanto para cumplir la normatividad como para reducir el riesgo real de las personas que ocupan el lugar.
+Medidas de prevención de incendios y equipos de control disponibles y operativos.
+Condiciones de evacuación: salidas, rutas y señalización adecuadas.
+Cumplimiento de las normas de seguridad aplicables a tu actividad.
+Solicitar la visita
+VISITA TÉCNICA
+Qué revisamos en la inspección
+Nuestro personal capacitado verifica punto por punto las condiciones de seguridad del lugar y te acompaña con las recomendaciones del caso.
+Extintores operativos, con carga y vigencia al día.
+Salidas de emergencia libres y correctamente dispuestas.
+Rutas de evacuación señalizadas y despejadas.
+Sistema contra incendios y equipos de control disponibles.
+Botiquines de primeros auxilios completos y accesibles.
+Señales de seguridad visibles y normalizadas.
+Instalaciones eléctricas sin condiciones de riesgo.
+Condiciones generales de seguridad humana del establecimiento.
+PASO A PASO
+Cómo realizar el trámite
+1
+Acércate a la estación
+Estamos en la Calle 10 #2A, barrio La Plazuela, Restrepo (Meta). También puedes escribirnos antes por WhatsApp para resolver dudas.
+2
+Radica la solicitud
+Presenta por escrito la solicitud de visita e inspección para tu establecimiento, empresa o evento.
+3
+Recibe la visita técnica
+Nuestro personal capacitado realiza la inspección y te acompaña con las recomendaciones necesarias.
+4
+Obtén tu certificado
+Cumplidas las condiciones, se expide el certificado de seguridad humana y prevención contra incendios.
+¿Ya tienes tu certificado? Descárgalo cuando lo necesites
+Cada establecimiento certificado recibe un usuario y una contraseña para entrar al portal y descargar su certificado las veces que quiera, sin volver a la estación. El mismo usuario sirve año tras año: cuando renuevas, el certificado nuevo aparece ahí y el anterior queda en el historial. Si no recuerdas tus datos de ingreso, escríbenos por WhatsApp.
+Entrar al portal de certificados
+¿Hiciste un curso con nosotros? Descarga tu certificado con tu cédula
+Si hiciste un curso o una capacitación con el Cuerpo de Bomberos, puedes consultar y descargar tu certificado escribiendo solo tu número de cédula, sin usuario ni contraseña.
+Consultar mi certificado
+¿Dudas sobre el trámite?
+Escríbenos por WhatsApp al 310 399 7890 o al correo bomberosrestrepo@hotmail.es. Recuerda que las líneas 119 y 123 son exclusivas para emergencias.
+EQUIPOS DE SEGURIDAD
+Venta y recarga de equipos
+Suministramos equipos certificados que cumplen la normatividad colombiana vigente, con asesoría de nuestro personal sobre cuál necesitas y dónde ubicarlo.
+Venta de extintores
+Extintores certificados para vehículo, vivienda, comercio e industria, según el tipo de riesgo.
+Multipropósito ABC, CO2, agua a presión o solkaflam según la actividad.
+Te indicamos la capacidad y la cantidad que exige tu establecimiento.
+Se entregan con señalización y recomendación de ubicación.
+Toca la imagen para verla completa.
+Cotizar por WhatsApp
+Recarga de extintores
+Mantenimiento y recarga periódica para que tu extintor funcione cuando más lo necesitas.
+La recarga es anual, aunque el extintor nunca se haya usado.
+Revisamos manómetro, válvula, manguera y estado del cilindro.
+Un extintor vencido no sirve en el momento de la emergencia.
+Toca la imagen para verla completa.
+Cotizar por WhatsApp
+Camillas y tabla FEL
+Camillas de emergencia y férula espinal larga con inmovilizadores y correas de sujeción.
+Incluye inmovilizador de cabeza y correas de tres puntos.
+Exigida en botiquines empresariales y para brigadas de emergencia.
+La entregamos con instrucción básica de uso.
+Toca la imagen para verla completa.
+Señalización
+Señales de evacuación, salidas de emergencia, extintores y riesgos, normalizadas y visibles.
+Rutas de evacuación, salidas y punto de encuentro.
+Material fotoluminiscente para zonas que quedan sin luz.
+La ubicamos según la norma y el recorrido real del lugar.
+Botiquines
+Botiquines de primeros auxilios dotados con los elementos básicos exigidos para empresas y hogares.
+Dotación básica exigida para empresas, colegios y vehículos.
+Reposición de los insumos que se vencen o se consumen.
+Entregamos la lista de contenido para que puedas revisarlo tú mismo.
+Toca la imagen para verla completa.
+Flotadores para piscinas
+Elementos de salvamento acuático para piscinas de conjuntos, hoteles y fincas.
+Aros salvavidas con cuerda y ganchos de rescate.
+Exigidos en piscinas de uso colectivo y de alquiler.
+Se instalan visibles y al alcance de cualquier persona.
+Kit de carreteras
+Equipo de prevención vial completo para tu vehículo, conforme a la normatividad de tránsito.
+Extintor, botiquín, señales reflectivas, gato, cruceta y linterna.
+Cumple lo exigido por el Código Nacional de Tránsito.
+Revísalo cada año: el extintor y los insumos del botiquín se vencen.
+Toca la imagen para verla completa.
+Asesoría profesional
+Te orientamos sobre qué equipos exige tu actividad y cómo mantenerlos vigentes.
+Te decimos qué necesitas antes de que compres de más.
+Revisión en sitio para definir cantidad y ubicación de los equipos.
+Acompañamiento para llegar listo a la visita de inspección.
+Toca la imagen para verla completa.
+Ver el trámite del certificado
+Todos los equipos cumplen la normatividad colombiana vigente.
+Cotizar por WhatsApp
+A DÓNDE VA TU APORTE
+Cada trámite sostiene el servicio de emergencias
+Somos una entidad sin ánimo de lucro conformada por voluntarios. Los recursos que genera esta línea de servicios técnicos se destinan al funcionamiento del cuerpo de bomberos: dotación, equipos, formación del personal y mantenimiento de las máquinas con las que atendemos las emergencias del municipio.
+Cuando certificas tu establecimiento o compras tus equipos con nosotros, también fortaleces la capacidad de respuesta de Restrepo.
+Otras formas de apoyarnos
+ESTAMOS PARA AYUDARTE
+¿Necesitas tu certificado o cotizar equipos?
+Cuéntanos qué necesitas y te orientamos sobre el trámite, los tiempos y los equipos que exige tu actividad.
+Escribir por WhatsApp
+o escríbenos a bomberosrestrepo@hotmail.es
+Bomberos Voluntarios
+RESTREPO · META
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+NAVEGACIÓN
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+CONTACTO
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias: 119 · 123
+Política de datos
+SÍGUENOS
+Ser voluntario
+© 2026 Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== TEXTOS (todos los nodos, también ocultos)
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+Restrepo · Meta
+Menú
+Inicio
+Quiénes somos
+Servicios
+Certificados
+Prevención
+Comunidad
+Contacto
+Ser voluntario
+Accesos
+Descargar certificados
+Panel administrativo
+Emergencias 24/7
+119
+Bomberos
+123
+Línea única de emergencias
+Servicios técnicos · Empresas y comercio
+Certificado de seguridad humana y venta de equipos
+Inspeccionamos y certificamos las condiciones de seguridad de tu establecimiento, y te suministramos los equipos que la normatividad exige. Cada trámite y cada compra sostienen el servicio voluntario de emergencias del municipio.
+Escribir por WhatsApp
+Ver equipos disponibles
+Inicio
+Certificado y ventas
+Ley 1575 de 2012 · Artículo 42
+Qué es el certificado de seguridad humana
+Es el documento con el que el cuerpo de bomberos verifica que un establecimiento cumple las condiciones mínimas de seguridad humana y prevención contra incendios. La ley asigna a los cuerpos de bomberos la función de realizar las inspecciones y emitir los conceptos técnicos en esta materia.
+Lo solicitan comercios, empresas, edificaciones y organizadores de eventos, tanto para cumplir la normatividad como para reducir el riesgo real de las personas que ocupan el lugar.
+Medidas de prevención de incendios
+y equipos de control disponibles y operativos.
+Condiciones de evacuación
+: salidas, rutas y señalización adecuadas.
+Cumplimiento de las normas de seguridad
+aplicables a tu actividad.
+Solicitar la visita
+Visita técnica
+Qué revisamos en la inspección
+Nuestro personal capacitado verifica punto por punto las condiciones de seguridad del lugar y te acompaña con las recomendaciones del caso.
+Extintores operativos
+, con carga y vigencia al día.
+Salidas de emergencia
+libres y correctamente dispuestas.
+Rutas de evacuación
+señalizadas y despejadas.
+Sistema contra incendios
+y equipos de control disponibles.
+Botiquines de primeros auxilios
+completos y accesibles.
+Señales de seguridad
+visibles y normalizadas.
+Instalaciones eléctricas
+sin condiciones de riesgo.
+Condiciones generales
+de seguridad humana del establecimiento.
+Paso a paso
+Cómo realizar el trámite
+1
+Acércate a la estación
+Estamos en la Calle 10 #2A, barrio La Plazuela, Restrepo (Meta). También puedes escribirnos antes por WhatsApp para resolver dudas.
+2
+Radica la solicitud
+Presenta por escrito la solicitud de visita e inspección para tu establecimiento, empresa o evento.
+3
+Recibe la visita técnica
+Nuestro personal capacitado realiza la inspección y te acompaña con las recomendaciones necesarias.
+4
+Obtén tu certificado
+Cumplidas las condiciones, se expide el certificado de seguridad humana y prevención contra incendios.
+¿Ya tienes tu certificado? Descárgalo cuando lo necesites
+Cada establecimiento certificado recibe un usuario y una contraseña para entrar al portal y descargar su certificado las veces que quiera, sin volver a la estación. El mismo usuario sirve año tras año: cuando renuevas, el certificado nuevo aparece ahí y el anterior queda en el historial. Si no recuerdas tus datos de ingreso, escríbenos por WhatsApp.
+Entrar al portal de certificados
+¿Hiciste un curso con nosotros? Descarga tu certificado con tu cédula
+Si hiciste un curso o una capacitación con el Cuerpo de Bomberos, puedes consultar y descargar tu certificado escribiendo solo tu número de cédula, sin usuario ni contraseña.
+Consultar mi certificado
+¿Dudas sobre el trámite?
+Escríbenos por WhatsApp al
+310 399 7890
+o al correo
+bomberosrestrepo@hotmail.es
+. Recuerda que las líneas
+119
+y
+123
+son exclusivas para emergencias.
+Equipos de seguridad
+Venta y recarga de equipos
+Suministramos equipos certificados que cumplen la normatividad colombiana vigente, con asesoría de nuestro personal sobre cuál necesitas y dónde ubicarlo.
+Venta de extintores
+Extintores certificados para vehículo, vivienda, comercio e industria, según el tipo de riesgo.
+Multipropósito ABC, CO
+2
+, agua a presión o solkaflam según la actividad.
+Te indicamos la capacidad y la cantidad que exige tu establecimiento.
+Se entregan con señalización y recomendación de ubicación.
+Toca la imagen para verla completa.
+Cotizar por WhatsApp
+Recarga de extintores
+Mantenimiento y recarga periódica para que tu extintor funcione cuando más lo necesitas.
+La recarga es anual, aunque el extintor nunca se haya usado.
+Revisamos manómetro, válvula, manguera y estado del cilindro.
+Un extintor vencido no sirve en el momento de la emergencia.
+Toca la imagen para verla completa.
+Cotizar por WhatsApp
+Camillas y tabla FEL
+Camillas de emergencia y férula espinal larga con inmovilizadores y correas de sujeción.
+Incluye inmovilizador de cabeza y correas de tres puntos.
+Exigida en botiquines empresariales y para brigadas de emergencia.
+La entregamos con instrucción básica de uso.
+Toca la imagen para verla completa.
+Señalización
+Señales de evacuación, salidas de emergencia, extintores y riesgos, normalizadas y visibles.
+Rutas de evacuación, salidas y punto de encuentro.
+Material fotoluminiscente para zonas que quedan sin luz.
+La ubicamos según la norma y el recorrido real del lugar.
+Botiquines
+Botiquines de primeros auxilios dotados con los elementos básicos exigidos para empresas y hogares.
+Dotación básica exigida para empresas, colegios y vehículos.
+Reposición de los insumos que se vencen o se consumen.
+Entregamos la lista de contenido para que puedas revisarlo tú mismo.
+Toca la imagen para verla completa.
+Flotadores para piscinas
+Elementos de salvamento acuático para piscinas de conjuntos, hoteles y fincas.
+Aros salvavidas con cuerda y ganchos de rescate.
+Exigidos en piscinas de uso colectivo y de alquiler.
+Se instalan visibles y al alcance de cualquier persona.
+Kit de carreteras
+Equipo de prevención vial completo para tu vehículo, conforme a la normatividad de tránsito.
+Extintor, botiquín, señales reflectivas, gato, cruceta y linterna.
+Cumple lo exigido por el Código Nacional de Tránsito.
+Revísalo cada año: el extintor y los insumos del botiquín se vencen.
+Toca la imagen para verla completa.
+Asesoría profesional
+Te orientamos sobre qué equipos exige tu actividad y cómo mantenerlos vigentes.
+Te decimos qué necesitas antes de que compres de más.
+Revisión en sitio para definir cantidad y ubicación de los equipos.
+Acompañamiento para llegar listo a la visita de inspección.
+Toca la imagen para verla completa.
+Ver el trámite del certificado
+Todos los equipos cumplen la
+normatividad colombiana vigente
+.
+Cotizar por WhatsApp
+A dónde va tu aporte
+Cada trámite sostiene el servicio de emergencias
+Somos una entidad sin ánimo de lucro conformada por voluntarios. Los recursos que genera esta línea de servicios técnicos se destinan al funcionamiento del cuerpo de bomberos: dotación, equipos, formación del personal y mantenimiento de las máquinas con las que atendemos las emergencias del municipio.
+Cuando certificas tu establecimiento o compras tus equipos con nosotros, también fortaleces la capacidad de respuesta de Restrepo.
+Otras formas de apoyarnos
+Estamos para ayudarte
+¿Necesitas tu certificado o cotizar equipos?
+Cuéntanos qué necesitas y te orientamos sobre el trámite, los tiempos y los equipos que exige tu actividad.
+Escribir por WhatsApp
+o escríbenos a
+bomberosrestrepo@hotmail.es
+Bomberos Voluntarios
+Restrepo · Meta
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+Navegación
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+Contacto
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias:
+119
+·
+123
+Política de datos
+Síguenos
+Ser voluntario
+©
+2026
+Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== IDS
+div#topbar
+header#site-header
+button#navToggle
+div#navMenu
+button#navClose
+div#navScrim
+main#main
+h1#cert-title
+section#certificado
+h2#que-es-title
+section#verificacion
+h2#verifica-title
+section#tramite
+h2#tramite-title
+div#descargar
+div#consulta-cedula
+section#ventas
+h2#ventas-title
+section#transparencia
+span#year
+
+=== ENLACES
+#main
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+tel:+573103997890  [aria-label=Llamar a la estación, 310 399 7890]
+index.html  [aria-label=Inicio — Bomberos Voluntarios de Restrepo]
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html  [aria-current=page]
+prevencion.html
+comunidad.html
+contacto.html
+voluntariado.html
+https://portal-certificados-production.up.railway.app/
+https://portal-certificados-production.up.railway.app/gestion/  [rel=nofollow]
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+https://wa.me/573103997890?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20certificado%20de%20seguridad%20humana.  [target=_blank rel=noopener]
+#ventas
+index.html
+https://wa.me/573103997890?text=Hola%2C%20quiero%20solicitar%20una%20visita%20de%20inspecci%C3%B3n%20para%20el%20certificado%20de%20seguridad%20humana.  [target=_blank rel=noopener]
+https://certificados.bomberosrestrepo.org/
+https://certificados.bomberosrestrepo.org/consulta/
+https://wa.me/573103997890  [target=_blank rel=noopener]
+mailto:bomberosrestrepo@hotmail.es
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-venta-recarga-extintores  [target=_blank rel=noopener]
+https://wa.me/573103997890?text=Hola%2C%20quiero%20cotizar%20equipos%20de%20seguridad.  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-extintor-al-dia  [target=_blank rel=noopener]
+https://wa.me/573103997890?text=Hola%2C%20quiero%20cotizar%20equipos%20de%20seguridad.  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-botiquin-tabla-fel  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/importancia-del-botiquin-flayer  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-accidentes-de-transito-fotos  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/importancia-del-extintor-flayer  [target=_blank rel=noopener]
+#certificado
+https://wa.me/573103997890?text=Hola%2C%20quiero%20cotizar%20equipos%20de%20seguridad.  [target=_blank rel=noopener]
+donaciones.html
+https://wa.me/573103997890?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20certificados%20y%20equipos%20de%20seguridad.  [target=_blank rel=noopener]
+mailto:bomberosrestrepo@hotmail.es
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+voluntariado.html
+donaciones.html
+tel:+573103997890
+mailto:bomberosrestrepo@hotmail.es
+tel:119
+tel:123
+politica-de-datos.html
+https://www.facebook.com/bomberos.restrepometa  [target=_blank rel=noopener aria-label=Facebook]
+https://www.instagram.com/bomberosrestrepometa  [target=_blank rel=noopener aria-label=Instagram]
+voluntariado.html
+
+=== IMÁGENES Y MEDIOS
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=56 | height=56
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-certificado-seguridad-humana | srcset=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/flyer-certificado-seguridad-humana 640w, https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/flyer-certificado-seguridad-humana 960w | sizes=(min-width: 768px) 45vw, 90vw | alt=Flyer de los Bomberos de Restrepo: expida su certificado de seguridad humana y prevención contra incendios, Ley 1575 de 2012, artículo 42. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-venta-recarga-extintores | alt=Flyer de venta y recarga de extintores de los Bomberos Voluntarios de Restrepo. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-extintor-al-dia | alt=Flyer sobre la importancia de mantener el extintor al día en el vehículo y en el establecimiento. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-botiquin-tabla-fel | alt=Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/importancia-del-botiquin-flayer | alt=Flyer de los Bomberos de Restrepo sobre la importancia de tener un botiquín dotado. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-accidentes-de-transito-fotos | alt=Campaña conduce con seguridad: respetar los límites de velocidad, no usar el teléfono y usar el cinturón. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/importancia-del-extintor-flayer | alt=Flyer de los Bomberos de Restrepo sobre la importancia de contar con un extintor. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-venta-recarga-extintores | srcset=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/flyer-venta-recarga-extintores 640w, https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/flyer-venta-recarga-extintores 960w | sizes=(min-width: 768px) 45vw, 90vw | alt=Flyer de los Bomberos de Restrepo sobre venta y recarga de extintores certificados. | width=800 | height=1067 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=60 | height=60 | loading=lazy
+
+=== FORMULARIOS
+
+
+=== JSON-LD
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "NGO",
+  "FireStation",
+  "LocalBusiness"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressCountry": "CO",
+  "addressLocality": "Restrepo",
+  "addressRegion": "Meta",
+  "streetAddress": "Calle 10 #2A, barrio La Plazuela"
+ },
+ "alternateName": "Bomberos Restrepo Meta",
+ "areaServed": "Restrepo, Meta, Colombia",
+ "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde 2003. Atención de emergencias, prevención y acompañamiento comunitario.",
+ "email": "bomberosrestrepo@hotmail.es",
+ "foundingDate": "2003",
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 4.256225,
+  "longitude": -73.571052
+ },
+ "hasMap": "https://www.google.com/maps?q=4.256225,-73.571052",
+ "image": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/foto-grupal",
+ "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
+ "logo": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_512/v1/bomberos-restrepo/logo-bomberos",
+ "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+ "sameAs": [
+  "https://www.facebook.com/bomberos.restrepometa",
+  "https://www.instagram.com/bomberosrestrepometa"
+ ],
+ "slogan": "Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás",
+ "taxID": "822006554-8",
+ "telephone": "+573103997890",
+ "url": "https://bomberosrestrepo.org/"
+}
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "areaServed": "Restrepo, Meta, Colombia",
+ "description": "Inspección de establecimientos, empresas, eventos y edificaciones y expedición del certificado de seguridad humana y prevención contra incendios, conforme a la Ley 1575 de 2012, artículo 42.",
+ "name": "Certificado de seguridad humana y prevención contra incendios",
+ "provider": {
+  "@type": "NGO",
+  "email": "bomberosrestrepo@hotmail.es",
+  "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
+  "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+  "taxID": "822006554-8",
+  "telephone": "+573103997890",
+  "url": "https://bomberosrestrepo.org/"
+ },
+ "serviceType": "Inspección técnica y certificación bomberil"
+}

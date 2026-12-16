@@ -1,0 +1,468 @@
+=== ESTADO HTTP
+200
+
+=== META
+html lang=es-CO
+title=Quiénes somos — Bomberos Voluntarios de Restrepo (Meta)
+viewport=width=device-width, initial-scale=1
+theme-color=#E71118
+robots=noindex, follow
+description=Misión, visión y principios del Cuerpo de Bomberos Voluntarios de Restrepo (Meta): entidad sin ánimo de lucro al servicio de la comunidad desde 2003.
+og:type=website
+og:url=https://bomberosrestrepo.org/quienes-somos.html
+og:locale=es_CO
+og:site_name=Bomberos Voluntarios de Restrepo
+og:title=Quiénes somos — Bomberos Voluntarios de Restrepo
+og:description=Conoce al Cuerpo de Bomberos Voluntarios de Restrepo (Meta): entidad sin ánimo de lucro al servicio de la comunidad desde 2003.
+og:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal
+og:image:width=1200
+og:image:height=630
+og:image:alt=Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas.
+twitter:card=summary_large_image
+twitter:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal
+twitter:image:alt=Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas.
+link canonical https://bomberosrestrepo.org/quienes-somos.html
+link icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link apple-touch-icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_180,h_180,c_fit,b_white/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link preconnect https://res.cloudinary.com
+link preconnect https://fonts.googleapis.com
+link preconnect https://fonts.gstatic.com
+link preload https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap as=style
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet (propio)
+
+=== TEXTO VISIBLE
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+RESTREPO · META
+Menú
+QUIÉNES SOMOS · FUNDADO EN 2003
+Vecinos que se preparan para cuidar a sus vecinos
+Somos el Cuerpo de Bomberos Voluntarios de Restrepo, Meta: una entidad sin ánimo de lucro conformada por voluntarios que vive para servir a los demás.
+Inicio
+Quiénes somos
++23
+años
+al servicio de Restrepo
+NUESTRA MISIÓN
+Prevenir, atender y mitigar
+El Cuerpo de Bomberos Voluntarios de Restrepo, Meta, es una institución de servicio público, integrada por personal voluntario capacitado y comprometido con la protección de la vida, los bienes y el medio ambiente.
+Nuestra misión es prevenir, atender y mitigar situaciones de emergencia, incendios, rescates, incidentes con materiales peligrosos, desastres naturales y demás eventos que representen riesgo para la comunidad, actuando con oportunidad, eficiencia, profesionalismo y vocación de servicio, en cumplimiento de los principios de Honor, Abnegación y Disciplina, contribuyendo al bienestar y la seguridad de los habitantes del municipio de Restrepo y su área de influencia.
+Vocación de servicio. Personas de la comunidad capacitadas y comprometidas con su gente.
+Cercanía. Acompañamos a la comunidad en prevención, eventos y actividades de inclusión.
+NUESTRA VISIÓN
+Hacia 2030: referentes regionales en gestión del riesgo
+Para el año 2030, el Cuerpo de Bomberos Voluntarios de Restrepo, Meta, será una institución líder a nivel regional en la gestión integral del riesgo, la atención de emergencias y la formación bomberil, reconocida por sus altos estándares de calidad, excelencia operativa y compromiso con la comunidad.
+Nos consolidaremos como un referente en educación y capacitación, promoviendo el desarrollo permanente de competencias técnicas, tácticas y humanas de nuestro personal y de la comunidad, mediante procesos formativos innovadores, certificables y alineados con las necesidades del servicio y las exigencias del Sistema Nacional de Bomberos de Colombia.
+Con infraestructura adecuada, talento humano altamente calificado y una cultura institucional basada en el Honor, la Abnegación y la Disciplina, contribuiremos al fortalecimiento de la seguridad, la prevención y la resiliencia de nuestro municipio y la región.
+NUESTRO LEMA
+Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás.
+— Lema del Cuerpo de Bomberos Voluntarios de Restrepo
+NATURALEZA
+Una entidad voluntaria y sin ánimo de lucro
+Somos parte del Sistema Nacional de Bomberos de Colombia, al servicio del municipio de Restrepo.
+Voluntarios
+Conformada por personas de la comunidad que sirven de forma voluntaria, sin recibir remuneración por su labor.
+Cada bombero combina su trabajo o su estudio con los turnos y la formación.
+El ingreso está abierto a cualquier persona del municipio.
+Al entrar se asumen los principios de Honor, Abnegación y Disciplina.
+Toca la imagen para verla completa.
+Quiero ser voluntario
+Sin ánimo de lucro
+Toda nuestra labor está orientada a proteger la vida y los bienes de la comunidad, no a generar utilidades.
+Lo que se recibe por trámites y ventas vuelve al servicio.
+Somos parte del Sistema Nacional de Bomberos de Colombia (Ley 1575 de 2012).
+Atender una emergencia nunca tiene costo para la comunidad.
+Fundados en 2003
+Más de dos décadas de servicio continuo, formación constante y compromiso con el municipio de Restrepo.
+Cubrimos el casco urbano y la zona rural del municipio y su área de influencia.
+La estación opera todos los días del año con personal de turno.
+Cada aniversario se celebra con la comunidad que nos sostiene.
+Toca la imagen para verla completa.
+NUESTROS PRINCIPIOS
+Honor, Abnegación y Disciplina
+Los tres principios bomberiles que orientan nuestra misión y nuestra cultura institucional.
+Honor
+Actuamos con integridad y rectitud, conscientes de que la comunidad confía su vida y sus bienes a cada uno de nosotros.
+Respondemos igual sin importar quién llame ni desde dónde.
+Cuidamos la intimidad y la información de las personas que atendemos.
+El uniforme obliga dentro y fuera del servicio.
+Toca la imagen para verla completa.
+Abnegación
+Ponemos el bienestar de los demás por encima del propio interés: servimos de forma voluntaria, sin esperar nada a cambio.
+Los turnos se cubren en festivos, de madrugada y bajo cualquier clima.
+Acompañamos actividades de inclusión y eventos de la comunidad.
+Nadie recibe pago por atender una emergencia.
+Toca la imagen para verla completa.
+Disciplina
+Formación permanente, protocolos y rigor operativo para responder con criterio y serenidad en cada emergencia.
+Entrenamiento continuo en incendios, rescate y atención prehospitalaria.
+Revisión del equipo antes y después de cada salida.
+Mando único en la escena: una sola voz coordina la maniobra.
+CÓMO NOS FINANCIAMOS
+El servicio se sostiene entre todos
+Como entidad sin ánimo de lucro, mantenemos nuestra capacidad de respuesta gracias al apoyo del municipio y de la comunidad.
+Recaudo municipal
+Recursos provenientes del municipio destinados al funcionamiento y la dotación del cuerpo de bomberos.
+La sobretasa bomberil es el aporte que la ley asigna al servicio (Ley 1575 de 2012).
+Cubre funcionamiento, dotación y mantenimiento de las máquinas.
+Se ejecuta bajo convenio con la administración municipal.
+Donaciones y apoyos
+Aportes de personas y empresas en recursos o equipos que fortalecen nuestra capacidad de respuesta.
+Aportes en dinero, herramienta, equipo de protección o insumos médicos.
+Pueden ser puntuales o recurrentes, del monto que cada quien pueda.
+Adquirir tus extintores con nosotros también sostiene el servicio.
+Quiero apoyar
+Voluntariado
+El tiempo, la preparación y la entrega de quienes integran el cuerpo de bomberos son nuestro principal recurso.
+Cada bombero asume sus turnos y su formación sin remuneración.
+Es el aporte más grande y el que sostiene la operación diaria.
+Sumarte al equipo también es una forma de financiar el servicio.
+Toca la imagen para verla completa.
+Ser voluntario
+¿Quieres apoyarnos?
+Tu aporte —en recursos, equipos o tiempo como voluntario— ayuda a mantener el servicio en marcha. También puedes apoyarnos adquiriendo tus extintores y equipos de seguridad con nosotros.
+Quiero apoyar
+100%
+voluntario
+talento humano
+NUESTRO EQUIPO
+Detrás de cada uniforme, una vocación de servicio
+Quienes integran el cuerpo de bomberos voluntarios de Restrepo se forman y se certifican de manera permanente para responder con criterio y serenidad en cada emergencia.
+Es un equipo de hombres y mujeres de la comunidad que combina su vida cotidiana con la preparación y la disposición de estar siempre listos para ayudar.
+Conoce nuestra labor
+SÚMATE AL EQUIPO
+Conviértete en bombero voluntario
+No necesitas experiencia previa, sino vocación de servicio. Te formamos para responder a las emergencias y proteger a la comunidad de Restrepo.
+Postularme ahora
+o escríbenos por WhatsApp al 310 399 7890
+Bomberos Voluntarios
+RESTREPO · META
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+NAVEGACIÓN
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+CONTACTO
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias: 119 · 123
+Política de datos
+SÍGUENOS
+Ser voluntario
+© 2026 Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== TEXTOS (todos los nodos, también ocultos)
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+Restrepo · Meta
+Menú
+Inicio
+Quiénes somos
+Servicios
+Certificados
+Prevención
+Comunidad
+Contacto
+Ser voluntario
+Accesos
+Descargar certificados
+Panel administrativo
+Emergencias 24/7
+119
+Bomberos
+123
+Línea única de emergencias
+Quiénes somos · Fundado en 2003
+Vecinos que se preparan para cuidar a sus vecinos
+Somos el Cuerpo de Bomberos Voluntarios de Restrepo, Meta: una entidad sin ánimo de lucro conformada por voluntarios que vive para servir a los demás.
+Inicio
+Quiénes somos
++
+23
+años
+al servicio de Restrepo
+Nuestra misión
+Prevenir, atender y mitigar
+El
+Cuerpo de Bomberos Voluntarios de Restrepo, Meta
+, es una institución de servicio público, integrada por personal voluntario capacitado y comprometido con la protección de la vida, los bienes y el medio ambiente.
+Nuestra misión es prevenir, atender y mitigar situaciones de emergencia, incendios, rescates, incidentes con materiales peligrosos, desastres naturales y demás eventos que representen riesgo para la comunidad, actuando con oportunidad, eficiencia, profesionalismo y vocación de servicio, en cumplimiento de los principios de
+Honor, Abnegación y Disciplina
+, contribuyendo al bienestar y la seguridad de los habitantes del municipio de Restrepo y su área de influencia.
+Vocación de servicio.
+Personas de la comunidad capacitadas y comprometidas con su gente.
+Cercanía.
+Acompañamos a la comunidad en prevención, eventos y actividades de inclusión.
+Nuestra visión
+Hacia 2030: referentes regionales en gestión del riesgo
+Para el año 2030, el Cuerpo de Bomberos Voluntarios de Restrepo, Meta, será una institución
+líder a nivel regional
+en la gestión integral del riesgo, la atención de emergencias y la formación bomberil, reconocida por sus altos estándares de calidad, excelencia operativa y compromiso con la comunidad.
+Nos consolidaremos como un
+referente en educación y capacitación
+, promoviendo el desarrollo permanente de competencias técnicas, tácticas y humanas de nuestro personal y de la comunidad, mediante procesos formativos innovadores, certificables y alineados con las necesidades del servicio y las exigencias del Sistema Nacional de Bomberos de Colombia.
+Con infraestructura adecuada, talento humano altamente calificado y una cultura institucional basada en el
+Honor, la Abnegación y la Disciplina
+, contribuiremos al fortalecimiento de la seguridad, la prevención y la resiliencia de nuestro municipio y la región.
+Nuestro lema
+Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás.
+— Lema del Cuerpo de Bomberos Voluntarios de Restrepo
+Naturaleza
+Una entidad voluntaria y sin ánimo de lucro
+Somos parte del Sistema Nacional de Bomberos de Colombia, al servicio del municipio de Restrepo.
+Voluntarios
+Conformada por personas de la comunidad que sirven de forma voluntaria, sin recibir remuneración por su labor.
+Cada bombero combina su trabajo o su estudio con los turnos y la formación.
+El ingreso está abierto a cualquier persona del municipio.
+Al entrar se asumen los principios de Honor, Abnegación y Disciplina.
+Toca la imagen para verla completa.
+Quiero ser voluntario
+Sin ánimo de lucro
+Toda nuestra labor está orientada a proteger la vida y los bienes de la comunidad, no a generar utilidades.
+Lo que se recibe por trámites y ventas vuelve al servicio.
+Somos parte del Sistema Nacional de Bomberos de Colombia (Ley 1575 de 2012).
+Atender una emergencia nunca tiene costo para la comunidad.
+Fundados en 2003
+Más de dos décadas de servicio continuo, formación constante y compromiso con el municipio de Restrepo.
+Cubrimos el casco urbano y la zona rural del municipio y su área de influencia.
+La estación opera todos los días del año con personal de turno.
+Cada aniversario se celebra con la comunidad que nos sostiene.
+Toca la imagen para verla completa.
+Nuestros principios
+Honor, Abnegación y Disciplina
+Los tres principios bomberiles que orientan nuestra misión y nuestra cultura institucional.
+Honor
+Actuamos con integridad y rectitud, conscientes de que la comunidad confía su vida y sus bienes a cada uno de nosotros.
+Respondemos igual sin importar quién llame ni desde dónde.
+Cuidamos la intimidad y la información de las personas que atendemos.
+El uniforme obliga dentro y fuera del servicio.
+Toca la imagen para verla completa.
+Abnegación
+Ponemos el bienestar de los demás por encima del propio interés: servimos de forma voluntaria, sin esperar nada a cambio.
+Los turnos se cubren en festivos, de madrugada y bajo cualquier clima.
+Acompañamos actividades de inclusión y eventos de la comunidad.
+Nadie recibe pago por atender una emergencia.
+Toca la imagen para verla completa.
+Disciplina
+Formación permanente, protocolos y rigor operativo para responder con criterio y serenidad en cada emergencia.
+Entrenamiento continuo en incendios, rescate y atención prehospitalaria.
+Revisión del equipo antes y después de cada salida.
+Mando único en la escena: una sola voz coordina la maniobra.
+Cómo nos financiamos
+El servicio se sostiene entre todos
+Como entidad sin ánimo de lucro, mantenemos nuestra capacidad de respuesta gracias al apoyo del municipio y de la comunidad.
+Recaudo municipal
+Recursos provenientes del municipio destinados al funcionamiento y la dotación del cuerpo de bomberos.
+La sobretasa bomberil es el aporte que la ley asigna al servicio (Ley 1575 de 2012).
+Cubre funcionamiento, dotación y mantenimiento de las máquinas.
+Se ejecuta bajo convenio con la administración municipal.
+Donaciones y apoyos
+Aportes de personas y empresas en recursos o equipos que fortalecen nuestra capacidad de respuesta.
+Aportes en dinero, herramienta, equipo de protección o insumos médicos.
+Pueden ser puntuales o recurrentes, del monto que cada quien pueda.
+Adquirir tus extintores con nosotros también sostiene el servicio.
+Quiero apoyar
+Voluntariado
+El tiempo, la preparación y la entrega de quienes integran el cuerpo de bomberos son nuestro principal recurso.
+Cada bombero asume sus turnos y su formación sin remuneración.
+Es el aporte más grande y el que sostiene la operación diaria.
+Sumarte al equipo también es una forma de financiar el servicio.
+Toca la imagen para verla completa.
+Ser voluntario
+¿Quieres apoyarnos?
+Tu aporte —en recursos, equipos o tiempo como voluntario— ayuda a mantener el servicio en marcha. También puedes apoyarnos adquiriendo tus extintores y equipos de seguridad con nosotros.
+Quiero apoyar
+100%
+voluntario
+talento humano
+Nuestro equipo
+Detrás de cada uniforme, una vocación de servicio
+Quienes integran el cuerpo de bomberos voluntarios de Restrepo se forman y se certifican de manera permanente para responder con criterio y serenidad en cada emergencia.
+Es un equipo de hombres y mujeres de la comunidad que combina su vida cotidiana con la preparación y la disposición de estar siempre listos para ayudar.
+Conoce nuestra labor
+Súmate al equipo
+Conviértete en bombero voluntario
+No necesitas experiencia previa, sino vocación de servicio. Te formamos para responder a las emergencias y proteger a la comunidad de Restrepo.
+Postularme ahora
+o escríbenos por WhatsApp al
+310 399 7890
+Bomberos Voluntarios
+Restrepo · Meta
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+Navegación
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+Contacto
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias:
+119
+·
+123
+Política de datos
+Síguenos
+Ser voluntario
+©
+2026
+Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== IDS
+div#topbar
+header#site-header
+button#navToggle
+div#navMenu
+button#navClose
+div#navScrim
+main#main
+section#mision
+h2#mision-title
+section#vision
+h2#vision-title
+section#lema
+section#naturaleza
+section#principios
+h2#principios-title
+section#financiacion
+section#equipo
+span#year
+
+=== ENLACES
+#main
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+tel:+573103997890  [aria-label=Llamar a la estación, 310 399 7890]
+index.html  [aria-label=Inicio — Bomberos Voluntarios de Restrepo]
+index.html
+quienes-somos.html  [aria-current=page]
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+contacto.html
+voluntariado.html
+https://portal-certificados-production.up.railway.app/
+https://portal-certificados-production.up.railway.app/gestion/  [rel=nofollow]
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+index.html
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/foto-grupal  [target=_blank rel=noopener]
+voluntariado.html
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/23-anos-de-bomberos  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/campana-certificado-bomberil.jpg  [target=_blank rel=noopener]
+https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg  [target=_blank rel=noopener]
+donaciones.html
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer  [target=_blank rel=noopener]
+voluntariado.html
+donaciones.html
+comunidad.html
+voluntariado.html
+https://wa.me/573103997890  [target=_blank rel=noopener]
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+voluntariado.html
+donaciones.html
+tel:+573103997890
+mailto:bomberosrestrepo@hotmail.es
+tel:119
+tel:123
+politica-de-datos.html
+https://www.facebook.com/bomberos.restrepometa  [target=_blank rel=noopener aria-label=Facebook]
+https://www.instagram.com/bomberosrestrepometa  [target=_blank rel=noopener aria-label=Instagram]
+voluntariado.html
+
+=== IMÁGENES Y MEDIOS
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=56 | height=56
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/23-anos-de-bomberos | srcset=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/23-anos-de-bomberos 640w, https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/23-anos-de-bomberos 960w | sizes=(min-width: 768px) 45vw, 90vw | alt=Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo. | width=800 | height=600 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal | alt=Personal del Cuerpo de Bomberos Voluntarios de Restrepo formado frente a la máquina de bomberos. | width=800 | height=533 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/23-anos-de-bomberos | alt=Celebración de los 23 años del Cuerpo de Bomberos Voluntarios de Restrepo. | width=800 | height=533 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto,so_2/v1/bomberos-restrepo/campana-certificado-bomberil.jpg | alt=Campaña de certificación bomberil del Cuerpo de Bomberos Voluntarios de Restrepo. | width=800 | height=533 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto,so_4/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg | alt=Actividad de inclusión con personas con discapacidad en la estación de bomberos. | width=800 | height=533 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer | alt=Bomberos de Restrepo acompañando la primera Carrera de la Mujer del municipio. | width=800 | height=533 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/foto-grupal | srcset=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/foto-grupal 640w, https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/foto-grupal 960w | sizes=(min-width: 768px) 45vw, 90vw | alt=Equipo del cuerpo de bomberos voluntarios de Restrepo reunido frente a la estación. | width=800 | height=600 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=60 | height=60 | loading=lazy
+
+=== FORMULARIOS
+
+
+=== JSON-LD
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "NGO",
+  "FireStation",
+  "LocalBusiness"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressCountry": "CO",
+  "addressLocality": "Restrepo",
+  "addressRegion": "Meta",
+  "streetAddress": "Calle 10 #2A, barrio La Plazuela"
+ },
+ "alternateName": "Bomberos Restrepo Meta",
+ "areaServed": "Restrepo, Meta, Colombia",
+ "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde 2003. Atención de emergencias, prevención y acompañamiento comunitario.",
+ "email": "bomberosrestrepo@hotmail.es",
+ "foundingDate": "2003",
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 4.256225,
+  "longitude": -73.571052
+ },
+ "hasMap": "https://www.google.com/maps?q=4.256225,-73.571052",
+ "image": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/foto-grupal",
+ "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
+ "logo": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_512/v1/bomberos-restrepo/logo-bomberos",
+ "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+ "sameAs": [
+  "https://www.facebook.com/bomberos.restrepometa",
+  "https://www.instagram.com/bomberosrestrepometa"
+ ],
+ "slogan": "Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás",
+ "taxID": "822006554-8",
+ "telephone": "+573103997890",
+ "url": "https://bomberosrestrepo.org/"
+}

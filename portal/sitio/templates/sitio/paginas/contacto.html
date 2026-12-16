@@ -1,0 +1,182 @@
+{% extends "sitio/base.html" %}
+{% block contenido %}
+    <!-- =================== PAGE HERO =================== -->
+    <section class="page-hero">
+      <div class="page-hero__chevrons" aria-hidden="true"></div>
+
+      <div class="container page-hero__inner">
+        <p class="kicker kicker--light">Contacto</p>
+        <h1>Hablemos: estamos cerca de ti</h1>
+        <p class="page-hero__lede">Escríbenos para información, voluntariado, donaciones o prevención.
+          Si se trata de una emergencia, no uses este formulario: llama de inmediato al 119 o al 123.</p>
+      </div>
+    </section>
+
+    <!-- =================== BREADCRUMBS =================== -->
+    <nav class="container breadcrumbs" aria-label="Ruta">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li aria-current="page">Contacto</li>
+      </ol>
+    </nav>
+
+    <!-- =================== AVISO DE EMERGENCIA =================== -->
+    <section class="section">
+      <div class="container">
+        <div class="info-card reveal" role="note">
+          <h2 style="display:flex; gap:var(--space-2); align-items:center;">
+            <svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            ¿Es una emergencia?
+          </h2>
+          <p>No esperes respuesta por este formulario. Llama de inmediato al
+            <a href="tel:119"><strong>119</strong></a> (Bomberos) o al
+            <a href="tel:123"><strong>123</strong></a> (línea única de emergencias), disponibles las 24 horas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== DATOS + FORMULARIO =================== -->
+    <section class="section section--surface">
+      <div class="container split">
+
+        <!-- Columna: datos de contacto -->
+        <div class="split__body reveal">
+          <p class="kicker">Datos de la estación</p>
+          <h2>Cómo encontrarnos</h2>
+
+          <ul class="checklist">
+            <li>
+              <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span><strong>Dirección.</strong> Calle 10 #2A, barrio La Plazuela, Restrepo, Meta.</span>
+            </li>
+            <li>
+              <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+              <span><strong>Teléfono y WhatsApp.</strong> <a href="tel:+573103997890">310 399 7890</a>
+                · <a href="https://wa.me/573103997890" target="_blank" rel="noopener">escribir por WhatsApp</a></span>
+            </li>
+            <li>
+              <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              <span><strong>Correo.</strong> <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></span>
+            </li>
+            <li>
+              <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span><strong>Líneas de emergencia.</strong> <a href="tel:119">119</a> · <a href="tel:123">123</a>, 24 horas.</span>
+            </li>
+            <li>
+              <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span><strong>Atención en la estación.</strong> Escríbenos por WhatsApp para coordinar tu visita o
+                trámite. Las líneas de emergencia operan 24/7.</span>
+            </li>
+            <li>
+              <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/></svg>
+              <span><strong>NIT.</strong> 822006554-8 — Cuerpo de Bomberos Voluntarios Restrepo Meta.</span>
+            </li>
+          </ul>
+
+          <h3>Síguenos en redes</h3>
+          <div class="contact__social">
+            <a class="social-link" href="https://www.facebook.com/bomberos.restrepometa" aria-label="Facebook de Bomberos Restrepo" rel="noopener" target="_blank">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a class="social-link" href="https://www.instagram.com/bomberosrestrepometa" aria-label="Instagram de Bomberos Restrepo" rel="noopener" target="_blank">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna: formulario -->
+        <div class="split__body reveal" data-reveal-delay="80">
+          <p class="kicker">Escríbenos</p>
+          <h2>Envíanos un mensaje</h2>
+
+          <form class="form" id="form-contacto"
+            data-whatsapp="573103997890"
+            data-asunto="Mensaje de contacto"
+            data-success="ok-contacto">
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="contacto-nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="contacto-nombre" name="nombre" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="contacto-correo">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="contacto-correo" name="correo" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="contacto-telefono">Teléfono</label>
+                <input type="tel" id="contacto-telefono" name="telefono" autocomplete="tel" inputmode="tel" />
+              </div>
+              <div class="field">
+                <label for="contacto-asunto">Asunto</label>
+                <select id="contacto-asunto" name="asunto">
+                  <option value="">Selecciona un asunto</option>
+                  <option value="Información">Información</option>
+                  <option value="Certificado o compra de equipos">Certificado o compra de equipos</option>
+                  <option value="Voluntariado">Voluntariado</option>
+                  <option value="Donaciones">Donaciones</option>
+                  <option value="Prevención">Prevención</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contacto-mensaje">Mensaje <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="contacto-mensaje" name="mensaje" rows="5" required></textarea>
+            </div>
+
+            <div class="field field--check">
+              <input type="checkbox" id="contacto-consent" name="consentimiento" required />
+              <label for="contacto-consent">Autorizo el tratamiento de mis datos personales conforme a la
+                <a href="/politica-de-datos.html">política de tratamiento de datos</a>. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+
+            <button type="submit" class="btn btn--primary">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+              Enviar mensaje
+            </button>
+
+            <p class="form__note">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              Al enviar se abrirá WhatsApp con tu mensaje listo para completar el envío a la estación.
+            </p>
+          </form>
+
+          <div class="form-success" id="ok-contacto" role="status">
+            <div class="info-card">
+              <h3 style="display:flex; gap:var(--space-2); align-items:center;">
+                <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                ¡Gracias por escribirnos!
+              </h3>
+              <p>Recibimos tu interés en contactarnos. Te responderemos lo antes posible.
+                Recuerda: si se trata de una emergencia, llama de inmediato al
+                <a href="tel:119"><strong>119</strong></a> o al <a href="tel:123"><strong>123</strong></a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== MAPA / UBICACIÓN =================== -->
+    <section class="section">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="kicker">Ubicación</p>
+          <h2>Encuentra la estación</h2>
+        </header>
+
+        <div class="contact__map reveal" data-reveal-delay="80">
+          <iframe
+            title="Mapa — Cuerpo de Bomberos Voluntarios de Restrepo, Meta"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7957.629815788822!2d-73.57105181045802!3d4.256225482157726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3fd380e5f66e4f%3A0xefad17445aad64b8!2sCuerpo%20De%20Bomberos%20Voluntarios%20De%20Restrepo!5e0!3m2!1sen!2sco!4v1782794023115!5m2!1sen!2sco"
+            style="width:100%;height:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <p class="contact__map-note">Cuerpo de Bomberos Voluntarios de Restrepo, Meta.</p>
+        </div>
+      </div>
+    </section>
+{% endblock %}

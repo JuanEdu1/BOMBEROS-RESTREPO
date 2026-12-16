@@ -1,0 +1,266 @@
+{% extends "sitio/base.html" %}
+{% block contenido %}
+    <!-- =================== PAGE HERO =================== -->
+    <section class="page-hero" aria-labelledby="voluntariado-title">
+      <div class="page-hero__chevrons" aria-hidden="true"></div>
+
+      <div class="container page-hero__inner">
+        <p class="kicker kicker--light">Súmate al equipo · Voluntariado</p>
+        <h1 id="voluntariado-title">Conviértete en bombero voluntario de Restrepo</h1>
+        <p class="page-hero__lede">No necesitas experiencia previa, sino vocación de servicio. Te formamos para
+          responder a las emergencias y proteger la vida y los bienes de la comunidad del municipio.</p>
+        <div class="hero__actions">
+          <a class="btn btn--on-red btn--lg" href="#formulario">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg>
+          Quiero postularme</a>
+          <a class="btn btn--ghost-light btn--lg" href="#proceso">
+            Ver el proceso
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== BREADCRUMBS =================== -->
+    <nav class="container breadcrumbs" aria-label="Ruta">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li aria-current="page">Voluntariado</li>
+      </ol>
+    </nav>
+
+    <!-- =================== POR QUÉ SER VOLUNTARIO =================== -->
+    <section class="section" aria-labelledby="porque-title">
+      <div class="container split">
+        <div class="split__media reveal">
+          <div class="framed">
+            <img
+              src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/23-anos-de-bomberos"
+              srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/23-anos-de-bomberos 640w,
+                      https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/23-anos-de-bomberos 960w"
+              sizes="(min-width: 768px) 45vw, 90vw"
+              alt="Cuerpo de bomberos voluntarios de Restrepo celebrando 23 años de servicio a la comunidad."
+              width="800" height="600" loading="lazy" decoding="async" />
+            <span class="framed__badge">
+              <strong>+<span data-years-since="2003">23</span></strong> años
+              <small>sirviendo a Restrepo</small>
+            </span>
+          </div>
+        </div>
+
+        <div class="split__body reveal" data-reveal-delay="80">
+          <p class="kicker">Por qué ser voluntario</p>
+          <h2 id="porque-title">Una vocación que salva vidas</h2>
+          <p>Ser bombero voluntario es prepararse, comprometerse y estar siempre listo para proteger a la
+            comunidad. Te integras a un equipo que vive su lema: <strong>«vivimos para servir a los demás»</strong>.</p>
+
+          <ul class="feature-list">
+            <li>
+              <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Formación gratuita y continua.</strong> Te capacitamos en atención de emergencias, prevención y rescate.</span>
+            </li>
+            <li>
+              <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Pertenencia a un equipo.</strong> Trabajo en equipo, disciplina y compañerismo al servicio del municipio.</span>
+            </li>
+            <li>
+              <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Impacto real en tu comunidad.</strong> Tu tiempo y tu compromiso fortalecen la capacidad de respuesta ante el riesgo.</span>
+            </li>
+          </ul>
+
+          <a class="btn btn--primary" href="#formulario">Quiero postularme
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== REQUISITOS =================== -->
+    <section class="section section--surface" aria-labelledby="requisitos-title">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="kicker">Requisitos</p>
+          <h2 id="requisitos-title">¿Qué necesitas para postularte?</h2>
+          <p class="section-heading__sub">Buscamos personas comprometidas, con disposición para formarse y servir.
+           </p>
+        </header>
+
+        <ul class="checklist checklist--2 reveal" data-reveal-delay="40">
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Ser mayor de edad.</strong></span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Documento de identidad vigente.</strong></span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Buen estado de salud físico y mental.</strong></span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Disponibilidad</strong> para capacitación y turnos.</span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Sin antecedentes</strong> judiciales ni disciplinarios.</span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Residir en Restrepo</strong> o municipios cercanos.</span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Compromiso con los valores</strong> bomberiles de servicio y disciplina.</span>
+          </li>
+          <li>
+            <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Disposición para el curso básico bomberil.</strong></span>
+          </li>
+        </ul>
+
+        <div class="info-card reveal" data-reveal-delay="80" style="margin-top: var(--space-6)">
+          <h3>¿Aún tienes dudas?</h3>
+          <p>Escríbenos por WhatsApp al <a href="https://wa.me/573103997890" target="_blank" rel="noopener">310 399 7890</a> y con gusto te orientamos
+            sobre el proceso. Recuerda: las líneas de emergencia <strong>119</strong> y <strong>123</strong> son
+            exclusivas para reportar emergencias.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== PROCESO =================== -->
+    <section class="section" id="proceso" aria-labelledby="proceso-title">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="kicker">Cómo unirte</p>
+          <h2 id="proceso-title">El proceso, paso a paso</h2>
+          <p class="section-heading__sub">Cuatro etapas para integrarte al cuerpo de bomberos voluntarios.
+           </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step-card reveal">
+            <span class="step-card__num" aria-hidden="true">1</span>
+            <h3>Postulación</h3>
+            <p>Completas el formulario de inscripción con tus datos y tu motivación para servir.</p>
+          </li>
+          <li class="step-card reveal" data-reveal-delay="40">
+            <span class="step-card__num" aria-hidden="true">2</span>
+            <h3>Entrevista</h3>
+            <p>Conversamos contigo para conocerte y resolver tus dudas sobre el voluntariado.</p>
+          </li>
+          <li class="step-card reveal" data-reveal-delay="80">
+            <span class="step-card__num" aria-hidden="true">3</span>
+            <h3>Valoración</h3>
+            <p>Verificamos requisitos y realizamos una valoración general antes de tu ingreso.</p>
+          </li>
+          <li class="step-card reveal" data-reveal-delay="120">
+            <span class="step-card__num" aria-hidden="true">4</span>
+            <h3>Formación</h3>
+            <p>Inicias el curso básico bomberil y te integras al equipo bajo acompañamiento.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =================== FORMULARIO =================== -->
+    <section class="section section--surface" id="formulario" aria-labelledby="form-title">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="kicker">Inscripción</p>
+          <h2 id="form-title">Formulario de voluntariado</h2>
+          <p class="section-heading__sub">Diligencia tus datos y nos pondremos en contacto contigo para continuar el proceso.</p>
+        </header>
+
+        <form class="form reveal" data-reveal-delay="40"
+          data-whatsapp="573103997890"
+          data-asunto="Inscripción de voluntario"
+          data-success="ok-voluntario">
+
+          <div class="field">
+            <label for="vol-nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="vol-nombre" name="nombre" autocomplete="name" required />
+          </div>
+
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="vol-documento">Documento de identidad <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="vol-documento" name="documento" inputmode="numeric" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="vol-nacimiento">Fecha de nacimiento <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="vol-nacimiento" name="fecha_nacimiento" autocomplete="bday" required />
+            </div>
+          </div>
+
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="vol-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="vol-telefono" name="telefono" inputmode="tel" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="vol-correo">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="vol-correo" name="correo" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="form__row form__row--2">
+            <div class="field">
+              <label for="vol-direccion">Dirección o barrio</label>
+              <input type="text" id="vol-direccion" name="direccion" autocomplete="street-address" />
+            </div>
+            <div class="field">
+              <label for="vol-ocupacion">Ocupación</label>
+              <input type="text" id="vol-ocupacion" name="ocupacion" autocomplete="organization-title" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="vol-disponibilidad">Disponibilidad</label>
+            <select id="vol-disponibilidad" name="disponibilidad">
+              <option value="">Selecciona una opción</option>
+              <option value="Fines de semana">Fines de semana</option>
+              <option value="Entre semana">Entre semana</option>
+              <option value="Tiempo completo">Tiempo completo</option>
+              <option value="Por definir">Por definir</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="vol-motivacion">¿Por qué quieres ser voluntario? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="vol-motivacion" name="motivacion" rows="4" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="vol-experiencia">Experiencia previa</label>
+            <textarea id="vol-experiencia" name="experiencia" rows="3"></textarea>
+            <span class="field__help">Opcional: cursos, primeros auxilios, rescate, atención de emergencias, etc.</span>
+          </div>
+
+          <div class="field field--check">
+            <input type="checkbox" id="vol-consentimiento" name="consentimiento" required />
+            <label for="vol-consentimiento">Autorizo el tratamiento de mis datos personales conforme a la
+              <a href="/politica-de-datos.html">política de tratamiento de datos</a>. <span class="req" aria-hidden="true">*</span></label>
+          </div>
+
+          <button type="submit" class="btn btn--primary">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg>
+          Enviar postulación</button>
+
+          <p class="form__note">
+            <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            Al enviar se abrirá WhatsApp con tu información para completar el envío a la estación.
+          </p>
+        </form>
+
+        <div class="form-success info-card" id="ok-voluntario" role="status">
+          <h3>¡Gracias por querer servir a Restrepo!</h3>
+          <p>Hemos recibido tu interés en ser voluntario. Nos pondremos en contacto contigo para continuar con el
+            proceso de postulación. <strong>Recuerda:</strong> si necesitas reportar una emergencia, llama de
+            inmediato al <a href="tel:119">119</a> (Bomberos) o al <a href="tel:123">123</a> (línea única).</p>
+        </div>
+      </div>
+    </section>
+{% endblock %}

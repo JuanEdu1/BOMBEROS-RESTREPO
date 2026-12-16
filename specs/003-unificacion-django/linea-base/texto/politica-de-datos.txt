@@ -1,0 +1,342 @@
+=== ESTADO HTTP
+200
+
+=== META
+html lang=es-CO
+title=Política de tratamiento de datos — Bomberos Voluntarios de Restrepo (Meta)
+viewport=width=device-width, initial-scale=1
+theme-color=#E71118
+robots=noindex
+description=Política de tratamiento de datos personales (Ley 1581 de 2012) del Cuerpo de Bomberos Voluntarios de Restrepo.
+og:type=website
+og:url=https://bomberosrestrepo.org/politica-de-datos.html
+og:locale=es_CO
+og:site_name=Bomberos Voluntarios de Restrepo
+og:title=Política de tratamiento de datos — Bomberos Voluntarios de Restrepo
+og:description=Política de tratamiento de datos personales (Ley 1581 de 2012) del Cuerpo de Bomberos Voluntarios de Restrepo.
+og:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal
+og:image:width=1200
+og:image:height=630
+og:image:alt=Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas.
+twitter:card=summary_large_image
+twitter:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal
+twitter:image:alt=Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas.
+link canonical https://bomberosrestrepo.org/politica-de-datos.html
+link icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link apple-touch-icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_180,h_180,c_fit,b_white/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link preconnect https://res.cloudinary.com
+link preconnect https://fonts.googleapis.com
+link preconnect https://fonts.gstatic.com
+link preload https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap as=style
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet (propio)
+
+=== TEXTO VISIBLE
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+RESTREPO · META
+Menú
+PRIVACIDAD · LEY 1581 DE 2012
+Política de tratamiento de datos personales
+Así protegemos y usamos los datos que nos compartes a través de este sitio, conforme a la normativa colombiana de protección de datos personales.
+Inicio
+Política de tratamiento de datos
+Texto modelo
+Esta política es un documento de referencia preparado para el sitio web del Cuerpo de Bomberos Voluntarios de Restrepo. (Pendiente de revisión legal con la entidad.) Se ajustará a sus procesos internos antes de su publicación definitiva.
+El Cuerpo de Bomberos Voluntarios de Restrepo (Meta) valora y respeta la privacidad de las personas que se comunican con la entidad. En cumplimiento de la Ley Estatutaria 1581 de 2012 y sus normas reglamentarias, esta política describe cómo se recolectan, usan, conservan y protegen los datos personales que nos compartes a través de este sitio web.
+1. Responsable del tratamiento
+El responsable del tratamiento de los datos personales es:
+Entidad: Cuerpo de Bomberos Voluntarios Restrepo Meta. Entidad sin ánimo de lucro conformada por voluntarios.
+NIT: 822006554-8.
+Dirección: Calle 10 #2A, barrio La Plazuela, Restrepo, Meta, Colombia.
+Teléfono: 310 399 7890.
+Correo de contacto: bomberosrestrepo@hotmail.es
+2. Finalidad del tratamiento
+Los datos personales que nos suministras se utilizan únicamente para los siguientes fines:
+Gestionar y dar respuesta a las solicitudes de información y mensajes de contacto enviados a través del sitio.
+Tramitar las inscripciones y postulaciones de voluntariado, así como coordinar el proceso de vinculación.
+Atender peticiones, quejas, reclamos o sugerencias relacionadas con la labor de la entidad.
+Permitir la consulta y descarga en línea de los certificados de cursos y capacitaciones expedidos por la entidad, con tu número de documento y con tu autorización. Registramos cada consulta (documento consultado, conexión de origen y fecha) para prevenir abusos, y ese registro se borra a los 90 días.
+Atender las solicitudes de certificados de cursos que no aparecen en la consulta: con tu documento, nombre, curso, fecha aproximada y número de WhatsApp buscamos el registro del curso, cargamos el certificado y te escribimos por WhatsApp. Guardamos también la conexión de origen para prevenir abusos. Las solicitudes ya atendidas se borran a los 180 días.
+No utilizamos tus datos para envío de publicidad ni con fines comerciales o de mercadeo. Tampoco los vendemos ni los cedemos a terceros con fines distintos a los aquí descritos.
+3. Derechos del titular
+Como titular de tus datos personales, la ley te garantiza, entre otros, los siguientes derechos:
+Conocer los datos personales que tenemos sobre ti y el uso que se les ha dado.
+Actualizar y rectificar los datos que resulten inexactos, incompletos o desactualizados.
+Solicitar la supresión de tus datos cuando proceda conforme a la ley.
+Revocar la autorización otorgada para el tratamiento de tus datos.
+Presentar consultas y reclamos, y acudir ante la autoridad competente cuando consideres vulnerados tus derechos.
+4. Cómo ejercer tus derechos
+Para conocer, actualizar, rectificar o suprimir tus datos, o revocar la autorización, puedes comunicarte con la entidad a través de los siguientes canales:
+Llamando o escribiendo al teléfono 310 399 7890.
+Acercándote a la estación en Calle 10 #2A, barrio La Plazuela, Restrepo, Meta.
+Al correo bomberosrestrepo@hotmail.es.
+Atenderemos tu solicitud en los plazos establecidos por la normativa vigente.
+5. Conservación de los datos
+Los datos personales se conservarán durante el tiempo necesario para cumplir la finalidad para la que fueron recolectados y para atender las obligaciones legales aplicables. Una vez cumplida dicha finalidad, y salvo deber legal de conservación, los datos serán suprimidos o anonimizados.
+6. Seguridad de la información
+Adoptamos medidas razonables para proteger los datos personales frente a accesos no autorizados, pérdida, alteración o uso indebido, en la medida de las capacidades de la entidad. El acceso a la información recibida queda restringido al personal que gestiona las solicitudes.
+7. Vigencia y cambios
+Esta política puede ser actualizada para reflejar cambios normativos o en los procesos de la entidad. La versión vigente será la publicada en este sitio web.
+Última actualización: agosto de 2026.
+Bomberos Voluntarios
+RESTREPO · META
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+NAVEGACIÓN
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+CONTACTO
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias: 119 · 123
+Política de datos
+SÍGUENOS
+Ser voluntario
+© 2026 Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== TEXTOS (todos los nodos, también ocultos)
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+Restrepo · Meta
+Menú
+Inicio
+Quiénes somos
+Servicios
+Certificados
+Prevención
+Comunidad
+Contacto
+Ser voluntario
+Accesos
+Descargar certificados
+Panel administrativo
+Emergencias 24/7
+119
+Bomberos
+123
+Línea única de emergencias
+Privacidad · Ley 1581 de 2012
+Política de tratamiento de datos personales
+Así protegemos y usamos los datos que nos compartes a través de este sitio, conforme a la normativa colombiana de protección de datos personales.
+Inicio
+Política de tratamiento de datos
+Texto modelo
+Esta política es un documento de referencia preparado para el sitio web del Cuerpo de Bomberos Voluntarios de Restrepo.
+(Pendiente de revisión legal con la entidad.)
+Se ajustará a sus procesos internos antes de su publicación definitiva.
+El Cuerpo de Bomberos Voluntarios de Restrepo (Meta) valora y respeta la privacidad de las personas que se comunican con la entidad. En cumplimiento de la
+Ley Estatutaria 1581 de 2012
+y sus normas reglamentarias, esta política describe cómo se recolectan, usan, conservan y protegen los datos personales que nos compartes a través de este sitio web.
+1. Responsable del tratamiento
+El responsable del tratamiento de los datos personales es:
+Entidad:
+Cuerpo de Bomberos Voluntarios Restrepo Meta. Entidad sin ánimo de lucro conformada por voluntarios.
+NIT:
+822006554-8.
+Dirección:
+Calle 10 #2A, barrio La Plazuela, Restrepo, Meta, Colombia.
+Teléfono:
+310 399 7890
+.
+Correo de contacto:
+bomberosrestrepo@hotmail.es
+2. Finalidad del tratamiento
+Los datos personales que nos suministras se utilizan únicamente para los siguientes fines:
+Gestionar y dar respuesta a las
+solicitudes de información y mensajes de contacto
+enviados a través del sitio.
+Tramitar las
+inscripciones y postulaciones de voluntariado
+, así como coordinar el proceso de vinculación.
+Atender peticiones, quejas, reclamos o sugerencias relacionadas con la labor de la entidad.
+Permitir la
+consulta y descarga en línea de los certificados
+de cursos y capacitaciones expedidos por la entidad, con tu número de documento y con tu autorización. Registramos cada consulta (documento consultado, conexión de origen y fecha) para prevenir abusos, y ese registro se borra a los 90 días.
+Atender las
+solicitudes de certificados
+de cursos que no aparecen en la consulta: con tu documento, nombre, curso, fecha aproximada y número de WhatsApp buscamos el registro del curso, cargamos el certificado y te escribimos por WhatsApp. Guardamos también la conexión de origen para prevenir abusos. Las solicitudes ya atendidas se borran a los 180 días.
+No utilizamos tus datos para envío de publicidad ni con fines comerciales o de mercadeo. Tampoco los vendemos ni los cedemos a terceros con fines distintos a los aquí descritos.
+3. Derechos del titular
+Como titular de tus datos personales, la ley te garantiza, entre otros, los siguientes derechos:
+Conocer
+los datos personales que tenemos sobre ti y el uso que se les ha dado.
+Actualizar y rectificar
+los datos que resulten inexactos, incompletos o desactualizados.
+Solicitar la supresión
+de tus datos cuando proceda conforme a la ley.
+Revocar la autorización
+otorgada para el tratamiento de tus datos.
+Presentar consultas y reclamos, y acudir ante la autoridad competente cuando consideres vulnerados tus derechos.
+4. Cómo ejercer tus derechos
+Para conocer, actualizar, rectificar o suprimir tus datos, o revocar la autorización, puedes comunicarte con la entidad a través de los siguientes canales:
+Llamando o escribiendo al teléfono
+310 399 7890
+.
+Acercándote a la estación en Calle 10 #2A, barrio La Plazuela, Restrepo, Meta.
+Al correo
+bomberosrestrepo@hotmail.es
+.
+Atenderemos tu solicitud en los plazos establecidos por la normativa vigente.
+5. Conservación de los datos
+Los datos personales se conservarán durante el tiempo necesario para cumplir la finalidad para la que fueron recolectados y para atender las obligaciones legales aplicables. Una vez cumplida dicha finalidad, y salvo deber legal de conservación, los datos serán suprimidos o anonimizados.
+6. Seguridad de la información
+Adoptamos medidas razonables para proteger los datos personales frente a accesos no autorizados, pérdida, alteración o uso indebido, en la medida de las capacidades de la entidad. El acceso a la información recibida queda restringido al personal que gestiona las solicitudes.
+7. Vigencia y cambios
+Esta política puede ser actualizada para reflejar cambios normativos o en los procesos de la entidad. La versión vigente será la publicada en este sitio web.
+Última actualización:
+agosto de 2026.
+Bomberos Voluntarios
+Restrepo · Meta
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+Navegación
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+Contacto
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias:
+119
+·
+123
+Política de datos
+Síguenos
+Ser voluntario
+©
+2026
+Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== IDS
+div#topbar
+header#site-header
+button#navToggle
+div#navMenu
+button#navClose
+div#navScrim
+main#main
+span#year
+
+=== ENLACES
+#main
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+tel:+573103997890  [aria-label=Llamar a la estación, 310 399 7890]
+index.html  [aria-label=Inicio — Bomberos Voluntarios de Restrepo]
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+contacto.html
+voluntariado.html
+https://portal-certificados-production.up.railway.app/
+https://portal-certificados-production.up.railway.app/gestion/  [rel=nofollow]
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+index.html
+tel:+573103997890
+mailto:bomberosrestrepo@hotmail.es
+tel:+573103997890
+mailto:bomberosrestrepo@hotmail.es
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+voluntariado.html
+donaciones.html
+tel:+573103997890
+mailto:bomberosrestrepo@hotmail.es
+tel:119
+tel:123
+politica-de-datos.html
+https://www.facebook.com/bomberos.restrepometa  [target=_blank rel=noopener aria-label=Facebook]
+https://www.instagram.com/bomberosrestrepometa  [target=_blank rel=noopener aria-label=Instagram]
+voluntariado.html
+
+=== IMÁGENES Y MEDIOS
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=56 | height=56
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=60 | height=60 | loading=lazy
+
+=== FORMULARIOS
+
+
+=== JSON-LD
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "NGO",
+  "FireStation",
+  "LocalBusiness"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressCountry": "CO",
+  "addressLocality": "Restrepo",
+  "addressRegion": "Meta",
+  "streetAddress": "Calle 10 #2A, barrio La Plazuela"
+ },
+ "alternateName": "Bomberos Restrepo Meta",
+ "areaServed": "Restrepo, Meta, Colombia",
+ "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde 2003. Atención de emergencias, prevención y acompañamiento comunitario.",
+ "email": "bomberosrestrepo@hotmail.es",
+ "foundingDate": "2003",
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 4.256225,
+  "longitude": -73.571052
+ },
+ "hasMap": "https://www.google.com/maps?q=4.256225,-73.571052",
+ "image": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/foto-grupal",
+ "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
+ "logo": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_512/v1/bomberos-restrepo/logo-bomberos",
+ "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+ "sameAs": [
+  "https://www.facebook.com/bomberos.restrepometa",
+  "https://www.instagram.com/bomberosrestrepometa"
+ ],
+ "slogan": "Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás",
+ "taxID": "822006554-8",
+ "telephone": "+573103997890",
+ "url": "https://bomberosrestrepo.org/"
+}

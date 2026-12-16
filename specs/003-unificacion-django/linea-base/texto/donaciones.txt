@@ -1,0 +1,381 @@
+=== ESTADO HTTP
+200
+
+=== META
+html lang=es-CO
+title=Donaciones — Bomberos Voluntarios de Restrepo (Meta)
+viewport=width=device-width, initial-scale=1
+theme-color=#E71118
+robots=noindex, follow
+description=Apoya a los Bomberos Voluntarios de Restrepo con recursos, equipos o tu tiempo como voluntario.
+og:type=website
+og:url=https://bomberosrestrepo.org/donaciones.html
+og:locale=es_CO
+og:site_name=Bomberos Voluntarios de Restrepo
+og:title=Donaciones — Bomberos Voluntarios de Restrepo
+og:description=Apoya a los Bomberos Voluntarios de Restrepo con recursos, equipos o tu tiempo como voluntario.
+og:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal
+og:image:width=1200
+og:image:height=630
+og:image:alt=Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas.
+twitter:card=summary_large_image
+twitter:image=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal
+twitter:image:alt=Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas.
+link canonical https://bomberosrestrepo.org/donaciones.html
+link icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link apple-touch-icon https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_180,h_180,c_fit,b_white/v1/bomberos-restrepo/loogo-bomberos-sin-fondo
+link preconnect https://res.cloudinary.com
+link preconnect https://fonts.googleapis.com
+link preconnect https://fonts.gstatic.com
+link preload https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap as=style
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap
+link stylesheet (propio)
+
+=== TEXTO VISIBLE
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+RESTREPO · META
+Menú
+DONACIONES · APOYA A TUS BOMBEROS
+Apoya a tus bomberos
+El Cuerpo de Bomberos Voluntarios de Restrepo es una entidad sin ánimo de lucro sostenida por voluntarios. Tu aporte fortalece nuestra capacidad de respuesta ante las emergencias del municipio.
+Inicio
+Donaciones
++23
+años
+al servicio de Restrepo
+POR QUÉ IMPORTA
+Tu apoyo mantiene el servicio en marcha
+Somos una entidad sin ánimo de lucro, conformada por voluntarios que se forman y se hacen presentes en cada emergencia. Atender incendios, rescates y urgencias exige equipos, herramientas y máquinas que requieren mantenimiento y reposición constantes.
+Cada aporte —por pequeño que sea— ayuda a que el cuerpo de bomberos siga preparado para proteger la vida y los bienes de la comunidad de Restrepo las 24 horas, los 7 días de la semana.
+Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás.
+— Lema del cuerpo de bomberos
+EN QUÉ SE INVIERTE
+A dónde va tu aporte
+Destinamos los recursos a lo que sostiene la operación y la seguridad del equipo.
+Equipos de protección. Trajes, cascos, guantes y elementos de seguridad para los voluntarios.
+Herramientas de rescate. Equipos para incendios, atención prehospitalaria y rescate vehicular.
+Formación y capacitación. Cursos y certificación permanente para responder con criterio.
+Mantenimiento de máquinas. Cuidado, reparación y operación de los vehículos de emergencia.
+Dotación e insumos. Uniformes, botiquines y suministros para la operación diaria de la estación.
+Prevención comunitaria. Charlas, simulacros y materiales para colegios, empresas y comunidad.
+FORMAS DE APOYAR
+Hay muchas maneras de sumarte
+Elige la forma de apoyo que mejor se ajuste a ti. Cualquiera de ellas fortalece el servicio.
+Apoyo económico
+Un aporte único o recurrente que ayuda a cubrir equipos, formación y mantenimiento de las máquinas.
+Del monto que puedas: todo aporte suma al mismo servicio.
+Se destina a dotación, herramienta, combustible y capacitación.
+Puedes solicitar la constancia de tu aporte cuando la necesites.
+Donación en especie
+Herramientas, dotación, insumos médicos o elementos útiles para la operación de la estación.
+Herramienta, equipo de protección, insumos médicos o elementos de oficina.
+Escríbenos antes: te decimos qué hace falta en este momento.
+Se recibe en la estación, en el horario que acordemos.
+Coordinar una entrega
+Ser voluntario
+Tu tiempo y tu vocación de servicio también son un gran aporte. Fórmate y haz parte del equipo.
+No se necesita experiencia previa: la formación la damos nosotros.
+Se combina con el trabajo o el estudio mediante turnos.
+Es una labor voluntaria y sin remuneración.
+Toca la imagen para verla completa.
+Quiero ser voluntario
+¿Prefieres aportar tu tiempo y vocación de servicio?
+Quiero ser voluntario
+CÓMO DONAR
+Canales para hacer tu aporte
+Coordinamos contigo cada donación —económica o en especie— para que llegue de forma segura y quede debidamente registrada.
+Escríbenos y coordinamos tu aporte
+Cuéntanos qué te gustaría donar y te indicamos el canal y el momento para hacerlo. También puedes acercarte directamente a la estación.
+WhatsApp. 310 399 7890
+Correo. bomberosrestrepo@hotmail.es
+En la estación. Calle 10 #2A, barrio La Plazuela, Restrepo (Meta).
+ENTIDAD
+Cuerpo de Bomberos Voluntarios Restrepo Meta
+NIT
+822006554-8
+Otra forma de apoyarnos: adquiere tus extintores, botiquines y señalización, o tramita el certificado de seguridad humana con nosotros. Esos recursos también sostienen el servicio de emergencias.
+APOYA A TUS BOMBEROS
+Hablemos sobre cómo apoyar
+Cuéntanos cómo te gustaría aportar —en recursos, en especie o como voluntario— y te acompañamos en el proceso.
+Quiero apoyar
+o llámanos al 310 399 7890
+Bomberos Voluntarios
+RESTREPO · META
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+NAVEGACIÓN
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+CONTACTO
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias: 119 · 123
+Política de datos
+SÍGUENOS
+Ser voluntario
+© 2026 Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== TEXTOS (todos los nodos, también ocultos)
+Saltar al contenido principal
+Líneas de emergencia 24/7:
+119
+Bomberos
+·
+123
+Emergencias
+·
+Estación
+310 399 7890
+Bomberos Voluntarios
+Restrepo · Meta
+Menú
+Inicio
+Quiénes somos
+Servicios
+Certificados
+Prevención
+Comunidad
+Contacto
+Ser voluntario
+Accesos
+Descargar certificados
+Panel administrativo
+Emergencias 24/7
+119
+Bomberos
+123
+Línea única de emergencias
+Donaciones · Apoya a tus bomberos
+Apoya a tus bomberos
+El Cuerpo de Bomberos Voluntarios de Restrepo es una entidad sin ánimo de lucro sostenida por voluntarios. Tu aporte fortalece nuestra capacidad de respuesta ante las emergencias del municipio.
+Inicio
+Donaciones
++
+23
+años
+al servicio de Restrepo
+Por qué importa
+Tu apoyo mantiene el servicio en marcha
+Somos una entidad
+sin ánimo de lucro
+, conformada por
+voluntarios
+que se forman y se hacen presentes en cada emergencia. Atender incendios, rescates y urgencias exige equipos, herramientas y máquinas que requieren mantenimiento y reposición constantes.
+Cada aporte —por pequeño que sea— ayuda a que el cuerpo de bomberos siga preparado para proteger la vida y los bienes de la comunidad de Restrepo las 24 horas, los 7 días de la semana.
+Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás.
+— Lema del cuerpo de bomberos
+En qué se invierte
+A dónde va tu aporte
+Destinamos los recursos a lo que sostiene la operación y la seguridad del equipo.
+Equipos de protección.
+Trajes, cascos, guantes y elementos de seguridad para los voluntarios.
+Herramientas de rescate.
+Equipos para incendios, atención prehospitalaria y rescate vehicular.
+Formación y capacitación.
+Cursos y certificación permanente para responder con criterio.
+Mantenimiento de máquinas.
+Cuidado, reparación y operación de los vehículos de emergencia.
+Dotación e insumos.
+Uniformes, botiquines y suministros para la operación diaria de la estación.
+Prevención comunitaria.
+Charlas, simulacros y materiales para colegios, empresas y comunidad.
+Formas de apoyar
+Hay muchas maneras de sumarte
+Elige la forma de apoyo que mejor se ajuste a ti. Cualquiera de ellas fortalece el servicio.
+Apoyo económico
+Un aporte único o recurrente que ayuda a cubrir equipos, formación y mantenimiento de las máquinas.
+Del monto que puedas: todo aporte suma al mismo servicio.
+Se destina a dotación, herramienta, combustible y capacitación.
+Puedes solicitar la constancia de tu aporte cuando la necesites.
+Donación en especie
+Herramientas, dotación, insumos médicos o elementos útiles para la operación de la estación.
+Herramienta, equipo de protección, insumos médicos o elementos de oficina.
+Escríbenos antes: te decimos qué hace falta en este momento.
+Se recibe en la estación, en el horario que acordemos.
+Coordinar una entrega
+Ser voluntario
+Tu tiempo y tu vocación de servicio también son un gran aporte. Fórmate y haz parte del equipo.
+No se necesita experiencia previa: la formación la damos nosotros.
+Se combina con el trabajo o el estudio mediante turnos.
+Es una labor voluntaria y sin remuneración.
+Toca la imagen para verla completa.
+Quiero ser voluntario
+¿Prefieres aportar tu tiempo y vocación de servicio?
+Quiero ser voluntario
+Cómo donar
+Canales para hacer tu aporte
+Coordinamos contigo cada donación —económica o en especie— para que llegue de forma segura y quede debidamente registrada.
+Escríbenos y coordinamos tu aporte
+Cuéntanos qué te gustaría donar y te indicamos el canal y el momento para hacerlo. También puedes acercarte directamente a la estación.
+WhatsApp.
+310 399 7890
+Correo.
+bomberosrestrepo@hotmail.es
+En la estación.
+Calle 10 #2A, barrio La Plazuela, Restrepo (Meta).
+Entidad
+Cuerpo de Bomberos Voluntarios Restrepo Meta
+NIT
+822006554-8
+Otra forma de apoyarnos: adquiere tus extintores, botiquines y señalización, o tramita el
+certificado de seguridad humana
+con nosotros. Esos recursos también sostienen el servicio de emergencias.
+Apoya a tus bomberos
+Hablemos sobre cómo apoyar
+Cuéntanos cómo te gustaría aportar —en recursos, en especie o como voluntario— y te acompañamos en el proceso.
+Quiero apoyar
+o llámanos al
+310 399 7890
+Bomberos Voluntarios
+Restrepo · Meta
+«Vivimos para servir a los demás.»
+Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.
+Navegación
+Inicio
+Quiénes somos
+Servicios
+Certificados y ventas
+Prevención
+Comunidad
+Ser voluntario
+Donaciones
+Contacto
+Calle 10 #2A · Barrio La Plazuela
+Restrepo, Meta
+310 399 7890
+bomberosrestrepo@hotmail.es
+Emergencias:
+119
+·
+123
+Política de datos
+Síguenos
+Ser voluntario
+©
+2026
+Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8
+Entidad sin ánimo de lucro al servicio de la comunidad.
+
+=== IDS
+div#topbar
+header#site-header
+button#navToggle
+div#navMenu
+button#navClose
+div#navScrim
+main#main
+span#year
+
+=== ENLACES
+#main
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+tel:+573103997890  [aria-label=Llamar a la estación, 310 399 7890]
+index.html  [aria-label=Inicio — Bomberos Voluntarios de Restrepo]
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+contacto.html
+voluntariado.html
+https://portal-certificados-production.up.railway.app/
+https://portal-certificados-production.up.railway.app/gestion/  [rel=nofollow]
+tel:119  [aria-label=Llamar a Bomberos, línea de emergencia 119]
+tel:123  [aria-label=Llamar a la línea única de emergencias 123]
+index.html
+contacto.html
+https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/foto-grupal  [target=_blank rel=noopener]
+voluntariado.html
+voluntariado.html
+https://wa.me/573103997890?text=Hola%2C%20quiero%20hacer%20una%20donaci%C3%B3n%20a%20los%20bomberos.  [target=_blank rel=noopener]
+mailto:bomberosrestrepo@hotmail.es
+certificado-y-ventas.html
+contacto.html
+tel:+573103997890
+index.html
+quienes-somos.html
+servicios.html
+certificado-y-ventas.html
+prevencion.html
+comunidad.html
+voluntariado.html
+donaciones.html
+tel:+573103997890
+mailto:bomberosrestrepo@hotmail.es
+tel:119
+tel:123
+politica-de-datos.html
+https://www.facebook.com/bomberos.restrepometa  [target=_blank rel=noopener aria-label=Facebook]
+https://www.instagram.com/bomberosrestrepometa  [target=_blank rel=noopener aria-label=Instagram]
+voluntariado.html
+
+=== IMÁGENES Y MEDIOS
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=56 | height=56
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/23-anos-de-bomberos | srcset=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/23-anos-de-bomberos 640w, https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/23-anos-de-bomberos 960w | sizes=(min-width: 768px) 45vw, 90vw | alt=Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo. | width=800 | height=600 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal | alt=Personal del Cuerpo de Bomberos Voluntarios de Restrepo formado frente a la máquina de bomberos. | width=800 | height=533 | loading=lazy
+img src=https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_120,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo | alt= | width=60 | height=60 | loading=lazy
+
+=== FORMULARIOS
+
+
+=== JSON-LD
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "NGO",
+  "FireStation",
+  "LocalBusiness"
+ ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressCountry": "CO",
+  "addressLocality": "Restrepo",
+  "addressRegion": "Meta",
+  "streetAddress": "Calle 10 #2A, barrio La Plazuela"
+ },
+ "alternateName": "Bomberos Restrepo Meta",
+ "areaServed": "Restrepo, Meta, Colombia",
+ "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde 2003. Atención de emergencias, prevención y acompañamiento comunitario.",
+ "email": "bomberosrestrepo@hotmail.es",
+ "foundingDate": "2003",
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 4.256225,
+  "longitude": -73.571052
+ },
+ "hasMap": "https://www.google.com/maps?q=4.256225,-73.571052",
+ "image": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/foto-grupal",
+ "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
+ "logo": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_512/v1/bomberos-restrepo/logo-bomberos",
+ "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
+ "sameAs": [
+  "https://www.facebook.com/bomberos.restrepometa",
+  "https://www.instagram.com/bomberosrestrepometa"
+ ],
+ "slogan": "Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás",
+ "taxID": "822006554-8",
+ "telephone": "+573103997890",
+ "url": "https://bomberosrestrepo.org/"
+}

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **En espera.** T300 hecha a medias: PA-1, PA-2 y PA-3 decididas el 7 de diciembre de 2026. La construcción empieza **después de la demo**, cuando el usuario avise. |
+| **Estado** | **En construcción** desde el 16 de diciembre de 2026: el 15 de diciembre, con la demo ya hecha, el usuario pidió el panel para administrar la página y fijó el orden (primero la spec 004, luego esta). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `unificacion-django` |
 
@@ -25,18 +25,27 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
 
 ## Fase 0 · Decisiones y línea base
 
-- [ ] **T300 · P0** — El usuario aprueba la spec y responde PA-1 a PA-10 (o acepta las recomendadas).
+- [x] **T300 · P0** — El usuario aprueba la spec y responde PA-1 a PA-10 (o acepta las recomendadas).
   - Archivos: `spec.md` (estado y decisiones).
   - Verificación: decisiones anotadas en spec §7.
-- [ ] **T301 · P0** — Línea base de la web estática en `main` (53abc24):
+  - Resultado: PA-1, PA-2, PA-3 y PA-8 decididas el 7-dic; la orden de construir llegó el 15-dic. PA-4
+    a PA-7, PA-9 y PA-10 van con la respuesta recomendada (spec §7.2); PA-4 y PA-9 piden OK aparte.
+- [x] **T301 · P0** — Línea base de la web estática en `main` (53abc24):
   - `texto_visible.mjs` (nuevo): `innerText` normalizado, `id` y `href` de las 11 páginas;
   - arnés responsive de 88 combinaciones;
   - `perf.mjs` de Inicio.
   - Archivos: `scripts/auditoria/texto_visible.mjs`; salida en `specs/003-unificacion-django/linea-base/`.
   - Verificación: 11 archivos de texto y un resumen con las medidas de la spec 001.
-- [ ] **T302 · P0** — Fusionar en la rama el último `portal-certificados` (al 7-dic: `0015b57`, ya con el
+  - Resultado (16-dic, contra `main` 3cc5977, que ya trae el menú con accesos): 11 volcados en
+    `linea-base/texto/`. `texto_visible.mjs` apaga el JavaScript de la página (el año, los contadores y
+    el *reveal* no cambian el texto) y anota texto visible, todos los nodos de texto (también los
+    `.tile__detail` ocultos), `id`, enlaces (los del mismo sitio como ruta absoluta), imágenes,
+    metadatos, formularios y JSON-LD normalizado. Arnés y `perf.mjs`: ver `linea-base/README.md`.
+- [x] **T302 · P0** — Fusionar en la rama el último `portal-certificados` (al 7-dic: `0015b57`, ya con el
   freno en `/gestion/login/`) y el último `main` (al 7-dic: `3cc5977`, menú hamburguesa con accesos).
   - Verificación: `manage.py test` en verde, sin conflictos.
+  - Resultado (16-dic): fusionados `portal-certificados` 6640389 (con la spec 004 desplegada) y `main`
+    3cc5977, sin conflictos; `Ran 112 tests … OK`.
 
 ## Fase 1 · Paridad (contenido fijo en plantillas)
 
