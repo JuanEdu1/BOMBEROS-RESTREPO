@@ -1,0 +1,3 @@
+# Salidas de generar_certificados.py: se regeneran, no se versionan.
+*.pdf
+*.html

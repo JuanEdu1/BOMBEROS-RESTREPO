@@ -1,13 +1,13 @@
 """Gestión de certificados bomberiles en el panel administrativo."""
 
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from django.contrib import admin, messages
-from django.db.models import Count, Q
+from django.db.models import Case, Count, IntegerField, Q, Value, When
 from django.http import HttpResponseRedirect
 from django.urls import reverse
-from django.utils import formats
-from django.utils.html import format_html
+from django.utils import formats, timezone
+from django.utils.html import format_html, format_html_join
 
 # Mismo widget de archivo y misma etiqueta de estado que el certificado de
 # seguridad humana (ver el porqué en certificados/admin.py).
@@ -15,7 +15,14 @@ from certificados.admin import CAMPO_ARCHIVO, etiqueta_estado
 from cuentas.utils import normalizar_documento
 
 from .forms import CertificadoBomberilAdminForm
-from .models import CertificadoBomberil, ConsultaBomberil, DescargaBomberil, TipoCertificado
+from .models import (
+    CertificadoBomberil,
+    ConsultaBomberil,
+    DescargaBomberil,
+    SolicitudCertificado,
+    TipoCertificado,
+)
+from .utils import whatsapp_legible
 
 
 class BusquedaPorDocumentoMixin:
@@ -177,6 +184,32 @@ class CertificadoBomberilAdmin(BusquedaPorDocumentoMixin, admin.ModelAdmin):
             messages.SUCCESS,
         )
 
+    # -- Alta desde una solicitud (spec 004 DT-7) ------------------------------
+    def _solicitud(self, request):
+        """La solicitud abierta de `?solicitud=<id>`, si el usuario puede atenderla."""
+        pk = request.GET.get("solicitud", "")
+        if not pk.isdigit() or not request.user.has_perm("bomberil.change_solicitudcertificado"):
+            return None
+        return (
+            SolicitudCertificado.objects.filter(pk=pk, estado__in=SolicitudCertificado.ABIERTAS)
+            .select_related("curso")
+            .first()
+        )
+
+    def get_changeform_initial_data(self, request):
+        inicial = super().get_changeform_initial_data(request)
+        inicial.pop("solicitud", None)
+        solicitud = self._solicitud(request)
+        if solicitud is not None:
+            inicial.update(
+                tipo_documento=solicitud.tipo_documento,
+                documento=solicitud.documento,
+                nombre_titular=solicitud.nombre_completo,
+            )
+            if solicitud.curso_id and solicitud.curso.activo:
+                inicial["tipo"] = solicitud.curso_id
+        return inicial
+
     # -- Guardado ------------------------------------------------------------
     def save_model(self, request, obj, form, change):
         if not change and not obj.creado_por_id:
@@ -187,7 +220,22 @@ class CertificadoBomberilAdmin(BusquedaPorDocumentoMixin, admin.ModelAdmin):
         """«Guardar y añadir otro» deja listos el curso y la fecha del anterior.
 
         Así se carga un curso completo cambiando solo titular, documento y archivo.
+        Si el alta venía de una solicitud, la deja atendida y vuelve a ella para
+        avisar por WhatsApp.
         """
+        solicitud = self._solicitud(request)
+        if solicitud is not None:
+            solicitud.cerrar(SolicitudCertificado.Estado.ATENDIDA, request.user, certificado=obj)
+            self.message_user(
+                request,
+                f"La solicitud de {solicitud.nombre_completo} quedó atendida. "
+                "Avísele con el botón «Escribir por WhatsApp».",
+                messages.SUCCESS,
+            )
+            if "_addanother" not in request.POST and "_continue" not in request.POST:
+                return HttpResponseRedirect(
+                    reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk])
+                )
         respuesta = super().response_add(request, obj, post_url_continue)
         if "_addanother" in request.POST and isinstance(respuesta, HttpResponseRedirect):
             valores = urlencode(
@@ -229,3 +277,173 @@ class DescargaBomberilAdmin(BusquedaPorDocumentoMixin, SoloLecturaAdmin):
     @admin.display(description="Curso", ordering="certificado__tipo__nombre")
     def curso(self, obj):
         return obj.certificado.tipo
+
+
+# ---------------------------------------------------------------------------
+# Solicitudes del certificado (spec 004)
+# ---------------------------------------------------------------------------
+
+# Color de cada estado con las clases que ya usa el panel (punto + texto).
+_CLASE_ESTADO_SOLICITUD = {
+    SolicitudCertificado.Estado.PENDIENTE: "por_vencer",
+    SolicitudCertificado.Estado.EN_PROCESO: "sin_fecha",
+    SolicitudCertificado.Estado.ATENDIDA: "vigente",
+    SolicitudCertificado.Estado.NO_ENCONTRADA: "vencido",
+}
+
+
+def mensaje_whatsapp(solicitud, url_consulta):
+    """Mensaje listo para la persona según el estado de su solicitud (HU-6)."""
+    saludo = (
+        f"Hola, {solicitud.nombre_completo}. Le escribimos del Cuerpo de Bomberos "
+        "Voluntarios de Restrepo"
+    )
+    curso = solicitud.curso_texto
+    if solicitud.estado == SolicitudCertificado.Estado.ATENDIDA:
+        return (
+            f"{saludo}. Su certificado del curso «{curso}» ya está cargado. Puede "
+            f"descargarlo con su número de documento en {url_consulta}"
+        )
+    if solicitud.estado == SolicitudCertificado.Estado.NO_ENCONTRADA:
+        return (
+            f"{saludo} por su solicitud del certificado del curso «{curso}». No "
+            "encontramos el registro del curso con los datos que nos dio. ¿Nos puede "
+            "contar con más detalle cuándo y dónde lo hizo?"
+        )
+    return f"{saludo} por su solicitud del certificado del curso «{curso}»."
+
+
+@admin.register(SolicitudCertificado)
+class SolicitudCertificadoAdmin(BusquedaPorDocumentoMixin, admin.ModelAdmin):
+    list_display = ("nombre_completo", "documento", "curso_solicitado", "recibida", "estado_coloreado")
+    list_filter = ("estado", "curso")
+    search_fields = ("documento", "nombre_completo")
+    list_select_related = ("curso",)
+    actions = ("marcar_en_proceso",)
+    autocomplete_fields = ("certificado",)
+
+    readonly_fields = (
+        "nombre_completo",
+        "tipo_documento",
+        "documento",
+        "whatsapp_visible",
+        "curso_solicitado",
+        "fecha_curso",
+        "comentario",
+        "certificados_de_la_cedula",
+        "autorizacion_datos",
+        "creada_en",
+        "atendida_por",
+        "atendida_en",
+    )
+    fieldsets = (
+        ("Persona", {"fields": ("nombre_completo", "tipo_documento", "documento", "whatsapp_visible")}),
+        ("Curso", {"fields": ("curso_solicitado", "fecha_curso", "comentario")}),
+        ("Certificados ya cargados para este documento", {"fields": ("certificados_de_la_cedula",)}),
+        ("Atención", {"fields": ("estado", "certificado", "nota_interna", "atendida_por", "atendida_en")}),
+        ("Registro", {"fields": ("creada_en", "autorizacion_datos")}),
+    )
+
+    def has_add_permission(self, request):
+        # Las crea el público desde /consulta/solicitar/ (DT-10).
+        return False
+
+    # Abiertas primero y, dentro de cada grupo, las más recientes (CA-4.1). El
+    # listado del admin ordena con get_ordering (no con el order_by del
+    # queryset), y super().get_queryset() aplicaría ese orden antes de anotar.
+    def get_queryset(self, request):
+        return self.model._default_manager.get_queryset().annotate(
+            abierta_primero=Case(
+                When(estado__in=SolicitudCertificado.ABIERTAS, then=Value(0)),
+                default=Value(1),
+                output_field=IntegerField(),
+            )
+        )
+
+    def get_ordering(self, request):
+        return ("abierta_primero", "-creada_en")
+
+    # -- Columnas y campos de solo lectura -----------------------------------
+    @admin.display(description="Curso")
+    def curso_solicitado(self, obj):
+        return obj.curso_texto
+
+    @admin.display(description="Recibida", ordering="creada_en")
+    def recibida(self, obj):
+        return timezone.localtime(obj.creada_en).strftime("%d/%m/%Y %H:%M")
+
+    @admin.display(description="Estado", ordering="estado")
+    def estado_coloreado(self, obj):
+        return format_html(
+            '<span class="estado estado--{}"><b aria-hidden="true">●</b> {}</span>',
+            _CLASE_ESTADO_SOLICITUD.get(obj.estado, "sin_fecha"),
+            obj.get_estado_display(),
+        )
+
+    @admin.display(description="WhatsApp")
+    def whatsapp_visible(self, obj):
+        return whatsapp_legible(obj.whatsapp)
+
+    @admin.display(description="Certificados")
+    def certificados_de_la_cedula(self, obj):
+        certificados = (
+            CertificadoBomberil.objects.filter(documento=obj.documento)
+            .select_related("tipo")
+            .order_by("-fecha_expedicion")
+        )
+        if not certificados:
+            return "Ninguno todavía."
+        return format_html(
+            "<ul style=\"margin:0;padding-left:1.1rem\">{}</ul>",
+            format_html_join(
+                "",
+                '<li><a href="{}">{} · expedido el {}</a>{}</li>',
+                (
+                    (
+                        reverse("admin:bomberil_certificadobomberil_change", args=[c.pk]),
+                        c.tipo.nombre,
+                        c.fecha_expedicion.strftime("%d/%m/%Y"),
+                        "" if c.publicado else " (oculto)",
+                    )
+                    for c in certificados
+                ),
+            ),
+        )
+
+    # -- Botones de la ficha (HU-5 y HU-6) -----------------------------------
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        extra_context = extra_context or {}
+        solicitud = self.get_object(request, object_id)
+        if solicitud is not None:
+            url_consulta = request.build_absolute_uri(reverse("bomberil:consultar"))
+            extra_context["enlace_whatsapp"] = (
+                f"https://wa.me/{solicitud.whatsapp}?text="
+                f"{quote(mensaje_whatsapp(solicitud, url_consulta))}"
+            )
+            if solicitud.abierta and request.user.has_perm("bomberil.add_certificadobomberil"):
+                extra_context["enlace_cargar"] = (
+                    reverse("admin:bomberil_certificadobomberil_add") + f"?solicitud={solicitud.pk}"
+                )
+        return super().change_view(request, object_id, form_url, extra_context)
+
+    # -- Guardado ------------------------------------------------------------
+    def save_model(self, request, obj, form, change):
+        if change and "certificado" in form.changed_data and obj.certificado_id and obj.abierta:
+            # Enlazar un certificado es atenderla.
+            obj.estado = SolicitudCertificado.Estado.ATENDIDA
+        if change and ("estado" in form.changed_data or "certificado" in form.changed_data):
+            if obj.abierta:
+                obj.atendida_por = None
+                obj.atendida_en = None
+            else:
+                obj.atendida_por = request.user
+                obj.atendida_en = timezone.now()
+        super().save_model(request, obj, form, change)
+
+    # -- Acciones en lote ----------------------------------------------------
+    @admin.action(description="Marcar en proceso", permissions=["change"])
+    def marcar_en_proceso(self, request, queryset):
+        cantidad = queryset.filter(estado=SolicitudCertificado.Estado.PENDIENTE).update(
+            estado=SolicitudCertificado.Estado.EN_PROCESO
+        )
+        self.message_user(request, f"{cantidad} solicitud(es) en proceso.", messages.SUCCESS)

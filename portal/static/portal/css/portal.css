@@ -265,7 +265,9 @@ img { max-width: 100%; height: auto; }
   margin-bottom: var(--space-1);
 }
 .campo__obligatorio { color: var(--color-error); }
-.campo input {
+.campo input:not([type="checkbox"]),
+.campo select,
+.campo textarea {
   width: 100%;
   min-height: 46px;
   padding: var(--space-3);
@@ -276,8 +278,18 @@ img { max-width: 100%; height: auto; }
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
 }
-.campo input:hover { border-color: var(--color-text-muted); }
-.campo--error input { border-color: var(--color-error); }
+.campo input:hover,
+.campo select:hover,
+.campo textarea:hover { border-color: var(--color-text-muted); }
+.campo--error input,
+.campo--error select,
+.campo--error textarea { border-color: var(--color-error); }
+.campo textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+/* Casilla con su texto al lado: toda la etiqueta es zona táctil. */
+.campo--casilla { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); align-items: start; }
+.campo--casilla input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--color-primary); }
+.campo--casilla label { font-weight: 400; margin: 0; padding: 2px 0 var(--space-2); }
+.campo--casilla .campo__error { grid-column: 1 / -1; }
 .campo__ayuda {
   margin: var(--space-1) 0 0;
   font-size: .8125rem;

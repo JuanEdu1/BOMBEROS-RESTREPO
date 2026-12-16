@@ -430,7 +430,7 @@ dónde salen los certificados.
 | R-5 | Muchas personas tras una misma IP quedan bloqueadas. | Límite de 20 configurable por entorno; el aviso da los canales de contacto. |
 | R-6 | Publicar certificados sin autorización del titular. | PA-3 y la casilla obligatoria. |
 | R-7 | El enlace del sitio apunta a un subdominio que todavía no existe. | El mismo caso del enlace actual de `#descargar`, ya documentado como pendiente. |
-| R-8 | **El panel `/gestion/` no tiene freno contra intentos repetidos de contraseña** (riesgo R3 de `docs/09-pendientes-y-riesgos.md`; ya existía). Con la 002, quien entre al panel puede abrir todos los certificados de personas sin consultar, así que el impacto crece. | Fuera del alcance de la 002: es la tarea T5 de `docs/09`. Se recomienda resolverla antes de cargar datos reales, igual que los respaldos de `/data` (T4 de `docs/09`). Si el usuario lo pide, se puede sumar como tarea P1 de esta spec. |
+| R-8 | **El panel `/gestion/` no tiene freno contra intentos repetidos de contraseña** (riesgo R3 de `docs/09-pendientes-y-riesgos.md`; ya existía). Con la 002, quien entre al panel puede abrir todos los certificados de personas sin consultar, así que el impacto crece. | **Resuelto el 7 de diciembre de 2026** a pedido del usuario, como tarea T-15 (commit `64afdf8`): el login del panel usa el mismo contador `IntentoFallido` que el del portal. Siguen pendientes los respaldos de `/data` (T4 de `docs/09`). |
 
 ---
 

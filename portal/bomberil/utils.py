@@ -113,3 +113,41 @@ def leer_consulta(request):
 
 def limpiar_consulta(request):
     request.session.pop(CLAVE_SESION, None)
+
+
+# ---------------------------------------------------------------------------
+# WhatsApp de las solicitudes (spec 004)
+# ---------------------------------------------------------------------------
+
+_MENSAJE_WHATSAPP_INVALIDO = (
+    "Escriba su número de celular de 10 dígitos, por ejemplo 310 123 4567. "
+    "Si es de otro país, empiece por + y el código del país."
+)
+
+
+def normalizar_whatsapp(valor):
+    """Deja el número como lo pide wa.me: solo dígitos y con código de país.
+
+    Acepta un celular colombiano de 10 dígitos (con o sin 57 o +57 delante) o un
+    número internacional que empiece por «+». Lanza ValidationError si no sirve.
+    """
+    texto = str(valor or "").strip()
+    internacional = texto.startswith("+") or texto.startswith("00")
+    digitos = "".join(c for c in texto if c.isdigit())
+    if texto.startswith("00"):
+        digitos = digitos[2:]
+
+    if not internacional and len(digitos) == 10 and digitos.startswith("3"):
+        return "57" + digitos
+    if len(digitos) == 12 and digitos.startswith("573"):
+        return digitos
+    if internacional and not digitos.startswith("57") and 8 <= len(digitos) <= 15:
+        return digitos
+    raise ValidationError(_MENSAJE_WHATSAPP_INVALIDO)
+
+
+def whatsapp_legible(digitos):
+    """«573101234567» → «+57 310 123 4567». Otros países: «+» y los dígitos."""
+    if len(digitos or "") == 12 and digitos.startswith("57"):
+        return f"+57 {digitos[2:5]} {digitos[5:8]} {digitos[8:]}"
+    return f"+{digitos}" if digitos else ""

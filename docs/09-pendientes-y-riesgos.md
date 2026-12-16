@@ -74,6 +74,19 @@ entidad. Si una respuesta difiere del supuesto, se corrige primero la spec y des
 También queda por medir con una persona del personal cuánto tarda en cargar 30 certificados (CE-4 de
 la spec).
 
+### Solicitud del certificado (spec 004)
+
+Construida el 16 de diciembre de 2026 con las decisiones del usuario (datos que se piden y aviso por
+WhatsApp desde el panel) y estos supuestos, que hay que confirmar con la entidad:
+
+| Pregunta | Supuesto | Qué cambia si la respuesta es otra |
+|---|---|---|
+| **PA-3** ¿Cuánto se guardan las solicitudes cerradas? | 180 días (`BOMBERIL_SOLICITUDES_RETENCION_DIAS`). | Una variable de entorno. |
+| **PA-4** ¿Pedir el certificado tiene costo? | La página no cobra; si hay costo, el personal lo informa por WhatsApp. | Texto de la confirmación, o un flujo de pago (fuera del alcance). |
+| **PA-5** ¿En cuánto tiempo responde la estación? | La confirmación no promete plazo. | Texto de la confirmación. |
+| **PA-6** ¿Los establecimientos piden por aquí? | No: solo personas y cursos. | Otro formulario en el portal de establecimientos. |
+| **PA-7** Política de datos | Finalidad nueva redactada en `web/politica-de-datos.html` de la rama del portal. | Revisión legal (T6, T17). |
+
 ## Pendientes técnicos
 
 Ordenados por prioridad sugerida.
@@ -84,7 +97,7 @@ Ordenados por prioridad sugerida.
 | T2 | Conectar `certificados.bomberosrestrepo.org` al portal | Alta | Depende de T1. El portal ya está desplegado (7 de diciembre de 2026, servicio `portal-certificados`, SQLite en el volumen `/data`, URL provisional de Railway). |
 | T3 | Decidir cómo fusionar `portal-certificados` en `main` sin publicar un enlace roto | Alta | Ver [08](08-historial-y-estado.md#qué-hay-en-portal-certificados-que-no-está-en-main). |
 | T4 | Respaldo periódico del volumen y la base del portal | Alta (antes de cargar datos reales) | Hoy no hay copia automática. |
-| T5 | Bloqueo por intentos fallidos también en el login del panel (`/gestion/login/`) | Alta (antes de abrir el portal) | Ver riesgo R3. |
+| T5 | ~~Bloqueo por intentos fallidos también en el login del panel (`/gestion/login/`)~~ | **Hecho** (7 de diciembre de 2026) | `PanelLoginForm` con el mismo contador `IntentoFallido` que el portal; 7 pruebas. Ver R3. |
 | T6 | Corregir la política de datos: WhatsApp (Meta, servidores fuera de Colombia), datos del portal (contacto, IP, navegador), mapas y fuentes de Google | Alta | Cuestionario 9.4. |
 | T7 | Redactar y publicar términos y condiciones | Alta | Depende del cuestionario. |
 | T8 | Sustituir los `iframe` de Google Maps por imagen + botón «Ver mapa» | Media | Cuestionario 7.1. |
@@ -101,6 +114,7 @@ Ordenados por prioridad sugerida.
 | T19 | Portar el sitio a Django | Fase siguiente | Definir en `specs/`. |
 | T20 | Aplicar las respuestas de la reunión (PA-1 a PA-8) a la spec 002 y después al código | Alta (antes de publicar la consulta) | Ver la tabla de la spec 002 arriba. |
 | T21 | Construir la imagen Docker del portal con la consulta incluida | Media | No se pudo en el equipo de trabajo (Docker apagado); se simuló el arranque `migrate` → `clearsessions` → `crear_admin` sobre una carpeta de datos vacía. |
+| T22 | Que el borrado en lote de certificados (y el de una cuenta, en cascada) borre también el PDF del disco | Alta (son datos personales) | Hoy solo el borrado uno por uno lo hace. Tarea T-19 de la spec 002. |
 
 ## Riesgos
 
@@ -110,7 +124,7 @@ Escala: **A** alto, **M** medio, **B** bajo.
 |---|---|---|---|---|
 | R1 | **El sitio no aparece en Google** mientras siga el bloqueo de indexación y no haya dominio. | A | A | T1. Mientras tanto, difundir el enlace por WhatsApp y redes. |
 | R2 | **Enlaces rotos al portal** si se fusiona `portal-certificados` en `main` antes de que exista `certificados.bomberosrestrepo.org`: son dos botones en `certificado-y-ventas.html`, «Entrar al portal de certificados» (`#descargar`) y «Consultar mi certificado» (`#consulta-cedula`). | M | M | T2 antes de fusionar, o fusionar ocultando los dos bloques. |
-| R3 | **El panel `/gestion/` no tiene freno a la fuerza bruta.** El bloqueo de `IntentoFallido` solo está en la vista de login del portal; el login del admin de Django usa el mismo backend pero sin contador. La ruta configurable (`ADMIN_URL`) solo oculta. Con la spec 002 el riesgo crece: quien entre al panel puede abrir todos los certificados de personas sin consultar. | M | A | T5 (por ejemplo, aplicar el mismo contador en el login del admin o usar `django-axes`), contraseñas largas para el personal. |
+| R3 | **Mitigado el 7 de diciembre de 2026.** El panel `/gestion/` no tenía freno a la fuerza bruta; ahora su login usa el mismo contador `IntentoFallido` que el portal (8 intentos en 15 minutos por documento o IP, compartidos entre los dos logins). Lo que queda: la ruta configurable (`ADMIN_URL`) solo oculta, y quien entre al panel puede abrir todos los certificados de personas, así que una clave débil del personal sigue siendo el punto flojo. | B | A | T5 (hecho). Contraseñas largas y distintas para cada persona del personal; no compartir la cuenta del superusuario. |
 | R4 | **`ADMIN_PASSWORD` olvidada en Railway** restablece la contraseña del superusuario y sus permisos en cada despliegue o reinicio (`crear_admin` corre siempre). | M | A | Borrarla tras el primer arranque; añadirlo a la checklist de despliegue. |
 | R5 | **Pérdida de certificados o de la base** del portal: sin respaldos; sin volumen se pierden en cada despliegue. | M | A | T4; verificar el volumen antes de cargar datos. |
 | R6 | **Postulaciones y mensajes sin registro**: dependen de que el visitante envíe el WhatsApp y de que alguien lo lea; la evidencia del consentimiento queda solo en el chat. | A | M | T9. |
@@ -132,6 +146,7 @@ Escala: **A** alto, **M** medio, **B** bajo.
 | R22 | **La consulta por cédula solo pide la cédula**: quien conozca la de otra persona puede descargar su certificado (nombre completo y curso). Es lo que se pidió, y hay consultas oficiales en Colombia que funcionan igual, pero el riesgo existe. | M | M | Freno por IP, campo trampa, registro de consultas y mismo mensaje con o sin registro. Si la entidad lo pide, segundo dato (PA-2, T20). |
 | R23 | **Personas tras una misma IP**: los asistentes a un curso que consultan a la vez desde la misma red (la de una empresa o la de la estación) comparten el freno de 20 consultas cada 15 minutos. | M | B | `BOMBERIL_MAX_CONSULTAS` se ajusta por entorno; el aviso del freno da los canales de contacto. |
 | R24 | **Certificados publicados sin autorización del titular** si la entidad no la recoge al inscribir (la casilla del panel solo deja constancia de que alguien la marcó). | M | A | PA-3: sumar la autorización al formato de inscripción de los cursos. |
+| R25 | **Solicitudes falsas o en masa** desde el formulario público. | M | B | Freno de 5 por hora por IP, campo trampa, sin duplicados; el personal las marca «No encontrada». Spec 004. |
 
 ## Revisión de secretos
 

@@ -176,6 +176,8 @@ operativo:
 | `BOMBERIL_MAX_CONSULTAS`, `BOMBERIL_VENTANA_MINUTOS` | Portal | No | Freno de la consulta por cédula: 20 consultas cada 15 minutos por IP. |
 | `BOMBERIL_RESULTADOS_MINUTOS` | Portal | No | Duración de los resultados en la sesión (15). |
 | `BOMBERIL_RETENCION_DIAS` | Portal | No | Días que se guarda el registro de consultas (90). |
+| `BOMBERIL_MAX_SOLICITUDES`, `BOMBERIL_SOLICITUDES_VENTANA_MINUTOS` | Portal | No | Freno de la solicitud del certificado: 5 por hora por IP. |
+| `BOMBERIL_SOLICITUDES_RETENCION_DIAS` | Portal | No | Días que se guardan las solicitudes cerradas (180). |
 | `SECURE_SSL_REDIRECT` | Portal | No | Activa por defecto en producción. |
 | `WEB_CONCURRENCY` | Portal | No | Workers de gunicorn (2). |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER` | Script de subida (local) | Sí para subir media | En el `.env` de la raíz. No se usan en ningún despliegue. |

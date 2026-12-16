@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Recibimos su solicitud{% endblock %}
+
+{% block contenido %}
+<section class="tarjeta tarjeta--estrecha" aria-labelledby="solicitud-enviada">
+  <span class="kicker">Certificado bomberil</span>
+  <h1 id="solicitud-enviada">Recibimos su solicitud</h1>
+  <div class="aviso aviso--success">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <p>
+      El personal de la estación revisará el registro de su curso. Cuando su
+      certificado esté cargado, le escribiremos por WhatsApp y podrá descargarlo
+      en la consulta con su número de documento.
+    </p>
+  </div>
+  <p>Si tiene alguna duda, escríbanos:</p>
+  <p class="lista-contacto">
+    <a href="{{ entidad.whatsapp }}" target="_blank" rel="noopener">WhatsApp {{ entidad.telefono }}</a>
+    <a href="mailto:{{ entidad.correo }}">{{ entidad.correo }}</a>
+  </p>
+  <a class="boton boton--secundario boton--ancho" href="{% url 'bomberil:consultar' %}">Volver a la consulta</a>
+</section>
+{% endblock %}
