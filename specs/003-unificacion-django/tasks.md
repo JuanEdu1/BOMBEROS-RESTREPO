@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **En construcción** desde el 16 de diciembre de 2026: el 15 de diciembre, con la demo ya hecha, el usuario pidió el panel para administrar la página y fijó el orden (primero la spec 004, luego esta). |
+| **Estado** | **Fases 1 y 2 terminadas** el 17 de diciembre de 2026 (sin subir); la Fase 3 espera el OK del usuario. **En construcción** desde el 16 de diciembre de 2026: el 15 de diciembre, con la demo ya hecha, el usuario pidió el panel para administrar la página y fijó el orden (primero la spec 004, luego esta). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `unificacion-django` |
 
@@ -49,23 +49,39 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
 
 ## Fase 1 · Paridad (contenido fijo en plantillas)
 
-- [ ] **T310 · P0** — App `sitio`: `apps.py`, `urls.py`, vista genérica por slug con lista blanca y
+- [x] **T310 · P0** — App `sitio`: `apps.py`, `urls.py`, vista genérica por slug con lista blanca y
   301 de `/index.html`.
   - Verificación: prueba de humo, 10 rutas en 200.
-- [ ] **T311 · P0** — Copiar `web/assets/css/styles.css` y `web/assets/js/main.js` a
+  - Resultado (16-dic): `portal/sitio/` con `apps.py`, `urls.py` y una vista por slug con lista blanca
+    (`PAGINAS`); `/index.html` → 301 a `/`. Prueba `RutasDeLaWeb`: 10 rutas en 200, una sola `<h1>`.
+- [x] **T311 · P0** — Copiar `web/assets/css/styles.css` y `web/assets/js/main.js` a
   `portal/static/sitio/`, cargarlos con `{% static %}` y añadir la vista `/favicon.ico` → Cloudinary.
   - Verificación: `collectstatic` con manifest genera los nombres con hash.
-- [ ] **T312 · P0** — `sitio/base.html`:
+  - Resultado: `portal/static/sitio/css/styles.css` y `js/main.js`; `collectstatic` con manifest da
+    `styles.4aef7f4cde3f.css`. `/favicon.ico` responde **302** (no 301) a Cloudinary, para poder
+    cambiar el logo sin que quede en la caché del navegador.
+- [x] **T312 · P0** — `sitio/base.html`:
   - `<head>` con bloques y el script `.js` antes del CSS;
   - barra de emergencia, cabecera y menú con `aria-current` según el slug;
   - pie, JSON-LD de la organización (fijo por ahora) y `main.js` con `defer`.
   - Verificación: el HTML de la barra, el menú y el pie es igual al de `web/index.html`.
-- [ ] **T313 · P0** — Etiquetas `{% icono %}` (los ~42 SVG como parciales) y `{% cld %}`.
+  - Resultado: `sitio/base.html` tomada de `servicios.html`, con bloques `precargas`, `jsonld` y
+    `contenido`; `aria-current` por slug; año con `{% now %}`. La comparación de estructura (T333) da
+    la barra, el menú y el pie idénticos a `web/`.
+- [x] **T313 · P0** — Etiquetas `{% icono %}` (los ~42 SVG como parciales) y `{% cld %}`.
   - Verificación: cada icono renderiza el mismo SVG que hoy; pruebas de la etiqueta.
-- [ ] **T314 · P0** — Componentes: tarjeta (con `.tile__detail`), figura, publicación, consejo, preguntas
+  - Resultado (Fase 2): `{% icono %}` lee un catálogo generado (`sitio/iconos.py`, 23 iconos reales, no
+    ~42) en vez de un parcial por icono; el admin los ofrece en un desplegable. `{% cld %}` arma la URL
+    con la transformación de siempre. `estructura_html.py` encontró y se corrigió un error del
+    extractor: borraba `width` y `height` de los `<rect>` internos (2 iconos).
+- [x] **T314 · P0** — Componentes: tarjeta (con `.tile__detail`), figura, publicación, consejo, preguntas
   frecuentes, migas, las dos bandas de llamado a la acción y la info-card.
   - Verificación: la tarjeta se abre en la ventana de detalle igual que hoy.
-- [ ] **T315 · P0** — Portar las 11 páginas, en este orden de entregas:
+  - Resultado (Fase 2): componentes `tarjeta`, `publicacion`, `consejo`, `galeria` y `pregunta` en
+    `sitio/templates/sitio/componentes/`. Las migas, las bandas y la info-card quedaron en la plantilla
+    de cada página (son fijas, plan §5). El marcado de `.tile__detail` es idéntico: el arnés abre la
+    ventana de detalle igual que en la web estática.
+- [x] **T315 · P0** — Portar las 11 páginas, en este orden de entregas:
   1. Inicio;
   2. Quiénes somos y Servicios;
   3. Certificado y ventas;
@@ -73,13 +89,21 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
   5. Voluntariado, Donaciones y Contacto;
   6. Política de datos y 404.
   - Verificación: `texto_visible.mjs` sin diferencias por entrega.
-- [ ] **T316 · P0** — El portal pasa a `/certificados/`:
+  - Resultado: las 10 páginas y la 404 portadas. `texto_visible.mjs` contra la línea base: solo los
+    cambios buscados (`/index.html` → `/`, portal en `/certificados/` y `/gestion/`, los 2 enlaces a
+    `certificados.bomberosrestrepo.org` → `/certificados/` y `/consulta/`, y la 404 con estado 404 en
+    vez de 200).
+- [x] **T316 · P0** — El portal pasa a `/certificados/`:
   - `include()` con prefijo en `config/urls.py` y 301 desde las 4 rutas viejas;
   - revisar `LOGIN_URL`, `LOGOUT_REDIRECT_URL` y `aviso_credenciales`;
   - actualizar las pruebas del portal.
   - Coordinar con la sesión 002 antes de tocar `cuentas/admin.py`.
   - Verificación: las ≈74 pruebas en verde; el login funciona en la ruta nueva.
-- [ ] **T317 · P0** — Enlaces cruzados:
+  - Resultado: portal bajo `certificados/` con `include(..., namespace="portal")`; 301 desde
+    `mis-certificados/`, `certificado/<pk>/descargar/` y `cambiar-contrasena/` (con la cadena de
+    consulta), 308 desde `salir/` (es POST). `aviso_credenciales` usa `reverse`, así que no hizo falta
+    tocar `cuentas/admin.py`. 112 pruebas del portal en verde.
+- [x] **T317 · P0** — Enlaces cruzados:
   - `#descargar` y `#consulta-cedula` en certificado → `{% url %}`;
   - «Volver al sitio web» y el logo del portal → `/`;
   - el enlace a la política en `/consulta/` → `{% url %}`;
@@ -87,52 +111,106 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
     y «Panel administrativo» → `{% url 'admin:index' %}`;
   - retirar `SITIO_WEB`.
   - Verificación: ningún enlace a `certificados.bomberosrestrepo.org` ni a la URL estática.
-- [ ] **T318 · P0** — Indexación: `SITIO_INDEXABLE` y `SITIO_URL_CANONICA`; `robots.txt` y
+  - Resultado: los enlaces de certificado van a `{% url %}`; «Volver al sitio web» → `/`; la política
+    en `/consulta/` y en la solicitud → `{% url 'sitio:pagina' 'politica-de-datos' %}`; «Accesos» del
+    menú con `{% url %}`; `SITIO_WEB` retirado de `settings.py` y de `.env.example`.
+- [x] **T318 · P0** — Indexación: `SITIO_INDEXABLE` y `SITIO_URL_CANONICA`; `robots.txt` y
   `sitemap.xml` del sitio; el `robots` del portal sale.
   - Verificación: pruebas en los dos modos (HU-8).
-- [ ] **T319 · P0** — `handler404` y `handler500` con las plantillas del sitio, más el middleware de
+  - Resultado: `SITIO_INDEXABLE` (por defecto 0) y `SITIO_URL_CANONICA`; `robots.txt` y `sitemap.xml`
+    (9 páginas) servidos por `sitio`; el `robots` del portal salió. Prueba `Indexacion` en los dos
+    modos.
+- [x] **T319 · P0** — `handler404` y `handler500` con las plantillas del sitio, más el middleware de
   `Permissions-Policy`.
   - Verificación: una ruta inexistente da 404 con el diseño de la web; las cabeceras salen igual que en
     Caddy.
-- [ ] **T320 · P0** — Verificación de la Fase 1: CE-01, CE-02, CE-03 y CE-09 contra Django local.
+  - Resultado: `handler404`/`handler500` con las plantillas de la web y `PermissionsPolicyMiddleware`.
+    Prueba `Cabeceras`: `Permissions-Policy` igual a la de Caddy, `X-Frame-Options: DENY`.
+- [x] **T320 · P0** — Verificación de la Fase 1: CE-01, CE-02, CE-03 y CE-09 contra Django local.
   - Verificación: registro en la tabla de la Fase 6.
-
+  - Resultado (16-dic): CE-01 y CE-03 sin diferencias fuera de las buscadas; CE-02 con el arnés en
+    88/88 y el mismo resumen que la web estática (0 desbordes, barra de 105 px); CE-09: 136 pruebas en
+    verde. Registro en la tabla de la Fase 6.
 ## Fase 2 · Contenido editable
 
-- [ ] **T330 · P0** — Modelos y migración `0001`:
+- [x] **T330 · P0** — Modelos y migración `0001`:
   - P0: `ConfiguracionSitio`, `Tarjeta`, `Publicacion`, `ImagenGaleria`;
   - P1: `ImagenDestacada`, `Consejo`, `PreguntaFrecuente`, `Pagina`.
   - Verificación: `makemigrations --check` limpio; ninguna tabla del portal cambia.
-- [ ] **T331 · P0** — `scripts/extraer_contenido.py` (una sola vez) → `fixtures/contenido_inicial.json`,
+  - Resultado: los 8 modelos en `sitio/models.py` y `0001_inicial`; `makemigrations --check` limpio;
+    ninguna tabla del portal cambia. Se agregaron `medio` y `segundo` (cuadro de un video como imagen)
+    y `get_absolute_url` para «Ver en la web».
+- [x] **T331 · P0** — `scripts/extraer_contenido.py` (una sola vez) → `fixtures/contenido_inicial.json`,
   más la migración `0002`, que lo carga solo si las tablas están vacías.
   - Si el texto de las tarjetas de Inicio difiere del de Servicios, se agregan campos `*_inicio` y se
     anota en el plan.
   - Verificación: la migración es idempotente; los conteos coinciden (35 tarjetas, 7 publicaciones, 14
     imágenes de galería…).
-- [ ] **T332 · P0** — La configuración alimenta la barra, el pie, el contacto, los botones de WhatsApp,
+  - Resultado: conteos reales de la web, no los estimados: **29 tarjetas** (no 35), **4 publicaciones**
+    (no 7; las 3 de Inicio son 3 de las 4 de Comunidad, marcadas «mostrar en Inicio»), 14 imágenes de
+    galería, 6 consejos, 4 preguntas, 9 imágenes destacadas, 10 páginas y la configuración. Campos
+    `*_inicio` necesarios: `Tarjeta.nombre_inicio` (3 servicios) y `Consejo.texto_inicio` (3 consejos).
+    Migración idempotente: probada en base nueva, revertida y aplicada otra vez sin duplicar.
+- [x] **T332 · P0** — La configuración alimenta la barra, el pie, el contacto, los botones de WhatsApp,
   el JSON-LD y el `ENTIDAD` del portal, con reserva en `settings.ENTIDAD`.
   - Verificación: CE-05 (prueba automática).
-- [ ] **T333 · P0** — Las plantillas leen de la base las tarjetas, publicaciones y galerías (P0) y los
+  - Resultado: `config` y `anios_de_servicio` en todas las plantillas (`sitio/context_processors.py`);
+    el `entidad` del portal sale de la configuración (`config/context.py`), con `settings.ENTIDAD` solo
+    para el logo. Sin caché: es una consulta de una fila (las páginas de la web van con caché de
+    página, T338). CE-05: `ConfiguracionEnTodaLaWeb` cambia el WhatsApp y el teléfono y revisa las 10
+    páginas y el portal.
+- [x] **T333 · P0** — Las plantillas leen de la base las tarjetas, publicaciones y galerías (P0) y los
   consejos, preguntas frecuentes, páginas e imágenes destacadas (P1).
   - Verificación: `texto_visible.mjs` sin diferencias después de cada grupo.
-- [ ] **T334 · P0** — Filtro `texto_simple`: escape, `**negrita**`, `_{x}` y saltos de línea.
+  - Resultado: las 10 plantillas leen de la base. `texto_visible.mjs` contra la Fase 1: una sola
+    diferencia, la prevista (la 4.ª pregunta frecuente del JSON-LD es ahora igual al texto visible).
+    `estructura_html.py` contra `web/`: idéntica salvo la ruta de `main.js`. En el camino se corrigió
+    el enlace `tel:119` del consejo del enjambre (los consejos enlazan 119 y 123 como en la web).
+- [x] **T334 · P0** — Filtro `texto_simple`: escape, `**negrita**`, `_{x}` y saltos de línea.
   - Verificación: pruebas con `<script>`, comillas y marcas anidadas.
-- [ ] **T335 · P0** — Panel:
+  - Resultado: `TextoSimple` prueba `<script>`, comillas, `&`, marcas anidadas (`**CO_{2}**`), marcas
+    que intentan abrir HTML, `\n` → `<br>`, el enlace de 119/123 y el marcador `{whatsapp}`; también
+    que el JSON-LD no cierre el `<script>`.
+- [x] **T335 · P0** — Panel:
   - sección «Contenido de la web» con ayudas y miniaturas;
   - `orden` y `visible` editables desde la lista;
   - las filas únicas o fijas sin añadir ni borrar;
   - enlace «Ver en la web».
   - Verificación: recorrido manual en el panel y capturas.
-- [ ] **T336 · P0** — Subida a Cloudinary (PA-2 A): validación de tipo, tamaño y firma; carpeta
+  - Resultado: `sitio/admin.py`. Listas con icono, miniatura, `orden` y `visible` editables y «Ver»
+    (ancla de la página); la configuración, las páginas y las imágenes destacadas sin añadir ni borrar;
+    la configuración abre directo su formulario; los textos largos en cajas de varias líneas. Recorrido
+    con capturas a 1280 px como editor (índice, tarjetas, una tarjeta, configuración, galería, páginas)
+    y prueba `Panel` sobre las 7 listas y sus formularios.
+- [x] **T336 · P0** — Subida a Cloudinary (PA-2 A): validación de tipo, tamaño y firma; carpeta
   `contenido/`; vista previa; campo desactivado si falta `CLOUDINARY_URL`.
   - Verificación: pruebas con el SDK simulado y una subida real en la prueba (T342).
-- [ ] **T337 · P0** — Migración `0003`, grupo «Editor de contenido».
+  - Resultado: `sitio/forms.py` y `sitio/cloudinary.py`: «Subir imagen» (JPG, PNG o WebP por la firma,
+    no por el nombre; ≤ 10 MB) a `bomberos-restrepo/contenido/`; solo se sube si el resto del
+    formulario está bien; se rechaza una cuenta de Cloudinary distinta de la de la web; sin
+    `CLOUDINARY_URL` el campo se desactiva con aviso y se puede escribir el nombre. `cloudinary` en
+    `requirements.txt`. Pruebas `SubidaDeImagenes` con el SDK simulado; la subida real queda para T342.
+- [x] **T337 · P0** — Migración `0003`, grupo «Editor de contenido».
   - Verificación: CE-07 (pruebas de permisos); las cuentas de editor no salen como establecimientos.
-- [ ] **T338 · P0** — Caché de página en disco con invalidación por señales, y SQLite en WAL con
+  - Resultado: `0003_grupo_editor` crea «Editor de contenido» con 26 permisos (ver, añadir, cambiar y
+    borrar en las 5 listas; ver y cambiar en las 3 filas fijas). Las cuentas de editor se marcan como
+    personal administrativo (ver plan §9). Pruebas `EditorDeContenido` y `PersonalDeCertificados`
+    (CE-07).
+- [x] **T338 · P0** — Caché de página en disco con invalidación por señales, y SQLite en WAL con
   `IMMEDIATE`.
   - Verificación: una visita en caliente hace 0 consultas (`assertNumQueries(0)`); guardar en el panel
     vacía la caché.
-- [ ] **T339 · P0** — Verificación de la Fase 2: CE-01 a CE-05, CE-08 y CE-09 contra Django local.
+  - Resultado: caché `paginas` en disco (`DATA_DIR/cache/paginas`, 1 hora) por la vista de página; la
+    clave lleva `SITIO_INDEXABLE`, la URL canónica y, como prefijo, `RAILWAY_DEPLOYMENT_ID`, para que
+    tras desplegar ninguna página guardada apunte a un CSS que ya no existe. Con `DEBUG` no se guarda
+    nada. Señales en los 8 modelos la vacían. SQLite con `journal_mode=WAL` y
+    `transaction_mode=IMMEDIATE`. Pruebas `CacheDePaginas`: 0 consultas en caliente, guardar y borrar
+    vacían, no se guardan 404.
+- [x] **T339 · P0** — Verificación de la Fase 2: CE-01 a CE-05, CE-08 y CE-09 contra Django local.
+  - Resultado (17-dic): CE-01 y CE-03 sin diferencias fuera de las previstas (texto y estructura);
+    CE-02 en 88/88, igual a la estática; CE-04 en local, Inicio 1728 ms de LCP y CLS 0 (la estática da
+    1576 ms: el LCP lo marca la foto de Cloudinary, y la medida que cuenta es la de T341); CE-05, CE-07
+    y CE-08 con pruebas automáticas; CE-09: 176 pruebas en verde. Detalle en `linea-base/README.md`.
 
 ## Fase 3 · Prueba en Railway (PA-4)
 
@@ -173,15 +251,15 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
 
 | CE | Línea base | Fase 1 | Fase 2 | Prueba | ¿Cumple? |
 |---|---|---|---|---|---|
-| CE-01 texto visible | — | | | | |
-| CE-02 arnés | 0 desbordes · 105 px · CLS 0 · 328 px | | | | |
-| CE-03 rutas y anclas | — | | | | |
-| CE-04 LCP / TTFB | 1,4 s / — | | | | |
-| CE-05 WhatsApp en un lugar | — | | | | |
-| CE-06 tarjeta en < 5 min | — | | | | |
-| CE-07 permisos | — | | | | |
-| CE-08 indexación | — | | | | |
-| CE-09 pruebas | ≈74 | | | | |
+| CE-01 texto visible | volcado de `main` 3cc5977 | solo cambios buscados | 1 cambio previsto (JSON-LD) | | |
+| CE-02 arnés | 0 desbordes · 105 px · CLS 0 · 328 px | 88/88, igual | 88/88, igual | | |
+| CE-03 rutas y anclas | — | pruebas en verde | pruebas en verde | | |
+| CE-04 LCP / TTFB | 1,4 s / — (local: 1576 ms) | 1580 ms, CLS 0,078 | 1728 ms, CLS 0 | | |
+| CE-05 WhatsApp en un lugar | — | — | prueba en verde | | |
+| CE-06 tarjeta en < 5 min | — | — | — | | |
+| CE-07 permisos | — | — | pruebas en verde | | |
+| CE-08 indexación | — | pruebas en verde | pruebas en verde | | |
+| CE-09 pruebas | ≈74 | 136 | 176 | | |
 | CE-10 corte y vuelta atrás | — | | | | |
 
 ---

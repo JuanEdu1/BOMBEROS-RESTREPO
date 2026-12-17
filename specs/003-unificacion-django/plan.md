@@ -36,13 +36,13 @@ y 20 recursos de Cloudinary.
 | **D3** | El portal pasa a `/certificados/` con `include()` en `config/urls.py`. Las rutas viejas redirigen con 301. Los nombres de URL (`portal:login`…) no cambian. | No hay que tocar `certificados/urls.py` ni las vistas: cambia solo el prefijo. | HU-7, PA-1 |
 | **D4** | `styles.css` y `main.js` se **copian** a `portal/static/sitio/` y se cargan con `{% static %}`. `web/` se borra recién en el corte (§10). | El hash de WhiteNoise reemplaza `?v=N`, y mientras no haya corte, `main` sigue sirviendo la web. | RNF-8 |
 | **D5** | `sitio/base.html` propia, distinta de `templates/base.html` del portal. | Son dos diseños (styles.css y portal.css). Unificarlos es P2. | PA-7 |
-| **D6** | Iconos: un parcial SVG por icono y la etiqueta `{% icono "nombre" 20 %}`; en el admin, un desplegable con los ~42 nombres. | Nadie tiene que pegar SVG; el marcado queda igual al de hoy. | HU-3 |
+| **D6** | Iconos: un catálogo generado desde `web/` (`sitio/iconos.py`, 23 iconos) y la etiqueta `{% icono "nombre" 20 %}`; en el admin, un desplegable con sus nombres. *(Ajuste del 16-dic: un diccionario en vez de un parcial por icono; los iconos reales eran 23, no ~42.)* | Nadie tiene que pegar SVG; el marcado queda igual al de hoy. | HU-3 |
 | **D7** | Imágenes: se guarda el `public_id` de Cloudinary y la URL la arma `{% cld %}` con las mismas transformaciones de hoy. El admin sube el archivo a Cloudinary. | Se conservan `f_auto,q_auto`, `srcset`, el recorte `g_auto` y el peso actual. El volumen solo guarda la base. | PA-2 |
 | **D8** | Texto del editor: se escapa siempre; el filtro `texto_simple` solo convierte `**negrita**`, `_{2}` en subíndice y los saltos de línea. | No se permite HTML libre, pero se respeta el formato que ya usan las tarjetas (`<strong>`, CO<sub>2</sub>). | RNF-7 |
-| **D9** | Caché de página completa (`cache_page`) en `FileBasedCache` sobre `DATA_DIR/cache`, que se vacía con señales al guardar o borrar contenido. | Gunicorn corre 2 procesos: una caché en memoria no se invalidaría en el otro. En disco la comparten. | RNF-3, HU-2 |
+| **D9** | Caché de página completa en `FileBasedCache` sobre `DATA_DIR/cache/paginas` (1 hora), que se vacía con señales al guardar o borrar contenido. *(Ajuste del 16-dic: un decorador propio en vez de `cache_page`, para no mandar `max-age` al navegador; la clave lleva `SITIO_INDEXABLE`, la URL canónica y `RAILWAY_DEPLOYMENT_ID`, para que tras desplegar ninguna página guardada apunte a un CSS con otro hash; con `DEBUG` no se guarda.)* | Gunicorn corre 2 procesos: una caché en memoria no se invalidaría en el otro. En disco la comparten. | RNF-3, HU-2 |
 | **D10** | SQLite en modo WAL con `transaction_mode="IMMEDIATE"` (Django 5.2). | Con un editor escribiendo y visitantes leyendo se evitan los `database is locked`. | R2 |
 | **D11** | `SITIO_INDEXABLE` (por defecto 0) controla el `noindex` y `robots.txt`; `SITIO_URL_CANONICA` (por defecto `https://bomberosrestrepo.org`) controla `canonical`, `og:url`, `sitemap` y JSON-LD. | Reemplaza `scripts/noindex_temporal.py`; abrir la indexación es una variable. | HU-8 |
-| **D12** | `ConfiguracionSitio` reemplaza a `settings.ENTIDAD`. El procesador de contexto la lee de la base, con caché, y si la tabla todavía no existe cae a `settings.ENTIDAD`. | Un solo lugar para teléfono, dirección, NIT y redes, también en el portal. | HU-2 |
+| **D12** | `ConfiguracionSitio` reemplaza a `settings.ENTIDAD`. El procesador de contexto la lee de la base y, si la tabla todavía no existe, usa los valores de siempre (los `default` del modelo). *(Ajuste del 16-dic: sin caché propia, es una consulta de una fila; las páginas de la web ya van con la caché de D9. `settings.ENTIDAD` queda solo para el logo del portal.)* | Un solo lugar para teléfono, dirección, NIT y redes, también en el portal. | HU-2 |
 | **D13** | Grupo «Editor de contenido» creado por migración de datos, con permisos solo sobre `sitio`. | No toca los roles del portal (`is_staff`, permisos de `bomberil`). | HU-6 |
 | **D14** | Los formularios siguen abriendo WhatsApp desde `main.js`; ningún POST a Django desde la web. | Sin datos personales nuevos en la base; sin CSRF en páginas cacheadas. | PA-6 |
 | **D15** | Las cabeceras que hoy pone Caddy pasan a Django: `Permissions-Policy` (middleware), `/favicon.ico` → Cloudinary (vista) y la 404 propia (`handler404`). `X-Frame-Options` queda en `DENY`. | El sitio no se enmarca a sí mismo; los iframes de Google Maps son de terceros y no les afecta. | RNF-5 |
@@ -86,10 +86,11 @@ portal/sitio/
   templates/sitio/paginas/<slug>.html     (11)
   templates/sitio/componentes/*.html      tarjeta, figura, publicacion, consejo, faq, migas,
                                           cta_voluntariado, cta_apoyo, info_card, jsonld_org
-  templates/sitio/iconos/*.svg            (~42)
-  tests/                                  rutas, paridad, permisos, indexación, caché, texto_simple
+  iconos.py                               catálogo de iconos generado (D6)
+  tests.py                                rutas, paridad, permisos, indexación, caché, texto_simple
 portal/static/sitio/css/styles.css · js/main.js    copia de web/assets (D4)
 scripts/auditoria/texto_visible.mjs                comparación de texto, ids y enlaces (CE-01, CE-03)
+scripts/auditoria/estructura_html.py               comparación de etiquetas, clases, atributos y SVG
 scripts/extraer_contenido.py                       una sola vez: web/*.html → fixture
 ```
 
@@ -115,9 +116,9 @@ Todos llevan `orden` (entero) y `visible` (sí/no) cuando son listas, y `actuali
 
 | Modelo | Campos | Prioridad | Notas |
 |---|---|---|---|
-| `ConfiguracionSitio` (una sola fila) | nombre corto, nombre legal, NIT, año de fundación, teléfono visible, teléfono E.164, WhatsApp E.164, correo, dirección (2 líneas), municipio, departamento, latitud, longitud, URL del mapa, Facebook, Instagram, horario (opcional), lema, imagen OG por defecto y su alt | P0 | No se puede crear otra ni borrar. Alimenta la barra, el pie, el contacto, el JSON-LD de la organización y el `ENTIDAD` del portal. |
-| `Tarjeta` | grupo (servicios, naturaleza, principios, financiación, ventas, donaciones), icono, destacada, nombre, nombre en Inicio (opcional), mostrar en Inicio, entrada, puntos (uno por línea), imagen, recorte (afiche 3:4 o foto 3:2), alt, texto y URL del botón, estilo del botón | P0 | Las 35 de hoy. En Inicio el botón es siempre «Ver todos los servicios». Si al extraer aparece texto distinto entre Inicio y Servicios, se agregan campos `*_inicio` opcionales (T331). |
-| `Publicacion` | título, texto, tipo de medio (foto o video), recurso, alt, etiqueta (institucional o comunidad), fecha (opcional), mostrar en Inicio | P0 | 3 en Inicio (enlazadas, con fecha) y 4 en Comunidad (sin enlace). |
+| `ConfiguracionSitio` (una sola fila) | nombre corto, nombre legal, NIT, año de fundación, teléfono visible, teléfono E.164, WhatsApp E.164, correo, dirección (2 líneas), municipio, departamento, latitud, longitud, URL del mapa, Facebook, Instagram, horario (opcional), lema, imagen OG por defecto y su alt | P0 | No se puede crear otra ni borrar. Alimenta la barra, el pie, el contacto, el JSON-LD de la organización y el `ENTIDAD` del portal. *(Construida con lo que la web usa hoy: nombre, razón social, NIT, año, teléfono, WhatsApp, correo, dirección, barrio, coordenadas, mapa y redes; el E.164 se calcula. Horario, lema e imagen OG por defecto quedan fuera: la web no los muestra desde la configuración.)* |
+| `Tarjeta` | grupo (servicios, naturaleza, principios, financiación, ventas, donaciones), icono, destacada, nombre, nombre en Inicio (opcional), mostrar en Inicio, entrada, puntos (uno por línea), imagen, recorte (afiche 3:4 o foto 3:2), alt, texto y URL del botón, estilo del botón | P0 | Las 29 de hoy (el plan estimaba 35). En Inicio el botón es siempre «Ver todos los servicios». Si al extraer aparece texto distinto entre Inicio y Servicios, se agregan campos `*_inicio` opcionales (T331). |
+| `Publicacion` | título, texto, tipo de medio (foto o video), recurso, alt, etiqueta (institucional o comunidad), fecha (opcional), mostrar en Inicio | P0 | 4 en Comunidad (sin enlace); 3 de ellas marcadas «mostrar en Inicio» (enlazadas, con fecha). |
 | `ImagenGaleria` | galería (campañas o comunidad), recurso, tipo, alt, etiqueta accesible | P0 | 6 en prevención y 8 en comunidad. |
 | `ImagenDestacada` (filas fijas) | lugar (lista cerrada: 9), recurso, alt, insignia (texto, opcional) | P1 | Las 9 imágenes `framed` de las secciones partidas, como el afiche del certificado. No se crean ni se borran; solo se cambian. |
 | `Consejo` | icono, título, texto, texto en Inicio (opcional), mostrar en Inicio | P1 | 3 en Inicio y 6 en prevención. |
@@ -180,8 +181,11 @@ panel incluye el grupo «Accesos» (`.nav__access`), que en Django enlaza con `{
   todos sus subdominios irán por HTTPS (R7).
 - El freno de intentos en `/gestion/login/` lo implementa la sesión 002 (T5/R3). Es requisito del corte,
   porque se suman cuentas de editor.
-- Las cuentas de editor son `Usuario` con `is_staff` y el grupo «Editor de contenido», sin
-  `es_administrativo`. Se comprueba que no aparezcan en las listas de establecimientos (R6).
+- Las cuentas de editor son `Usuario` con `is_staff`, el grupo «Editor de contenido» y
+  `es_administrativo` marcado. *(Ajuste del 16-dic: el plan decía «sin `es_administrativo`», pero ese
+  campo no da ningún permiso; solo separa al personal de los establecimientos. Sin él, el editor
+  saldría como establecimiento, que es justo el riesgo R6.)* Se comprueba que no aparezcan en las
+  listas de establecimientos (R6).
 - `CLOUDINARY_URL` solo como variable de Railway, nunca en el repositorio ni en `.env.example` con valor.
 
 ## 10. Despliegue

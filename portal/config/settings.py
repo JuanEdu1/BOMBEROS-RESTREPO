@@ -6,6 +6,7 @@ con `DEBUG=1`; en producción (Railway) todo lo sensible llega por entorno.
 """
 
 import os
+import time
 from pathlib import Path
 
 import dj_database_url
@@ -137,6 +138,13 @@ DATABASES = {
         conn_health_checks=True,
     )
 }
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+    # WAL: los visitantes leen mientras alguien guarda en el panel. IMMEDIATE: la escritura toma el
+    # turno al empezar y no a mitad de camino, así se evitan los «database is locked» (plan D10).
+    DATABASES["default"]["OPTIONS"] = {
+        "transaction_mode": "IMMEDIATE",
+        "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
+    }
 
 AUTH_USER_MODEL = "cuentas.Usuario"
 AUTHENTICATION_BACKENDS = ["cuentas.backends.DocumentoBackend"]
@@ -265,6 +273,25 @@ ENTIDAD = {
 SITIO_INDEXABLE = env_bool("SITIO_INDEXABLE", False)
 # Dirección pública para canonical, og:url, JSON-LD y sitemap.
 SITIO_URL_CANONICA = os.getenv("SITIO_URL_CANONICA", "https://bomberosrestrepo.org/").rstrip("/") + "/"
+
+# Las páginas de la web se guardan ya armadas en disco (los dos procesos de gunicorn comparten la
+# carpeta) y se vacían al guardar contenido en el panel (plan D9). La versión del despliegue va en
+# la clave: tras desplegar, ninguna página guardada apunta a un CSS que ya no existe. Con DEBUG no
+# se guarda nada, para ver al instante los cambios de plantilla.
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    "paginas": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": DATA_DIR / "cache" / "paginas",
+        "TIMEOUT": 3600,
+        "KEY_PREFIX": os.getenv("RAILWAY_DEPLOYMENT_ID") or f"arranque-{int(time.time())}",
+    },
+}
+if DEBUG:
+    CACHES["paginas"] = {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}
+
+# La subida de imágenes del panel usa CLOUDINARY_URL (solo en Railway); sin ella se desactiva.
+CLOUDINARY_CARPETA = "bomberos-restrepo/contenido"
 
 LOGGING = {
     "version": 1,

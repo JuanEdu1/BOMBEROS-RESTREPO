@@ -1,0 +1,1321 @@
+[
+ {
+  "model": "sitio.tarjeta",
+  "pk": 1,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 10,
+   "visible": true,
+   "mostrar_en_inicio": true,
+   "nombre_inicio": "",
+   "icono": "incendios-estructurales",
+   "destacada": false,
+   "nombre": "Incendios estructurales",
+   "entrada": "Control y extinción de incendios en viviendas, comercios e infraestructura del municipio.",
+   "puntos": "Salida inmediata con máquina y personal de turno al recibir la alerta.\nBúsqueda y rescate de las personas que queden dentro de la estructura.\nEnfriamiento y remoción posterior para evitar que el fuego reinicie.\n**Nunca abras una puerta caliente**: sal, cierra y llama al 119.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 2,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 20,
+   "visible": true,
+   "mostrar_en_inicio": true,
+   "nombre_inicio": "",
+   "icono": "incendios-forestales",
+   "destacada": false,
+   "nombre": "Incendios forestales",
+   "entrada": "Atención de conatos e incendios de cobertura vegetal en zona rural y en ladera.",
+   "puntos": "Ataque con herramienta manual y apertura de líneas de defensa.\nTrabajo coordinado con la comunidad rural y las autoridades ambientales.\nLa quema para limpiar terrenos es la causa más frecuente: evítala.",
+   "imagen": "bomberos-restrepo/flyer-incendios-forestales",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Campaña de prevención de incendios forestales de los Bomberos de Restrepo: no prender fuegos, no arrojar colillas encendidas ni dejar vidrios en zonas secas.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 3,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 30,
+   "visible": true,
+   "mostrar_en_inicio": true,
+   "nombre_inicio": "Atención prehospitalaria",
+   "icono": "atencion-prehospitalaria-y-primeros-auxilios",
+   "destacada": false,
+   "nombre": "Atención prehospitalaria y primeros auxilios",
+   "entrada": "Primeros auxilios y estabilización inicial de personas lesionadas hasta que llega el traslado.",
+   "puntos": "Valoración, control de hemorragias e inmovilización de lesiones.\nMovilización segura en camilla o tabla FEL cuando se requiere.\nUn botiquín en casa y en el carro resuelve los primeros minutos.",
+   "imagen": "bomberos-restrepo/flyer-botiquin-tabla-fel",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 4,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 40,
+   "visible": true,
+   "mostrar_en_inicio": true,
+   "nombre_inicio": "",
+   "icono": "rescate-vehicular",
+   "destacada": false,
+   "nombre": "Rescate vehicular",
+   "entrada": "Liberación y atención de personas atrapadas en accidentes de tránsito.",
+   "puntos": "Estabilización del vehículo y control del riesgo de incendio.\nExcarcelación con equipo hidráulico y atención simultánea del lesionado.\nSi presencias un accidente, **no muevas a los heridos**: llama al 119.",
+   "imagen": "bomberos-restrepo/flyer-accidentes-de-transito-choque",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Campaña de prevención de accidentes de tránsito con bomberos atendiendo un vehículo siniestrado.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 5,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 50,
+   "visible": true,
+   "mostrar_en_inicio": true,
+   "nombre_inicio": "Rescate en alturas",
+   "icono": "rescate-en-alturas-y-espacios-confinados",
+   "destacada": false,
+   "nombre": "Rescate en alturas y espacios confinados",
+   "entrada": "Acceso y evacuación en alturas y espacios confinados de difícil acceso.",
+   "puntos": "Maniobras con cuerdas en taludes, torres, techos y estructuras.\nRescate en tanques, pozos y espacios con poco oxígeno.\nPersonal con formación específica y equipo de protección certificado.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 6,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 60,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "materiales-peligrosos-matpel",
+   "destacada": false,
+   "nombre": "Materiales peligrosos (MatPel)",
+   "entrada": "Contención y manejo inicial de incidentes con sustancias peligrosas.",
+   "puntos": "Identificación del producto y aislamiento del área afectada.\nControl de derrames y fugas con los medios disponibles.\nEn casa: no mezcles productos de limpieza, generan gases tóxicos.",
+   "imagen": "bomberos-restrepo/flyer-matpel-cuartos-de-aseo",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Campaña sobre materiales peligrosos: no mezclar productos de limpieza, almacenarlos separados y ventilar.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 7,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 70,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "control-de-enjambres-y-fauna",
+   "destacada": false,
+   "nombre": "Control de enjambres y fauna",
+   "entrada": "Manejo y reubicación de enjambres y de fauna que aparece en zonas pobladas.",
+   "puntos": "Reubicación de enjambres de abejas siempre que sea posible.\nAtención de serpientes y animales que ingresan a las viviendas.\n**No lo rocíes ni intentes moverlo**: aléjate y llama al 119.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 8,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 80,
+   "visible": true,
+   "mostrar_en_inicio": true,
+   "nombre_inicio": "Prevención y capacitación",
+   "icono": "prevencion-y-capacitacion-comunitaria",
+   "destacada": false,
+   "nombre": "Prevención y capacitación comunitaria",
+   "entrada": "Charlas, simulacros y formación para la comunidad, los colegios y las empresas.",
+   "puntos": "Conformación de brigadas, planes de evacuación y uso del extintor.\nJornadas en colegios, juntas de acción comunal y empresas.\nSe agenda con anticipación según la disponibilidad del personal.",
+   "imagen": "bomberos-restrepo/flyer-seguridad-escolar",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Campaña de seguridad escolar: cruzar por el paso peatonal y usar el bus escolar en las zonas designadas.",
+   "boton_texto": "Solicitar una capacitación",
+   "boton_whatsapp": "",
+   "boton_url": "/contacto.html",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 9,
+  "fields": {
+   "grupo": "servicios",
+   "orden": 90,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "inspecciones-tecnicas-de-seguridad",
+   "destacada": false,
+   "nombre": "Inspecciones técnicas de seguridad",
+   "entrada": "Revisión de las condiciones de seguridad y expedición del certificado de seguridad humana.",
+   "puntos": "Revisamos extintores, señalización, salidas de evacuación y riesgo eléctrico.\nObligatorio para establecimientos abiertos al público (Ley 1575 de 2012).\nEl concepto técnico indica qué corregir antes de expedir el certificado.",
+   "imagen": "bomberos-restrepo/flyer-certificado-seguridad-humana",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer del certificado de seguridad humana expedido por los Bomberos Voluntarios de Restrepo.",
+   "boton_texto": "Ver el trámite",
+   "boton_whatsapp": "",
+   "boton_url": "/certificado-y-ventas.html",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 10,
+  "fields": {
+   "grupo": "naturaleza",
+   "orden": 10,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "voluntarios",
+   "destacada": false,
+   "nombre": "Voluntarios",
+   "entrada": "Conformada por personas de la comunidad que sirven de forma voluntaria, sin recibir remuneración por su labor.",
+   "puntos": "Cada bombero combina su trabajo o su estudio con los turnos y la formación.\nEl ingreso está abierto a cualquier persona del municipio.\nAl entrar se asumen los principios de Honor, Abnegación y Disciplina.",
+   "imagen": "bomberos-restrepo/foto-grupal",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "foto",
+   "imagen_alt": "Personal del Cuerpo de Bomberos Voluntarios de Restrepo formado frente a la máquina de bomberos.",
+   "boton_texto": "Quiero ser voluntario",
+   "boton_whatsapp": "",
+   "boton_url": "/voluntariado.html",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 11,
+  "fields": {
+   "grupo": "naturaleza",
+   "orden": 20,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "sin-animo-de-lucro",
+   "destacada": false,
+   "nombre": "Sin ánimo de lucro",
+   "entrada": "Toda nuestra labor está orientada a proteger la vida y los bienes de la comunidad, no a generar utilidades.",
+   "puntos": "Lo que se recibe por trámites y ventas vuelve al servicio.\nSomos parte del Sistema Nacional de Bomberos de Colombia (Ley 1575 de 2012).\nAtender una emergencia nunca tiene costo para la comunidad.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 12,
+  "fields": {
+   "grupo": "naturaleza",
+   "orden": 30,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "fundados-en-2003",
+   "destacada": false,
+   "nombre": "Fundados en 2003",
+   "entrada": "Más de dos décadas de servicio continuo, formación constante y compromiso con el municipio de Restrepo.",
+   "puntos": "Cubrimos el casco urbano y la zona rural del municipio y su área de influencia.\nLa estación opera todos los días del año con personal de turno.\nCada aniversario se celebra con la comunidad que nos sostiene.",
+   "imagen": "bomberos-restrepo/23-anos-de-bomberos",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "foto",
+   "imagen_alt": "Celebración de los 23 años del Cuerpo de Bomberos Voluntarios de Restrepo.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 13,
+  "fields": {
+   "grupo": "principios",
+   "orden": 10,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "inspecciones-tecnicas-de-seguridad",
+   "destacada": false,
+   "nombre": "Honor",
+   "entrada": "Actuamos con integridad y rectitud, conscientes de que la comunidad confía su vida y sus bienes a cada uno de nosotros.",
+   "puntos": "Respondemos igual sin importar quién llame ni desde dónde.\nCuidamos la intimidad y la información de las personas que atendemos.\nEl uniforme obliga dentro y fuera del servicio.",
+   "imagen": "bomberos-restrepo/campana-certificado-bomberil",
+   "medio": "video",
+   "segundo": 2,
+   "recorte": "foto",
+   "imagen_alt": "Campaña de certificación bomberil del Cuerpo de Bomberos Voluntarios de Restrepo.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 14,
+  "fields": {
+   "grupo": "principios",
+   "orden": 20,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "sin-animo-de-lucro",
+   "destacada": false,
+   "nombre": "Abnegación",
+   "entrada": "Ponemos el bienestar de los demás por encima del propio interés: servimos de forma voluntaria, sin esperar nada a cambio.",
+   "puntos": "Los turnos se cubren en festivos, de madrugada y bajo cualquier clima.\nAcompañamos actividades de inclusión y eventos de la comunidad.\nNadie recibe pago por atender una emergencia.",
+   "imagen": "bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos",
+   "medio": "video",
+   "segundo": 4,
+   "recorte": "foto",
+   "imagen_alt": "Actividad de inclusión con personas con discapacidad en la estación de bomberos.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 15,
+  "fields": {
+   "grupo": "principios",
+   "orden": 30,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "disciplina",
+   "destacada": false,
+   "nombre": "Disciplina",
+   "entrada": "Formación permanente, protocolos y rigor operativo para responder con criterio y serenidad en cada emergencia.",
+   "puntos": "Entrenamiento continuo en incendios, rescate y atención prehospitalaria.\nRevisión del equipo antes y después de cada salida.\nMando único en la escena: una sola voz coordina la maniobra.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 16,
+  "fields": {
+   "grupo": "financiacion",
+   "orden": 10,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "recaudo-municipal",
+   "destacada": false,
+   "nombre": "Recaudo municipal",
+   "entrada": "Recursos provenientes del municipio destinados al funcionamiento y la dotación del cuerpo de bomberos.",
+   "puntos": "La sobretasa bomberil es el aporte que la ley asigna al servicio (Ley 1575 de 2012).\nCubre funcionamiento, dotación y mantenimiento de las máquinas.\nSe ejecuta bajo convenio con la administración municipal.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 17,
+  "fields": {
+   "grupo": "financiacion",
+   "orden": 20,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "sin-animo-de-lucro",
+   "destacada": false,
+   "nombre": "Donaciones y apoyos",
+   "entrada": "Aportes de personas y empresas en recursos o equipos que fortalecen nuestra capacidad de respuesta.",
+   "puntos": "Aportes en dinero, herramienta, equipo de protección o insumos médicos.\nPueden ser puntuales o recurrentes, del monto que cada quien pueda.\nAdquirir tus extintores con nosotros también sostiene el servicio.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "Quiero apoyar",
+   "boton_whatsapp": "",
+   "boton_url": "/donaciones.html",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 18,
+  "fields": {
+   "grupo": "financiacion",
+   "orden": 30,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "voluntarios",
+   "destacada": false,
+   "nombre": "Voluntariado",
+   "entrada": "El tiempo, la preparación y la entrega de quienes integran el cuerpo de bomberos son nuestro principal recurso.",
+   "puntos": "Cada bombero asume sus turnos y su formación sin remuneración.\nEs el aporte más grande y el que sostiene la operación diaria.\nSumarte al equipo también es una forma de financiar el servicio.",
+   "imagen": "bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "foto",
+   "imagen_alt": "Bomberos de Restrepo acompañando la primera Carrera de la Mujer del municipio.",
+   "boton_texto": "Ser voluntario",
+   "boton_whatsapp": "",
+   "boton_url": "/voluntariado.html",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 19,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 10,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "venta-de-extintores",
+   "destacada": false,
+   "nombre": "Venta de extintores",
+   "entrada": "Extintores certificados para vehículo, vivienda, comercio e industria, según el tipo de riesgo.",
+   "puntos": "Multipropósito ABC, CO_{2}, agua a presión o solkaflam según la actividad.\nTe indicamos la capacidad y la cantidad que exige tu establecimiento.\nSe entregan con señalización y recomendación de ubicación.",
+   "imagen": "bomberos-restrepo/flyer-venta-recarga-extintores",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer de venta y recarga de extintores de los Bomberos Voluntarios de Restrepo.",
+   "boton_texto": "Cotizar por WhatsApp",
+   "boton_whatsapp": "Hola, quiero cotizar equipos de seguridad.",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 20,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 20,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "recarga-de-extintores",
+   "destacada": false,
+   "nombre": "Recarga de extintores",
+   "entrada": "Mantenimiento y recarga periódica para que tu extintor funcione cuando más lo necesitas.",
+   "puntos": "La recarga es anual, aunque el extintor nunca se haya usado.\nRevisamos manómetro, válvula, manguera y estado del cilindro.\nUn extintor vencido no sirve en el momento de la emergencia.",
+   "imagen": "bomberos-restrepo/flyer-extintor-al-dia",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer sobre la importancia de mantener el extintor al día en el vehículo y en el establecimiento.",
+   "boton_texto": "Cotizar por WhatsApp",
+   "boton_whatsapp": "Hola, quiero cotizar equipos de seguridad.",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 21,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 30,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "camillas-y-tabla-fel",
+   "destacada": false,
+   "nombre": "Camillas y tabla FEL",
+   "entrada": "Camillas de emergencia y férula espinal larga con inmovilizadores y correas de sujeción.",
+   "puntos": "Incluye inmovilizador de cabeza y correas de tres puntos.\nExigida en botiquines empresariales y para brigadas de emergencia.\nLa entregamos con instrucción básica de uso.",
+   "imagen": "bomberos-restrepo/flyer-botiquin-tabla-fel",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 22,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 40,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "materiales-peligrosos-matpel",
+   "destacada": true,
+   "nombre": "Señalización",
+   "entrada": "Señales de evacuación, salidas de emergencia, extintores y riesgos, normalizadas y visibles.",
+   "puntos": "Rutas de evacuación, salidas y punto de encuentro.\nMaterial fotoluminiscente para zonas que quedan sin luz.\nLa ubicamos según la norma y el recorrido real del lugar.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 23,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 50,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "botiquines",
+   "destacada": false,
+   "nombre": "Botiquines",
+   "entrada": "Botiquines de primeros auxilios dotados con los elementos básicos exigidos para empresas y hogares.",
+   "puntos": "Dotación básica exigida para empresas, colegios y vehículos.\nReposición de los insumos que se vencen o se consumen.\nEntregamos la lista de contenido para que puedas revisarlo tú mismo.",
+   "imagen": "bomberos-restrepo/importancia-del-botiquin-flayer",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre la importancia de tener un botiquín dotado.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 24,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 60,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "flotadores-para-piscinas",
+   "destacada": false,
+   "nombre": "Flotadores para piscinas",
+   "entrada": "Elementos de salvamento acuático para piscinas de conjuntos, hoteles y fincas.",
+   "puntos": "Aros salvavidas con cuerda y ganchos de rescate.\nExigidos en piscinas de uso colectivo y de alquiler.\nSe instalan visibles y al alcance de cualquier persona.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 25,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 70,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "kit-de-carreteras",
+   "destacada": false,
+   "nombre": "Kit de carreteras",
+   "entrada": "Equipo de prevención vial completo para tu vehículo, conforme a la normatividad de tránsito.",
+   "puntos": "Extintor, botiquín, señales reflectivas, gato, cruceta y linterna.\nCumple lo exigido por el Código Nacional de Tránsito.\nRevísalo cada año: el extintor y los insumos del botiquín se vencen.",
+   "imagen": "bomberos-restrepo/flyer-accidentes-de-transito-fotos",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Campaña conduce con seguridad: respetar los límites de velocidad, no usar el teléfono y usar el cinturón.",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 26,
+  "fields": {
+   "grupo": "ventas",
+   "orden": 80,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "voluntarios",
+   "destacada": false,
+   "nombre": "Asesoría profesional",
+   "entrada": "Te orientamos sobre qué equipos exige tu actividad y cómo mantenerlos vigentes.",
+   "puntos": "Te decimos qué necesitas antes de que compres de más.\nRevisión en sitio para definir cantidad y ubicación de los equipos.\nAcompañamiento para llegar listo a la visita de inspección.",
+   "imagen": "bomberos-restrepo/importancia-del-extintor-flayer",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre la importancia de contar con un extintor.",
+   "boton_texto": "Ver el trámite del certificado",
+   "boton_whatsapp": "",
+   "boton_url": "#certificado",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 27,
+  "fields": {
+   "grupo": "donaciones",
+   "orden": 10,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "sin-animo-de-lucro",
+   "destacada": false,
+   "nombre": "Apoyo económico",
+   "entrada": "Un aporte único o recurrente que ayuda a cubrir equipos, formación y mantenimiento de las máquinas.",
+   "puntos": "Del monto que puedas: todo aporte suma al mismo servicio.\nSe destina a dotación, herramienta, combustible y capacitación.\nPuedes solicitar la constancia de tu aporte cuando la necesites.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "",
+   "boton_whatsapp": "",
+   "boton_url": "",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 28,
+  "fields": {
+   "grupo": "donaciones",
+   "orden": 20,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "prevencion-y-capacitacion-comunitaria",
+   "destacada": false,
+   "nombre": "Donación en especie",
+   "entrada": "Herramientas, dotación, insumos médicos o elementos útiles para la operación de la estación.",
+   "puntos": "Herramienta, equipo de protección, insumos médicos o elementos de oficina.\nEscríbenos antes: te decimos qué hace falta en este momento.\nSe recibe en la estación, en el horario que acordemos.",
+   "imagen": "",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "afiche",
+   "imagen_alt": "",
+   "boton_texto": "Coordinar una entrega",
+   "boton_whatsapp": "",
+   "boton_url": "/contacto.html",
+   "boton_estilo": "secundario"
+  }
+ },
+ {
+  "model": "sitio.tarjeta",
+  "pk": 29,
+  "fields": {
+   "grupo": "donaciones",
+   "orden": 30,
+   "visible": true,
+   "mostrar_en_inicio": false,
+   "nombre_inicio": "",
+   "icono": "voluntarios",
+   "destacada": false,
+   "nombre": "Ser voluntario",
+   "entrada": "Tu tiempo y tu vocación de servicio también son un gran aporte. Fórmate y haz parte del equipo.",
+   "puntos": "No se necesita experiencia previa: la formación la damos nosotros.\nSe combina con el trabajo o el estudio mediante turnos.\nEs una labor voluntaria y sin remuneración.",
+   "imagen": "bomberos-restrepo/foto-grupal",
+   "medio": "foto",
+   "segundo": null,
+   "recorte": "foto",
+   "imagen_alt": "Personal del Cuerpo de Bomberos Voluntarios de Restrepo formado frente a la máquina de bomberos.",
+   "boton_texto": "Quiero ser voluntario",
+   "boton_whatsapp": "",
+   "boton_url": "/voluntariado.html",
+   "boton_estilo": "primario"
+  }
+ },
+ {
+  "model": "sitio.publicacion",
+  "pk": 1,
+  "fields": {
+   "orden": 10,
+   "visible": true,
+   "titulo": "23 años protegiendo a Restrepo",
+   "texto": "Más de dos décadas de servicio voluntario, formación constante y compromiso con el municipio.",
+   "medio": "foto",
+   "segundo": null,
+   "imagen": "bomberos-restrepo/23-anos-de-bomberos",
+   "imagen_alt": "Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo.",
+   "etiqueta": "institucional",
+   "fecha": "2026",
+   "mostrar_en_inicio": true
+  }
+ },
+ {
+  "model": "sitio.publicacion",
+  "pk": 2,
+  "fields": {
+   "orden": 20,
+   "visible": true,
+   "titulo": "Acompañamiento a la Carrera de la Mujer",
+   "texto": "Apoyo y seguridad en la Primera Carrera de la Mujer, un evento deportivo y comunitario del municipio.",
+   "medio": "foto",
+   "segundo": null,
+   "imagen": "bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer",
+   "imagen_alt": "Bomberos acompañando la Primera Carrera de la Mujer en Restrepo.",
+   "etiqueta": "comunidad",
+   "fecha": "2026",
+   "mostrar_en_inicio": true
+  }
+ },
+ {
+  "model": "sitio.publicacion",
+  "pk": 3,
+  "fields": {
+   "orden": 30,
+   "visible": true,
+   "titulo": "Actividades de inclusión",
+   "texto": "Acompañamos actividades con personas con discapacidad, acercando la labor bomberil a toda la comunidad.",
+   "medio": "video",
+   "segundo": 4,
+   "imagen": "bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos",
+   "imagen_alt": "Actividad de inclusión del cuerpo de bomberos con personas con discapacidad de la comunidad.",
+   "etiqueta": "comunidad",
+   "fecha": "2026",
+   "mostrar_en_inicio": true
+  }
+ },
+ {
+  "model": "sitio.publicacion",
+  "pk": 4,
+  "fields": {
+   "orden": 40,
+   "visible": true,
+   "titulo": "Certificación bomberil",
+   "texto": "Formación y certificación permanente del personal para responder con criterio y serenidad en cada emergencia.",
+   "medio": "video",
+   "segundo": 4,
+   "imagen": "bomberos-restrepo/campana-certificado-bomberil",
+   "imagen_alt": "Bomberos voluntarios de Restrepo durante la campaña de certificación bomberil.",
+   "etiqueta": "institucional",
+   "fecha": "",
+   "mostrar_en_inicio": false
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 1,
+  "fields": {
+   "orden": 10,
+   "visible": true,
+   "galeria": "campanas",
+   "imagen": "bomberos-restrepo/flyer-incendios-forestales",
+   "medio": "foto",
+   "imagen_alt": "Campaña de prevención de incendios forestales: no prender fuegos, no arrojar colillas encendidas ni dejar vidrios en zonas secas.",
+   "etiqueta": "Ver campaña completa de prevención de incendios forestales"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 2,
+  "fields": {
+   "orden": 20,
+   "visible": true,
+   "galeria": "campanas",
+   "imagen": "bomberos-restrepo/flyer-golpes-de-calor",
+   "medio": "foto",
+   "imagen_alt": "Campaña para prevenir golpes de calor: beber agua, usar gorra, protector solar y evitar el sol entre las 11 de la mañana y las 4 de la tarde.",
+   "etiqueta": "Ver campaña completa sobre golpes de calor"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 3,
+  "fields": {
+   "orden": 30,
+   "visible": true,
+   "galeria": "campanas",
+   "imagen": "bomberos-restrepo/flyer-accidentes-de-transito-choque",
+   "medio": "foto",
+   "imagen_alt": "Campaña de prevención de accidentes de tránsito con bomberos atendiendo un vehículo siniestrado.",
+   "etiqueta": "Ver campaña completa de prevención de accidentes de tránsito"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 4,
+  "fields": {
+   "orden": 40,
+   "visible": true,
+   "galeria": "campanas",
+   "imagen": "bomberos-restrepo/flyer-seguridad-escolar",
+   "medio": "foto",
+   "imagen_alt": "Campaña de recomendaciones de seguridad para el inicio de clases: cruzar por el paso peatonal y usar el bus escolar en zonas designadas.",
+   "etiqueta": "Ver campaña completa de seguridad escolar"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 5,
+  "fields": {
+   "orden": 50,
+   "visible": true,
+   "galeria": "campanas",
+   "imagen": "bomberos-restrepo/flyer-matpel-cuartos-de-aseo",
+   "medio": "foto",
+   "imagen_alt": "Campaña sobre materiales peligrosos: no mezclar productos de limpieza, almacenarlos separados y ventilar el área.",
+   "etiqueta": "Ver campaña completa sobre materiales peligrosos en cuartos de aseo"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 6,
+  "fields": {
+   "orden": 60,
+   "visible": true,
+   "galeria": "campanas",
+   "imagen": "bomberos-restrepo/flyer-accidentes-de-transito-fotos",
+   "medio": "foto",
+   "imagen_alt": "Campaña conduce con seguridad: respetar los límites de velocidad, no usar el teléfono y utilizar el cinturón.",
+   "etiqueta": "Ver campaña completa: conduce con seguridad"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 7,
+  "fields": {
+   "orden": 10,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/foto-grupal",
+   "medio": "foto",
+   "imagen_alt": "Equipo de bomberos voluntarios de Restrepo posando frente a la estación.",
+   "etiqueta": "Ver foto grupal del equipo de bomberos"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 8,
+  "fields": {
+   "orden": 20,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/23-anos-de-bomberos",
+   "medio": "foto",
+   "imagen_alt": "Celebración de los 23 años del cuerpo de bomberos de Restrepo.",
+   "etiqueta": "Ver imagen de los 23 años de servicio"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 9,
+  "fields": {
+   "orden": 30,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer",
+   "medio": "foto",
+   "imagen_alt": "Bomberos acompañando la Primera Carrera de la Mujer en Restrepo.",
+   "etiqueta": "Ver imagen del acompañamiento a la Carrera de la Mujer"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 10,
+  "fields": {
+   "orden": 40,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos",
+   "medio": "video",
+   "imagen_alt": "Actividad de inclusión con personas con discapacidad en la estación de bomberos.",
+   "etiqueta": "Ver imagen de la actividad de inclusión"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 11,
+  "fields": {
+   "orden": 50,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/campana-certificado-bomberil",
+   "medio": "video",
+   "imagen_alt": "Personal de bomberos durante la campaña de certificación bomberil.",
+   "etiqueta": "Ver imagen de la campaña de certificación bomberil"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 12,
+  "fields": {
+   "orden": 60,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/celebracion-23-anos-de-bomberos",
+   "medio": "video",
+   "imagen_alt": "Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo.",
+   "etiqueta": "Ver imagen de la celebración de los 23 años"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 13,
+  "fields": {
+   "orden": 70,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/importancia-del-extintor-flayer",
+   "medio": "foto",
+   "imagen_alt": "Afiche de prevención sobre la importancia del extintor.",
+   "etiqueta": "Ver afiche sobre la importancia del extintor"
+  }
+ },
+ {
+  "model": "sitio.imagengaleria",
+  "pk": 14,
+  "fields": {
+   "orden": 80,
+   "visible": true,
+   "galeria": "comunidad",
+   "imagen": "bomberos-restrepo/importancia-del-botiquin-flayer",
+   "medio": "foto",
+   "imagen_alt": "Afiche de prevención sobre la importancia del botiquín de primeros auxilios.",
+   "etiqueta": "Ver afiche sobre la importancia del botiquín"
+  }
+ },
+ {
+  "model": "sitio.consejo",
+  "pk": 1,
+  "fields": {
+   "orden": 10,
+   "visible": true,
+   "icono": "uso-correcto-del-extintor",
+   "titulo": "Uso correcto del extintor",
+   "texto": "Hala el seguro, apunta a la base del fuego, presiona la palanca y mueve la descarga en abanico. Mantén tu extintor cargado, vigente y a la vista.",
+   "mostrar_en_inicio": true,
+   "texto_inicio": "Aprende a usarlo paso a paso —apunta a la base del fuego y mueve en abanico— y mantén tu extintor vigente, cargado y a la vista."
+  }
+ },
+ {
+  "model": "sitio.consejo",
+  "pk": 2,
+  "fields": {
+   "orden": 20,
+   "visible": true,
+   "icono": "botiquin-de-primeros-auxilios",
+   "titulo": "Botiquín de primeros auxilios",
+   "texto": "Ten siempre un botiquín completo en casa y en el carro: gasas, vendas, antisépticos, guantes y elementos básicos. Revísalo y repón lo vencido.",
+   "mostrar_en_inicio": true,
+   "texto_inicio": "Ten siempre un botiquín completo en casa y en el carro. Te contamos qué no puede faltar."
+  }
+ },
+ {
+  "model": "sitio.consejo",
+  "pk": 3,
+  "fields": {
+   "orden": 30,
+   "visible": true,
+   "icono": "voluntarios",
+   "titulo": "Plan de evacuación familiar",
+   "texto": "Define rutas de salida, un punto de encuentro y los teléfonos de emergencia. Practícalo con toda la familia para que todos sepan qué hacer.",
+   "mostrar_en_inicio": false,
+   "texto_inicio": ""
+  }
+ },
+ {
+  "model": "sitio.consejo",
+  "pk": 4,
+  "fields": {
+   "orden": 40,
+   "visible": true,
+   "icono": "rescate-en-alturas-y-espacios-confinados",
+   "titulo": "Incendios forestales en temporada seca",
+   "texto": "No realices quemas a cielo abierto ni arrojes colillas o vidrios al campo. En verano, el pasto seco se enciende con facilidad y el fuego se propaga rápido.",
+   "mostrar_en_inicio": false,
+   "texto_inicio": ""
+  }
+ },
+ {
+  "model": "sitio.consejo",
+  "pk": 5,
+  "fields": {
+   "orden": 50,
+   "visible": true,
+   "icono": "seguridad-electrica",
+   "titulo": "Seguridad eléctrica",
+   "texto": "Evita sobrecargar tomas y multitomas, no uses cables pelados y desconecta los aparatos al salir. Un cortocircuito es una de las causas más comunes de incendio en casa.",
+   "mostrar_en_inicio": false,
+   "texto_inicio": ""
+  }
+ },
+ {
+  "model": "sitio.consejo",
+  "pk": 6,
+  "fields": {
+   "orden": 60,
+   "visible": true,
+   "icono": "control-de-enjambres-y-fauna",
+   "titulo": "¿Qué hacer ante un enjambre?",
+   "texto": "No intentes manipularlo, golpearlo ni rociarlo. Aléjate, protege a las personas y a los animales, y llama de inmediato al 119.",
+   "mostrar_en_inicio": true,
+   "texto_inicio": "No intentes manipularlo ni rociarlo. Aléjate, protege a las personas y llama de inmediato al 119."
+  }
+ },
+ {
+  "model": "sitio.preguntafrecuente",
+  "pk": 1,
+  "fields": {
+   "orden": 10,
+   "visible": true,
+   "pregunta": "¿Cómo uso un extintor paso a paso?",
+   "respuesta": "Hala el seguro o pasador, apunta la boquilla a la base del fuego (no a las llamas), presiona la palanca y mueve la descarga en abanico de lado a lado. Hazlo siempre con una salida a tu espalda y, si el fuego crece o no lo controlas, retírate y llama al 119."
+  }
+ },
+ {
+  "model": "sitio.preguntafrecuente",
+  "pk": 2,
+  "fields": {
+   "orden": 20,
+   "visible": true,
+   "pregunta": "¿Qué debe tener un botiquín básico?",
+   "respuesta": "Gasas y vendas estériles, esparadrapo, antisépticos, guantes, tijeras y una manta o elementos para inmovilizar. Revísalo con regularidad y reemplaza lo vencido o usado. En empresas también es exigible la tabla FEL (férula espinal larga) con sus inmovilizadores y correas de sujeción."
+  }
+ },
+ {
+  "model": "sitio.preguntafrecuente",
+  "pk": 3,
+  "fields": {
+   "orden": 30,
+   "visible": true,
+   "pregunta": "¿Qué hago si veo un enjambre de abejas o avispas?",
+   "respuesta": "No lo manipules, golpees ni rocíes con agua o insecticida: eso provoca ataques. Aleja a las personas y mascotas del lugar, mantén la calma y comunícate de inmediato con la línea 119."
+  }
+ },
+ {
+  "model": "sitio.preguntafrecuente",
+  "pk": 4,
+  "fields": {
+   "orden": 40,
+   "visible": true,
+   "pregunta": "¿Los bomberos dan charlas o capacitaciones?",
+   "respuesta": "Acompañamos a la comunidad con actividades de prevención y formación para colegios, empresas y barrios. Escríbenos por WhatsApp al {whatsapp} para coordinar una charla."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 1,
+  "fields": {
+   "lugar": "inicio-quienes",
+   "imagen": "bomberos-restrepo/foto-grupal",
+   "imagen_alt": "Integrantes del cuerpo de bomberos voluntarios de Restrepo posando en la estación."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 2,
+  "fields": {
+   "lugar": "quienes-mision",
+   "imagen": "bomberos-restrepo/23-anos-de-bomberos",
+   "imagen_alt": "Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 3,
+  "fields": {
+   "lugar": "quienes-equipo",
+   "imagen": "bomberos-restrepo/foto-grupal",
+   "imagen_alt": "Equipo del cuerpo de bomberos voluntarios de Restrepo reunido frente a la estación."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 4,
+  "fields": {
+   "lugar": "certificado",
+   "imagen": "bomberos-restrepo/flyer-certificado-seguridad-humana",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo: expida su certificado de seguridad humana y prevención contra incendios, Ley 1575 de 2012, artículo 42."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 5,
+  "fields": {
+   "lugar": "transparencia",
+   "imagen": "bomberos-restrepo/flyer-venta-recarga-extintores",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre venta y recarga de extintores certificados."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 6,
+  "fields": {
+   "lugar": "prevencion-1",
+   "imagen": "bomberos-restrepo/flyer-extintor-al-dia",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre la importancia de mantener el extintor al día en el vehículo y en el establecimiento."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 7,
+  "fields": {
+   "lugar": "prevencion-2",
+   "imagen": "bomberos-restrepo/flyer-botiquin-tabla-fel",
+   "imagen_alt": "Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL en la empresa."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 8,
+  "fields": {
+   "lugar": "voluntariado",
+   "imagen": "bomberos-restrepo/23-anos-de-bomberos",
+   "imagen_alt": "Cuerpo de bomberos voluntarios de Restrepo celebrando 23 años de servicio a la comunidad."
+  }
+ },
+ {
+  "model": "sitio.imagendestacada",
+  "pk": 9,
+  "fields": {
+   "lugar": "donaciones",
+   "imagen": "bomberos-restrepo/23-anos-de-bomberos",
+   "imagen_alt": "Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 1,
+  "fields": {
+   "slug": "index",
+   "nombre": "Inicio",
+   "titulo": "Bomberos Voluntarios de Restrepo, Meta | Emergencias 119",
+   "descripcion": "Cuerpo de Bomberos Voluntarios de Restrepo (Meta), sin ánimo de lucro desde 2003. Servicios, prevención, voluntariado y certificados. Emergencias 119 · 123.",
+   "og_titulo": "Bomberos Voluntarios de Restrepo (Meta)",
+   "og_descripcion": "Voluntarios al servicio de Restrepo desde 2003. Servicios, voluntariado y cómo apoyarnos. Emergencias 119 · 123.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 2,
+  "fields": {
+   "slug": "quienes-somos",
+   "nombre": "Quiénes somos",
+   "titulo": "Quiénes somos — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Misión, visión y principios del Cuerpo de Bomberos Voluntarios de Restrepo (Meta): entidad sin ánimo de lucro al servicio de la comunidad desde 2003.",
+   "og_titulo": "Quiénes somos — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Conoce al Cuerpo de Bomberos Voluntarios de Restrepo (Meta): entidad sin ánimo de lucro al servicio de la comunidad desde 2003.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 3,
+  "fields": {
+   "slug": "servicios",
+   "nombre": "Servicios",
+   "titulo": "Servicios — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Atención de emergencias y prevención del riesgo en Restrepo, Meta: incendios, rescate, atención prehospitalaria, capacitación y más.",
+   "og_titulo": "Servicios — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Atención de emergencias y prevención del riesgo en Restrepo, Meta: incendios, rescate, atención prehospitalaria, capacitación y más.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 4,
+  "fields": {
+   "slug": "certificado-y-ventas",
+   "nombre": "Certificado y ventas",
+   "titulo": "Certificado de seguridad humana y venta de equipos | Bomberos Restrepo",
+   "descripcion": "Certificado de seguridad humana y prevención de incendios (Ley 1575 de 2012) y venta y recarga de extintores, botiquines y señalización en Restrepo, Meta.",
+   "og_titulo": "Certificado de seguridad humana y venta de equipos",
+   "og_descripcion": "Inspección y certificado de seguridad humana (Ley 1575 de 2012), venta y recarga de extintores, botiquines, camillas y señalización.",
+   "og_imagen": "bomberos-restrepo/flyer-certificado-seguridad-humana",
+   "og_imagen_alt": "Flyer del certificado de seguridad humana y prevención contra incendios de los Bomberos de Restrepo."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 5,
+  "fields": {
+   "slug": "prevencion",
+   "nombre": "Prevención",
+   "titulo": "Prevención — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Consejos de prevención que salvan vidas: uso del extintor, botiquín, plan de evacuación, incendios forestales y más.",
+   "og_titulo": "Prevención — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Consejos de prevención que salvan vidas: uso del extintor, botiquín, plan de evacuación, incendios forestales y más.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 6,
+  "fields": {
+   "slug": "comunidad",
+   "nombre": "Comunidad",
+   "titulo": "Comunidad y noticias — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Noticias, eventos y galería del Cuerpo de Bomberos Voluntarios de Restrepo, presentes en la vida del municipio.",
+   "og_titulo": "Comunidad y noticias — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Noticias, eventos y galería del Cuerpo de Bomberos Voluntarios de Restrepo, presentes en la vida del municipio.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 7,
+  "fields": {
+   "slug": "voluntariado",
+   "nombre": "Voluntariado",
+   "titulo": "Ser voluntario — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Conviértete en bombero voluntario de Restrepo. Sin experiencia previa: te formamos. Postúlate hoy.",
+   "og_titulo": "Ser voluntario — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Conviértete en bombero voluntario de Restrepo. Sin experiencia previa: te formamos. Postúlate hoy.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 8,
+  "fields": {
+   "slug": "donaciones",
+   "nombre": "Donaciones",
+   "titulo": "Donaciones — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Apoya a los Bomberos Voluntarios de Restrepo con recursos, equipos o tu tiempo como voluntario.",
+   "og_titulo": "Donaciones — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Apoya a los Bomberos Voluntarios de Restrepo con recursos, equipos o tu tiempo como voluntario.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 9,
+  "fields": {
+   "slug": "contacto",
+   "nombre": "Contacto",
+   "titulo": "Contacto — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Comunícate con los Bomberos Voluntarios de Restrepo (Meta). Estación Calle 10 #2A, barrio La Plazuela. Emergencias 119 · 123.",
+   "og_titulo": "Contacto — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Comunícate con los Bomberos Voluntarios de Restrepo (Meta). Estación Calle 10 #2A, barrio La Plazuela. Emergencias 119 · 123.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.pagina",
+  "pk": 10,
+  "fields": {
+   "slug": "politica-de-datos",
+   "nombre": "Política de datos",
+   "titulo": "Política de tratamiento de datos — Bomberos Voluntarios de Restrepo (Meta)",
+   "descripcion": "Política de tratamiento de datos personales (Ley 1581 de 2012) del Cuerpo de Bomberos Voluntarios de Restrepo.",
+   "og_titulo": "Política de tratamiento de datos — Bomberos Voluntarios de Restrepo",
+   "og_descripcion": "Política de tratamiento de datos personales (Ley 1581 de 2012) del Cuerpo de Bomberos Voluntarios de Restrepo.",
+   "og_imagen": "bomberos-restrepo/foto-grupal",
+   "og_imagen_alt": "Equipo de bomberos voluntarios de Restrepo frente a la estación y sus máquinas."
+  }
+ },
+ {
+  "model": "sitio.configuracionsitio",
+  "pk": 1,
+  "fields": {}
+ }
+]

@@ -9,6 +9,8 @@ antes de cada despliegue.
 | `auditoria_responsive.mjs` | 11 páginas × 8 anchos (320, 360, 390, 768, 1024, 1280, 1440, 1920). Mide desborde horizontal, objetivos táctiles < 44 px, texto < 16 px, alto de la barra fija y posición de la CTA. Captura el primer pantallazo (y la página completa en 360/390/768/1440), el menú abierto y la ventana de detalle. Escribe `metrics.json`. |
 | `resumen.mjs` | Convierte `metrics.json` en un resumen legible. |
 | `perf.mjs` | FCP, LCP y CLS a 360×800 con red "4G lenta" emulada y CPU ×4. Es una medición propia, **no Lighthouse**. |
+| `texto_visible.mjs` | Spec 003. Vuelca por página el texto visible, todos los nodos de texto, `id`, enlaces, imágenes, metadatos, formularios y JSON-LD, con el JavaScript de la página apagado. Se comparan dos volcados (web estática y Django) con `git diff --no-index` (CE-01, CE-03). |
+| `estructura_html.py` | Spec 003. Compara elemento por elemento la etiqueta, las clases, los atributos y cada SVG del `<body>` de `web/` contra Django. Encuentra lo que no se lee, como un icono roto. Python con `bs4` y `lxml`. |
 
 ## Uso
 

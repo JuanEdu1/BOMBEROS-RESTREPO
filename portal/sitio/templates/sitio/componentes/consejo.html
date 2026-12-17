@@ -1,0 +1,8 @@
+{% load sitio %}{# Consejo de prevención. Variables: c, en_inicio, columnas, paso. #}
+          <li class="card card--tip reveal"{% retraso forloop.counter0 columnas paso %}>
+            <span class="card__icon card__icon--accent" aria-hidden="true">
+              {% icono c.icono 26 %}
+            </span>
+            <h3 class="card__title">{{ c.titulo }}</h3>
+            <p class="card__text">{% if en_inicio and c.texto_inicio %}{% texto_simple c.texto_inicio %}{% else %}{% texto_simple c.texto True %}{% endif %}</p>
+          </li>

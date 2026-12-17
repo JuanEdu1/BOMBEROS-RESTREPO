@@ -1,5 +1,5 @@
 {% extends "sitio/base.html" %}
-{% block contenido %}
+{% load l10n %}{% load sitio %}{% block contenido %}
 <!-- =================== PAGE HERO =================== -->
 <section class="page-hero">
   <div class="page-hero__chevrons" aria-hidden="true"></div>
@@ -24,19 +24,19 @@
 <section class="section">
   <div class="container split">
     <div class="split__media reveal">
-      <div class="framed">
+      {% with d=destacadas.donaciones %}<div class="framed">
         <img
-          src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/23-anos-de-bomberos"
-          srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/23-anos-de-bomberos 640w,
-                  https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/23-anos-de-bomberos 960w"
+          src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/{{ d.imagen }}"
+          srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/{{ d.imagen }} 640w,
+                  https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/{{ d.imagen }} 960w"
           sizes="(min-width: 768px) 45vw, 90vw"
-          alt="Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo."
+          alt="{{ d.imagen_alt }}"
           width="800" height="600" loading="lazy" decoding="async" />
         <span class="framed__badge">
-          <strong>+<span data-years-since="2003">23</span></strong> años
+          <strong>+<span data-years-since="{{ config.anio_fundacion|unlocalize }}">{{ anios_de_servicio }}</span></strong> años
           <small>al servicio de Restrepo</small>
         </span>
-      </div>
+      </div>{% endwith %}
     </div>
 
     <div class="split__body reveal" data-reveal-delay="80">
@@ -105,68 +105,8 @@
     </header>
 
     <ul class="grid grid--tiles">
-      <li class="tile-item reveal">
-        <h3 class="tile__heading">
-          <button class="tile" type="button" aria-haspopup="dialog">
-            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
-            <span class="tile__label">Apoyo económico</span>
-          </button>
-        </h3>
-        <div class="tile__detail">
-          <p class="modal__lead">Un aporte único o recurrente que ayuda a cubrir equipos, formación y mantenimiento de las máquinas.</p>
-          <ul class="modal-points">
-            <li>Del monto que puedas: todo aporte suma al mismo servicio.</li>
-            <li>Se destina a dotación, herramienta, combustible y capacitación.</li>
-            <li>Puedes solicitar la constancia de tu aporte cuando la necesites.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="tile-item reveal" data-reveal-delay="40">
-        <h3 class="tile__heading">
-          <button class="tile" type="button" aria-haspopup="dialog">
-            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.97 0 9-1.79 9-4V6c0-2.21-4.03-4-9-4S3 3.79 3 6v12c0 2.21 4.03 4 9 4Z"/><path d="M3 6c0 2.21 4.03 4 9 4s9-1.79 9-4"/><path d="M3 12c0 2.21 4.03 4 9 4s9-1.79 9-4"/></svg></span>
-            <span class="tile__label">Donación en especie</span>
-          </button>
-        </h3>
-        <div class="tile__detail">
-          <p class="modal__lead">Herramientas, dotación, insumos médicos o elementos útiles para la operación de la estación.</p>
-          <ul class="modal-points">
-            <li>Herramienta, equipo de protección, insumos médicos o elementos de oficina.</li>
-            <li>Escríbenos antes: te decimos qué hace falta en este momento.</li>
-            <li>Se recibe en la estación, en el horario que acordemos.</li>
-          </ul>
-          <div class="modal__cta">
-            <a class="btn btn--secondary" href="/contacto.html">Coordinar una entrega</a>
-          </div>
-        </div>
-      </li>
-      <li class="tile-item reveal" data-reveal-delay="80">
-        <h3 class="tile__heading">
-          <button class="tile" type="button" aria-haspopup="dialog">
-            <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg></span>
-            <span class="tile__label">Ser voluntario</span>
-          </button>
-        </h3>
-        <div class="tile__detail">
-          <p class="modal__lead">Tu tiempo y tu vocación de servicio también son un gran aporte. Fórmate y haz parte del equipo.</p>
-          <ul class="modal-points">
-            <li>No se necesita experiencia previa: la formación la damos nosotros.</li>
-            <li>Se combina con el trabajo o el estudio mediante turnos.</li>
-            <li>Es una labor voluntaria y sin remuneración.</li>
-          </ul>
-          <figure class="modal-figure">
-            <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1400/v1/bomberos-restrepo/foto-grupal" target="_blank" rel="noopener">
-              <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/foto-grupal"
-                alt="Personal del Cuerpo de Bomberos Voluntarios de Restrepo formado frente a la máquina de bomberos." width="800" height="533" loading="lazy" decoding="async" />
-            </a>
-            <figcaption>Toca la imagen para verla completa.</figcaption>
-          </figure>
-          <div class="modal__cta">
-            <a class="btn btn--primary" href="/voluntariado.html">Quiero ser voluntario</a>
-          </div>
-        </div>
-      </li>
-    </ul>
+{% for t in tarjetas.donaciones %}{% include "sitio/componentes/tarjeta.html" with columnas=3 %}{% endfor %}
+        </ul>
 
     <div class="services__foot reveal" data-reveal-delay="120">
       <p class="services__foot-text">
@@ -199,15 +139,15 @@
         <li>
           <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           <span><strong>WhatsApp.</strong>
-            <a href="https://wa.me/573103997890?text=Hola%2C%20quiero%20hacer%20una%20donaci%C3%B3n%20a%20los%20bomberos." target="_blank" rel="noopener">310 399 7890</a></span>
+            <a href="https://wa.me/{{ config.whatsapp }}?text=Hola%2C%20quiero%20hacer%20una%20donaci%C3%B3n%20a%20los%20bomberos." target="_blank" rel="noopener">{{ config.telefono }}</a></span>
         </li>
         <li>
           <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span><strong>Correo.</strong> <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></span>
+          <span><strong>Correo.</strong> <a href="mailto:{{ config.correo }}">{{ config.correo }}</a></span>
         </li>
         <li>
           <svg class="ico ico--check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span><strong>En la estación.</strong> Calle 10 #2A, barrio La Plazuela, Restrepo (Meta).</span>
+          <span><strong>En la estación.</strong> {{ config.direccion }}, barrio {{ config.barrio }}, Restrepo (Meta).</span>
         </li>
       </ul>
 
@@ -220,7 +160,7 @@
       <div class="copybox" style="margin-top: var(--space-3)">
         <span>
           <span class="copybox__label">NIT</span>
-          <span class="copybox__val">822006554-8</span>
+          <span class="copybox__val">{{ config.nit }}</span>
         </span>
       </div>
 
@@ -245,7 +185,7 @@
       <a class="btn btn--primary btn--lg" href="/contacto.html">
         <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
       Quiero apoyar</a>
-      <p class="cta-band__note">o llámanos al <a href="tel:+573103997890">310 399 7890</a></p>
+      <p class="cta-band__note">o llámanos al <a href="tel:{{ config.telefono_e164 }}">{{ config.telefono }}</a></p>
     </div>
   </div>
 </section>

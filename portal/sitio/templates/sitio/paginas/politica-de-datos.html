@@ -1,5 +1,5 @@
 {% extends "sitio/base.html" %}
-{% block contenido %}
+{% load l10n %}{% block contenido %}
     <!-- =================== PAGE HERO =================== -->
     <section class="page-hero">
       <div class="page-hero__chevrons" aria-hidden="true"></div>
@@ -40,10 +40,10 @@
           <ul class="bullets">
             <li><strong>Entidad:</strong> Cuerpo de Bomberos Voluntarios Restrepo Meta. Entidad sin ánimo de
               lucro conformada por voluntarios.</li>
-            <li><strong>NIT:</strong> 822006554-8.</li>
-            <li><strong>Dirección:</strong> Calle 10 #2A, barrio La Plazuela, Restrepo, Meta, Colombia.</li>
-            <li><strong>Teléfono:</strong> <a href="tel:+573103997890">310 399 7890</a>.</li>
-            <li><strong>Correo de contacto:</strong> <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></li>
+            <li><strong>NIT:</strong> {{ config.nit }}.</li>
+            <li><strong>Dirección:</strong> {{ config.direccion }}, barrio {{ config.barrio }}, Restrepo, Meta, Colombia.</li>
+            <li><strong>Teléfono:</strong> <a href="tel:{{ config.telefono_e164 }}">{{ config.telefono }}</a>.</li>
+            <li><strong>Correo de contacto:</strong> <a href="mailto:{{ config.correo }}">{{ config.correo }}</a></li>
           </ul>
 
           <h2>2. Finalidad del tratamiento</h2>
@@ -81,9 +81,9 @@
           <p>Para conocer, actualizar, rectificar o suprimir tus datos, o revocar la autorización, puedes
             comunicarte con la entidad a través de los siguientes canales:</p>
           <ul class="bullets">
-            <li>Llamando o escribiendo al teléfono <a href="tel:+573103997890">310 399 7890</a>.</li>
-            <li>Acercándote a la estación en Calle 10 #2A, barrio La Plazuela, Restrepo, Meta.</li>
-            <li>Al correo <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a>.</li>
+            <li>Llamando o escribiendo al teléfono <a href="tel:{{ config.telefono_e164 }}">{{ config.telefono }}</a>.</li>
+            <li>Acercándote a la estación en {{ config.direccion }}, barrio {{ config.barrio }}, Restrepo, Meta.</li>
+            <li>Al correo <a href="mailto:{{ config.correo }}">{{ config.correo }}</a>.</li>
           </ul>
           <p>Atenderemos tu solicitud en los plazos establecidos por la normativa vigente.</p>
 

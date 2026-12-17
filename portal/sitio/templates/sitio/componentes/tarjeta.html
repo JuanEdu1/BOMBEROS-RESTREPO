@@ -1,0 +1,30 @@
+{% load sitio %}{# Tarjeta con su detalle oculto: main.js clona .tile__detail en la ventana. Variables: t, columnas, en_inicio. #}
+      <li class="tile-item reveal"{% retraso forloop.counter0 columnas %}>
+        <h3 class="tile__heading">
+          <button class="tile" type="button" aria-haspopup="dialog">
+            <span class="tile__icon{% if t.destacada %} tile__icon--accent{% endif %}" aria-hidden="true">{% icono t.icono 26 %}</span>
+            <span class="tile__label">{% if en_inicio and t.nombre_inicio %}{{ t.nombre_inicio }}{% else %}{{ t.nombre }}{% endif %}</span>
+          </button>
+        </h3>
+        <div class="tile__detail">
+          <p class="modal__lead">{% texto_simple t.entrada %}</p>
+          {% if t.puntos %}<ul class="modal-points">
+            {% for punto in t.lista_puntos %}<li>{% texto_simple punto %}</li>
+            {% endfor %}</ul>{% endif %}
+          {% if t.imagen %}<figure class="modal-figure">
+            {% if t.recorte == "afiche" %}<a href="{% cld t.imagen 'f_auto,q_auto,w_1200' t.medio %}" target="_blank" rel="noopener">
+              <img src="{% cld t.imagen 'f_auto,q_auto,w_800' t.medio t.segundo %}"
+                alt="{{ t.imagen_alt }}" width="800" height="1067" loading="lazy" decoding="async" />
+            </a>{% else %}<a href="{% cld t.imagen 'f_auto,q_auto,w_1400' t.medio %}" target="_blank" rel="noopener">
+              <img src="{% cld t.imagen 'f_auto,q_auto,w_800,ar_3:2,c_fill,g_auto' t.medio t.segundo %}"
+                alt="{{ t.imagen_alt }}" width="800" height="533" loading="lazy" decoding="async" />
+            </a>{% endif %}
+            <figcaption>Toca la imagen para verla completa.</figcaption>
+          </figure>{% endif %}
+          {% if t.boton_texto %}<div class="modal__cta">
+            <a class="btn btn--{% if t.boton_estilo == 'primario' %}primary{% else %}secondary{% endif %}" href="{% if t.boton_whatsapp %}{% whatsapp t.boton_whatsapp %}{% else %}{{ t.boton_url }}{% endif %}"{% if t.boton_externo %} target="_blank" rel="noopener"{% endif %}>{{ t.boton_texto }}</a>
+          </div>{% elif en_inicio %}<div class="modal__cta">
+            <a class="btn btn--secondary" href="{% url 'sitio:pagina' 'servicios' %}">Ver todos los servicios</a>
+          </div>{% endif %}
+        </div>
+      </li>

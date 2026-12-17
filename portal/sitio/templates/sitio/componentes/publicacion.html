@@ -1,0 +1,23 @@
+{% load sitio %}{# Publicación. En Inicio va enlazada a Comunidad, con fecha y «Leer más». Variables: p, en_inicio, paso. #}
+          <li class="card card--post reveal"{% retraso forloop.counter0 4 paso %}>
+            {% if en_inicio %}<a class="card__link" href="{% url 'sitio:pagina' 'comunidad' %}">{% else %}<div class="card__link">{% endif %}
+              <div class="card__media">
+                <img src="{% if p.medio == 'video' %}{% cld p.imagen 'f_auto,q_auto,w_640,ar_3:2,c_fill' p.medio p.segundo %}{% else %}{% cld p.imagen 'f_auto,q_auto,w_640,ar_3:2,c_fill,g_auto' %}{% endif %}"
+                  alt="{{ p.imagen_alt }}"
+                  width="600" height="400" loading="lazy" decoding="async" />
+                {% if p.etiqueta == "institucional" %}<span class="badge badge--inst">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  Institucional</span>{% else %}<span class="badge badge--comm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
+                  Comunidad</span>{% endif %}
+              </div>
+              <div class="card__body">
+                {% if en_inicio and p.fecha %}<time class="card__date" datetime="{{ p.fecha }}">{{ p.fecha }}</time>
+                {% endif %}<h3 class="card__title">{{ p.titulo }}</h3>
+                <p class="card__text">{% texto_simple p.texto %}</p>
+                {% if en_inicio %}<span class="card__more">Leer más
+                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </span>{% endif %}
+              </div>
+            {% if en_inicio %}</a>{% else %}</div>{% endif %}
+          </li>

@@ -1,5 +1,5 @@
 {% extends "sitio/base.html" %}
-{% block precargas %}
+{% load l10n %}{% load sitio %}{% block precargas %}
   <link rel="preload" as="image" fetchpriority="high"
     href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1280/v1/bomberos-restrepo/foto-grupal"
     imagesrcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_768/v1/bomberos-restrepo/foto-grupal 768w,
@@ -25,7 +25,7 @@
       <div class="hero__chevrons" aria-hidden="true"></div>
 
       <div class="container hero__content">
-        <p class="kicker kicker--light">Cuerpo de Bomberos Voluntarios · Fundado en 2003</p>
+        <p class="kicker kicker--light">Cuerpo de Bomberos Voluntarios · Fundado en {{ config.anio_fundacion|unlocalize }}</p>
         <h1 class="hero__title">Voluntarios al servicio de <span class="text-accent hero__place">Restrepo</span></h1>
         <p class="hero__lede">Una entidad sin ánimo de lucro que vive para servir a los demás:
           atención de emergencias, prevención y acompañamiento a la comunidad del municipio de Restrepo, Meta.</p>
@@ -49,11 +49,11 @@
     <section class="stats" aria-label="Cifras del cuerpo de bomberos">
       <div class="container stats__grid">
         <div class="stat reveal">
-          <span class="stat__num" data-count="2003" data-suffix="" data-plain="true">2003</span>
+          <span class="stat__num" data-count="{{ config.anio_fundacion|unlocalize }}" data-suffix="" data-plain="true">{{ config.anio_fundacion|unlocalize }}</span>
           <span class="stat__label">Año de fundación</span>
         </div>
         <div class="stat reveal" data-reveal-delay="60">
-          <span class="stat__num" data-count="23" data-suffix="" data-years-since="2003">23</span>
+          <span class="stat__num" data-count="23" data-suffix="" data-years-since="{{ config.anio_fundacion|unlocalize }}">{{ anios_de_servicio }}</span>
           <span class="stat__label">Años sirviendo a Restrepo</span>
         </div>
         <div class="stat reveal" data-reveal-delay="120">
@@ -78,150 +78,8 @@
         </header>
 
         <ul class="grid grid--tiles">
-          <li class="tile-item reveal">
-            <h3 class="tile__heading">
-              <button class="tile" type="button" aria-haspopup="dialog">
-                <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
-                <span class="tile__label">Incendios estructurales</span>
-              </button>
-            </h3>
-            <div class="tile__detail">
-              <p class="modal__lead">Control y extinción de incendios en viviendas, comercios e infraestructura del municipio.</p>
-              <ul class="modal-points">
-                <li>Salida inmediata con máquina y personal de turno al recibir la alerta.</li>
-                <li>Búsqueda y rescate de las personas que queden dentro de la estructura.</li>
-                <li>Enfriamiento y remoción posterior para evitar que el fuego reinicie.</li>
-                <li><strong>Nunca abras una puerta caliente</strong>: sal, cierra y llama al 119.</li>
-              </ul>
-              <div class="modal__cta">
-                <a class="btn btn--secondary" href="/servicios.html">Ver todos los servicios</a>
-              </div>
-            </div>
-          </li>
-          <li class="tile-item reveal" data-reveal-delay="40">
-            <h3 class="tile__heading">
-              <button class="tile" type="button" aria-haspopup="dialog">
-                <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></span>
-                <span class="tile__label">Incendios forestales</span>
-              </button>
-            </h3>
-            <div class="tile__detail">
-              <p class="modal__lead">Atención de conatos e incendios de cobertura vegetal en zona rural y en ladera.</p>
-              <ul class="modal-points">
-                <li>Ataque con herramienta manual y apertura de líneas de defensa.</li>
-                <li>Trabajo coordinado con la comunidad rural y las autoridades ambientales.</li>
-                <li>La quema para limpiar terrenos es la causa más frecuente: evítala.</li>
-              </ul>
-              <figure class="modal-figure">
-                <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-incendios-forestales" target="_blank" rel="noopener">
-                  <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-incendios-forestales"
-                    alt="Campaña de prevención de incendios forestales de los Bomberos de Restrepo: no prender fuegos, no arrojar colillas encendidas ni dejar vidrios en zonas secas." width="800" height="1067" loading="lazy" decoding="async" />
-                </a>
-                <figcaption>Toca la imagen para verla completa.</figcaption>
-              </figure>
-              <div class="modal__cta">
-                <a class="btn btn--secondary" href="/servicios.html">Ver todos los servicios</a>
-              </div>
-            </div>
-          </li>
-          <li class="tile-item reveal" data-reveal-delay="80">
-            <h3 class="tile__heading">
-              <button class="tile" type="button" aria-haspopup="dialog">
-                <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h5v5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg></span>
-                <span class="tile__label">Atención prehospitalaria</span>
-              </button>
-            </h3>
-            <div class="tile__detail">
-              <p class="modal__lead">Primeros auxilios y estabilización inicial de personas lesionadas hasta que llega el traslado.</p>
-              <ul class="modal-points">
-                <li>Valoración, control de hemorragias e inmovilización de lesiones.</li>
-                <li>Movilización segura en camilla o tabla FEL cuando se requiere.</li>
-                <li>Un botiquín en casa y en el carro resuelve los primeros minutos.</li>
-              </ul>
-              <figure class="modal-figure">
-                <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-botiquin-tabla-fel" target="_blank" rel="noopener">
-                  <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-botiquin-tabla-fel"
-                    alt="Flyer de los Bomberos de Restrepo sobre el botiquín de primeros auxilios y la tabla FEL." width="800" height="1067" loading="lazy" decoding="async" />
-                </a>
-                <figcaption>Toca la imagen para verla completa.</figcaption>
-              </figure>
-              <div class="modal__cta">
-                <a class="btn btn--secondary" href="/servicios.html">Ver todos los servicios</a>
-              </div>
-            </div>
-          </li>
-          <li class="tile-item reveal">
-            <h3 class="tile__heading">
-              <button class="tile" type="button" aria-haspopup="dialog">
-                <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
-                <span class="tile__label">Rescate vehicular</span>
-              </button>
-            </h3>
-            <div class="tile__detail">
-              <p class="modal__lead">Liberación y atención de personas atrapadas en accidentes de tránsito.</p>
-              <ul class="modal-points">
-                <li>Estabilización del vehículo y control del riesgo de incendio.</li>
-                <li>Excarcelación con equipo hidráulico y atención simultánea del lesionado.</li>
-                <li>Si presencias un accidente, <strong>no muevas a los heridos</strong>: llama al 119.</li>
-              </ul>
-              <figure class="modal-figure">
-                <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-accidentes-de-transito-choque" target="_blank" rel="noopener">
-                  <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-accidentes-de-transito-choque"
-                    alt="Campaña de prevención de accidentes de tránsito con bomberos atendiendo un vehículo siniestrado." width="800" height="1067" loading="lazy" decoding="async" />
-                </a>
-                <figcaption>Toca la imagen para verla completa.</figcaption>
-              </figure>
-              <div class="modal__cta">
-                <a class="btn btn--secondary" href="/servicios.html">Ver todos los servicios</a>
-              </div>
-            </div>
-          </li>
-          <li class="tile-item reveal" data-reveal-delay="40">
-            <h3 class="tile__heading">
-              <button class="tile" type="button" aria-haspopup="dialog">
-                <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08 12 11"/></svg></span>
-                <span class="tile__label">Rescate en alturas</span>
-              </button>
-            </h3>
-            <div class="tile__detail">
-              <p class="modal__lead">Acceso y evacuación en alturas y espacios confinados de difícil acceso.</p>
-              <ul class="modal-points">
-                <li>Maniobras con cuerdas en taludes, torres, techos y estructuras.</li>
-                <li>Rescate en tanques, pozos y espacios con poco oxígeno.</li>
-                <li>Personal con formación específica y equipo de protección certificado.</li>
-              </ul>
-              <div class="modal__cta">
-                <a class="btn btn--secondary" href="/servicios.html">Ver todos los servicios</a>
-              </div>
-            </div>
-          </li>
-          <li class="tile-item reveal" data-reveal-delay="80">
-            <h3 class="tile__heading">
-              <button class="tile" type="button" aria-haspopup="dialog">
-                <span class="tile__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.97 0 9-1.79 9-4V6c0-2.21-4.03-4-9-4S3 3.79 3 6v12c0 2.21 4.03 4 9 4Z"/><path d="M3 6c0 2.21 4.03 4 9 4s9-1.79 9-4"/><path d="M3 12c0 2.21 4.03 4 9 4s9-1.79 9-4"/></svg></span>
-                <span class="tile__label">Prevención y capacitación</span>
-              </button>
-            </h3>
-            <div class="tile__detail">
-              <p class="modal__lead">Charlas, simulacros y formación para la comunidad, los colegios y las empresas.</p>
-              <ul class="modal-points">
-                <li>Conformación de brigadas, planes de evacuación y uso del extintor.</li>
-                <li>Jornadas en colegios, juntas de acción comunal y empresas.</li>
-                <li>Se agenda con anticipación según la disponibilidad del personal.</li>
-              </ul>
-              <figure class="modal-figure">
-                <a href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/flyer-seguridad-escolar" target="_blank" rel="noopener">
-                  <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/flyer-seguridad-escolar"
-                    alt="Campaña de seguridad escolar: cruzar por el paso peatonal y usar el bus escolar en las zonas designadas." width="800" height="1067" loading="lazy" decoding="async" />
-                </a>
-                <figcaption>Toca la imagen para verla completa.</figcaption>
-              </figure>
-              <div class="modal__cta">
-                <a class="btn btn--secondary" href="/contacto.html">Solicitar una capacitación</a>
-              </div>
-            </div>
-          </li>
-        </ul>
+{% for t in tarjetas_inicio %}{% include "sitio/componentes/tarjeta.html" with columnas=3 en_inicio=True %}{% endfor %}
+    </ul>
 
         <div class="services__foot services__foot--neutral reveal" style="margin-bottom:var(--space-5)">
           <p class="services__foot-text">
@@ -249,19 +107,19 @@
     <section class="section section--surface" id="quienes-somos">
       <div class="container split">
         <div class="split__media reveal">
-          <div class="framed">
+          {% with d=destacadas.inicio_quienes %}<div class="framed">
             <img
-              src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/bomberos-restrepo/foto-grupal"
-              srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/bomberos-restrepo/foto-grupal 640w,
-                      https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/bomberos-restrepo/foto-grupal 960w"
+              src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_800/v1/{{ d.imagen }}"
+              srcset="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640/v1/{{ d.imagen }} 640w,
+                      https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_960/v1/{{ d.imagen }} 960w"
               sizes="(min-width: 768px) 45vw, 90vw"
-              alt="Integrantes del cuerpo de bomberos voluntarios de Restrepo posando en la estación."
+              alt="{{ d.imagen_alt }}"
               width="800" height="600" loading="lazy" decoding="async" />
             <span class="framed__badge">
-              <strong>+<span data-years-since="2003">23</span></strong> años
+              <strong>+<span data-years-since="{{ config.anio_fundacion|unlocalize }}">{{ anios_de_servicio }}</span></strong> años
               <small>al servicio de Restrepo</small>
             </span>
-          </div>
+          </div>{% endwith %}
         </div>
 
         <div class="split__body reveal" data-reveal-delay="80">
@@ -307,7 +165,7 @@
             poster="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_640,so_2/v1/bomberos-restrepo/campana-certificado-bomberil.jpg">
             <source src="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto/v1/bomberos-restrepo/campana-certificado-bomberil.mp4" type="video/mp4" />
             Tu navegador no admite video HTML5. Puedes ver nuestro contenido en
-            <a href="https://www.facebook.com/bomberos.restrepometa" target="_blank" rel="noopener">Facebook</a>.
+            <a href="{{ config.facebook }}" target="_blank" rel="noopener">Facebook</a>.
           </video>
           <button class="video__play" id="videoPlay" type="button" aria-label="Reproducir video del cuerpo de bomberos">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l13-7.5a1 1 0 0 0 0-1.72l-13-7.5A1 1 0 0 0 6 4.5z"/></svg>
@@ -350,7 +208,7 @@
           <a class="btn btn--on-red btn--lg" href="/voluntariado.html">
             <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/><path d="M19 8v6"/></svg>
           Postularme ahora</a>
-          <p class="cta-band__note">o escríbenos por WhatsApp al <a href="https://wa.me/573103997890" target="_blank" rel="noopener">310 399 7890</a></p>
+          <p class="cta-band__note">o escríbenos por WhatsApp al <a href="https://wa.me/{{ config.whatsapp }}" target="_blank" rel="noopener">{{ config.telefono }}</a></p>
         </div>
       </div>
     </section>
@@ -366,68 +224,7 @@
         </header>
 
         <ul class="grid grid--posts">
-          <li class="card card--post reveal">
-            <a class="card__link" href="/comunidad.html">
-              <div class="card__media">
-                <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/23-anos-de-bomberos"
-                  alt="Celebración de los 23 años del cuerpo de bomberos voluntarios de Restrepo."
-                  width="600" height="400" loading="lazy" decoding="async" />
-                <span class="badge badge--inst">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                  Institucional</span>
-              </div>
-              <div class="card__body">
-                <time class="card__date" datetime="2026">2026</time>
-                <h3 class="card__title">23 años protegiendo a Restrepo</h3>
-                <p class="card__text">Más de dos décadas de servicio voluntario, formación constante y compromiso con el municipio.</p>
-                <span class="card__more">Leer más
-                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </span>
-              </div>
-            </a>
-          </li>
-
-          <li class="card card--post reveal" data-reveal-delay="60">
-            <a class="card__link" href="/comunidad.html">
-              <div class="card__media">
-                <img src="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_640,ar_3:2,c_fill,g_auto/v1/bomberos-restrepo/acompanamiento-primera-carrera-de-la-mujer-mujer"
-                  alt="Bomberos acompañando la Primera Carrera de la Mujer en Restrepo."
-                  width="600" height="400" loading="lazy" decoding="async" />
-                <span class="badge badge--comm">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
-                  Comunidad</span>
-              </div>
-              <div class="card__body">
-                <time class="card__date" datetime="2026">2026</time>
-                <h3 class="card__title">Acompañamiento a la Carrera de la Mujer</h3>
-                <p class="card__text">Apoyo y seguridad en la Primera Carrera de la Mujer, un evento deportivo y comunitario del municipio.</p>
-                <span class="card__more">Leer más
-                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </span>
-              </div>
-            </a>
-          </li>
-
-          <li class="card card--post reveal" data-reveal-delay="120">
-            <a class="card__link" href="/comunidad.html">
-              <div class="card__media">
-                <img src="https://res.cloudinary.com/dxpt1bcki/video/upload/f_auto,q_auto,w_640,ar_3:2,c_fill,so_4/v1/bomberos-restrepo/actividad-personas-con-discapacidad-en-bomberos.jpg"
-                  alt="Actividad de inclusión del cuerpo de bomberos con personas con discapacidad de la comunidad."
-                  width="600" height="400" loading="lazy" decoding="async" />
-                <span class="badge badge--comm">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
-                  Comunidad</span>
-              </div>
-              <div class="card__body">
-                <time class="card__date" datetime="2026">2026</time>
-                <h3 class="card__title">Actividades de inclusión</h3>
-                <p class="card__text">Acompañamos actividades con personas con discapacidad, acercando la labor bomberil a toda la comunidad.</p>
-                <span class="card__more">Leer más
-                  <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </span>
-              </div>
-            </a>
-          </li>
+{% for p in publicaciones_inicio %}{% include "sitio/componentes/publicacion.html" with en_inicio=True paso=60 %}{% endfor %}
         </ul>
       </div>
     </section>
@@ -442,27 +239,7 @@
         </header>
 
         <ul class="grid grid--prevention">
-          <li class="card card--tip reveal">
-            <span class="card__icon card__icon--accent" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6.5V3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.5"/><path d="M9 18h8"/><path d="M18 3h-3"/><path d="M11 3a6 6 0 0 0-6 6v11"/><path d="M5 13h4"/><path d="M17 10a4 4 0 0 0-8 0v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1Z"/></svg>
-            </span>
-            <h3 class="card__title">Uso correcto del extintor</h3>
-            <p class="card__text">Aprende a usarlo paso a paso —apunta a la base del fuego y mueve en abanico— y mantén tu extintor vigente, cargado y a la vista.</p>
-          </li>
-          <li class="card card--tip reveal" data-reveal-delay="60">
-            <span class="card__icon card__icon--accent" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h2"/><path d="M12 11v2"/><path d="M9.5 4h5a2 2 0 0 1 2 2v.5h.5a3 3 0 0 1 3 3V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.5a3 3 0 0 1 3-3h.5V6a2 2 0 0 1 2-2Z"/></svg>
-            </span>
-            <h3 class="card__title">Botiquín de primeros auxilios</h3>
-            <p class="card__text">Ten siempre un botiquín completo en casa y en el carro. Te contamos qué no puede faltar.</p>
-          </li>
-          <li class="card card--tip reveal" data-reveal-delay="120">
-            <span class="card__icon card__icon--accent" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
-            </span>
-            <h3 class="card__title">¿Qué hacer ante un enjambre?</h3>
-            <p class="card__text">No intentes manipularlo ni rociarlo. Aléjate, protege a las personas y llama de inmediato al 119.</p>
-          </li>
+{% for c in consejos_inicio %}{% include "sitio/componentes/consejo.html" with en_inicio=True columnas=3 paso=60 %}{% endfor %}
         </ul>
       </div>
     </section>
@@ -505,11 +282,11 @@
             <ul class="contact__list">
               <li>
                 <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-                <div><span class="contact__label">Estación</span> Calle 10 #2A, barrio La Plazuela, Restrepo, Meta</div>
+                <div><span class="contact__label">Estación</span> {{ config.direccion }}, barrio {{ config.barrio }}, Restrepo, Meta</div>
               </li>
               <li>
                 <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-                <div><span class="contact__label">Teléfono</span> <a href="tel:+573103997890">310 399 7890</a></div>
+                <div><span class="contact__label">Teléfono</span> <a href="tel:{{ config.telefono_e164 }}">{{ config.telefono }}</a></div>
               </li>
               <li>
                 <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -518,11 +295,11 @@
             </ul>
 
             <div class="contact__social">
-              <a class="social-link" href="https://www.facebook.com/bomberos.restrepometa" aria-label="Facebook de Bomberos Restrepo" rel="noopener" target="_blank">
+              <a class="social-link" href="{{ config.facebook }}" aria-label="Facebook de Bomberos Restrepo" rel="noopener" target="_blank">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
                 <span>Facebook</span>
               </a>
-              <a class="social-link" href="https://www.instagram.com/bomberosrestrepometa" aria-label="Instagram de Bomberos Restrepo" rel="noopener" target="_blank">
+              <a class="social-link" href="{{ config.instagram }}" aria-label="Instagram de Bomberos Restrepo" rel="noopener" target="_blank">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 <span>Instagram</span>
               </a>
@@ -532,7 +309,7 @@
           <div class="contact__map reveal" data-reveal-delay="80">
             <iframe
               title="Mapa — Cuerpo de Bomberos Voluntarios de Restrepo, Meta"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7957.629815788822!2d-73.57105181045802!3d4.256225482157726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3fd380e5f66e4f%3A0xefad17445aad64b8!2sCuerpo%20De%20Bomberos%20Voluntarios%20De%20Restrepo!5e0!3m2!1sen!2sco!4v1782794023115!5m2!1sen!2sco"
+              src="{{ config.mapa_embebido }}"
               style="width:100%;height:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <p class="contact__map-note">Cuerpo de Bomberos Voluntarios de Restrepo, Meta.</p>
           </div>

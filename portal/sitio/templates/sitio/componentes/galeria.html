@@ -1,0 +1,6 @@
+{% load sitio %}{# Una imagen de galería. Variables: g, ancho (del enlace a la imagen completa). #}
+          <a class="gallery-item" href="{% cld g.imagen ancho g.medio %}" target="_blank" rel="noopener" aria-label="{{ g.etiqueta }}">
+            <img src="{% cld g.imagen 'f_auto,q_auto,w_500,ar_1:1,c_fill,g_auto' g.medio %}"
+              alt="{{ g.imagen_alt }}"
+              width="500" height="500" loading="lazy" decoding="async" />
+          </a>

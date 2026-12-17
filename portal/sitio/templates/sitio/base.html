@@ -1,4 +1,4 @@
-{% load static %}<!DOCTYPE html>
+{% load l10n %}{% load static sitio %}<!DOCTYPE html>
 <html lang="es-CO">
 <head>
   <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#E71118" />
 
   {# Sin dominio propio la web no se indexa (SITIO_INDEXABLE, plan D11). #}
-  {% if pagina.robots %}<meta name="robots" content="{{ pagina.robots }}" />
+  {% if pagina_robots %}<meta name="robots" content="{{ pagina_robots }}" />
   {% elif not sitio_indexable %}<meta name="robots" content="noindex, follow" />
   {% endif %}<title>{{ pagina.titulo }}</title>
   <meta name="description" content="{{ pagina.descripcion }}" />
@@ -18,12 +18,12 @@
   <meta property="og:site_name" content="Bomberos Voluntarios de Restrepo" />
   <meta property="og:title" content="{{ pagina.og_titulo }}" />
   <meta property="og:description" content="{{ pagina.og_descripcion }}" />
-  <meta property="og:image" content="{{ pagina.og_imagen }}" />
+  <meta property="og:image" content="{% cld pagina.og_imagen 'f_auto,q_auto,w_1200,h_630,c_fill,g_auto' %}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{{ pagina.og_imagen_alt }}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{{ pagina.og_imagen }}" />
+  <meta name="twitter:image" content="{% cld pagina.og_imagen 'f_auto,q_auto,w_1200,h_630,c_fill,g_auto' %}" />
   <meta name="twitter:image:alt" content="{{ pagina.og_imagen_alt }}" />
 
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_64,h_64,c_fit/v1/bomberos-restrepo/loogo-bomberos-sin-fondo" />
@@ -47,31 +47,31 @@
     "name": "Cuerpo de Bomberos Voluntarios de Restrepo",
     "legalName": "Cuerpo de Bomberos Voluntarios Restrepo Meta",
     "alternateName": "Bomberos Restrepo Meta",
-    "taxID": "822006554-8",
+    "taxID": "{{ config.nit }}",
     "url": "{{ sitio_url }}",
     "logo": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_512/v1/bomberos-restrepo/logo-bomberos",
     "image": "https://res.cloudinary.com/dxpt1bcki/image/upload/f_auto,q_auto,w_1200/v1/bomberos-restrepo/foto-grupal",
-    "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde 2003. Atención de emergencias, prevención y acompañamiento comunitario.",
+    "description": "Entidad sin ánimo de lucro conformada por voluntarios, al servicio de la comunidad de Restrepo (Meta) desde {{ config.anio_fundacion|unlocalize }}. Atención de emergencias, prevención y acompañamiento comunitario.",
     "slogan": "Estuviésemos muertos si solo sirviéramos a nosotros mismos, pero vivimos para servir a los demás",
-    "foundingDate": "2003",
-    "telephone": "+573103997890",
-    "email": "bomberosrestrepo@hotmail.es",
+    "foundingDate": "{{ config.anio_fundacion|unlocalize }}",
+    "telephone": "{{ config.telefono_e164 }}",
+    "email": "{{ config.correo }}",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Calle 10 #2A, barrio La Plazuela",
+      "streetAddress": "{{ config.direccion }}, barrio {{ config.barrio }}",
       "addressLocality": "Restrepo",
       "addressRegion": "Meta",
       "addressCountry": "CO"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 4.256225,
-      "longitude": -73.571052
+      "latitude": {{ config.latitud|unlocalize }},
+      "longitude": {{ config.longitud|unlocalize }}
     },
-    "hasMap": "https://www.google.com/maps?q=4.256225,-73.571052",
+    "hasMap": "https://www.google.com/maps?q={{ config.latitud|unlocalize }},{{ config.longitud|unlocalize }}",
     "sameAs": [
-      "https://www.facebook.com/bomberos.restrepometa",
-      "https://www.instagram.com/bomberosrestrepometa"
+      "{{ config.facebook }}",
+      "{{ config.instagram }}"
     ],
     "areaServed": "Restrepo, Meta, Colombia"
   }
@@ -97,9 +97,9 @@
           <strong>123</strong> <span class="u-hide-mobile">Emergencias</span>
         </a>
         <span class="emergency-bar__sep" aria-hidden="true">·</span>
-        <a class="emergency-bar__line emergency-bar__line--phone" href="tel:+573103997890" aria-label="Llamar a la estación, 310 399 7890">
+        <a class="emergency-bar__line emergency-bar__line--phone" href="tel:{{ config.telefono_e164 }}" aria-label="Llamar a la estación, {{ config.telefono }}">
           <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-          <span class="u-hide-mobile">Estación </span><strong>310 399 7890</strong>
+          <span class="u-hide-mobile">Estación </span><strong>{{ config.telefono }}</strong>
         </a>
       </div>
     </div>
@@ -174,7 +174,7 @@
           </div>
         </div>
         <p class="site-footer__motto">«Vivimos para servir a los demás.»</p>
-        <p class="site-footer__nature">Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde 2003.</p>
+        <p class="site-footer__nature">Entidad sin ánimo de lucro conformada por voluntarios. Al servicio de la comunidad desde {{ config.anio_fundacion|unlocalize }}.</p>
       </div>
 
       <nav class="site-footer__col" aria-label="Enlaces del sitio">
@@ -194,9 +194,9 @@
       <div class="site-footer__col">
         <h3 class="site-footer__title">Contacto</h3>
         <ul class="site-footer__contact">
-          <li>Calle 10 #2A · Barrio La Plazuela<br>Restrepo, Meta</li>
-          <li><a href="tel:+573103997890">310 399 7890</a></li>
-          <li><a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></li>
+          <li>{{ config.direccion }} · Barrio {{ config.barrio }}<br>Restrepo, Meta</li>
+          <li><a href="tel:{{ config.telefono_e164 }}">{{ config.telefono }}</a></li>
+          <li><a href="mailto:{{ config.correo }}">{{ config.correo }}</a></li>
           <li>Emergencias: <a href="tel:119">119</a> · <a href="tel:123">123</a></li>
           <li><a href="/politica-de-datos.html">Política de datos</a></li>
         </ul>
@@ -205,10 +205,10 @@
       <div class="site-footer__col">
         <h3 class="site-footer__title">Síguenos</h3>
         <div class="site-footer__social">
-          <a href="https://www.facebook.com/bomberos.restrepometa" aria-label="Facebook" rel="noopener" target="_blank">
+          <a href="{{ config.facebook }}" aria-label="Facebook" rel="noopener" target="_blank">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
           </a>
-          <a href="https://www.instagram.com/bomberosrestrepometa" aria-label="Instagram" rel="noopener" target="_blank">
+          <a href="{{ config.instagram }}" aria-label="Instagram" rel="noopener" target="_blank">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </a>
         </div>
@@ -218,7 +218,7 @@
 
     <div class="site-footer__bar">
       <div class="container site-footer__bar-inner">
-        <p>© <span id="year">{% now "Y" %}</span> Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT 822006554-8</p>
+        <p>© <span id="year">{% now "Y" %}</span> Cuerpo de Bomberos Voluntarios Restrepo Meta · NIT {{ config.nit }}</p>
         <p class="site-footer__transparency">Entidad sin ánimo de lucro al servicio de la comunidad.</p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 {% extends "sitio/base.html" %}
-{% block contenido %}
+{% load l10n %}{% block contenido %}
     <!-- =================== PAGE HERO =================== -->
     <section class="page-hero">
       <div class="page-hero__chevrons" aria-hidden="true"></div>
@@ -47,16 +47,16 @@
           <ul class="checklist">
             <li>
               <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              <span><strong>Dirección.</strong> Calle 10 #2A, barrio La Plazuela, Restrepo, Meta.</span>
+              <span><strong>Dirección.</strong> {{ config.direccion }}, barrio {{ config.barrio }}, Restrepo, Meta.</span>
             </li>
             <li>
               <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-              <span><strong>Teléfono y WhatsApp.</strong> <a href="tel:+573103997890">310 399 7890</a>
-                · <a href="https://wa.me/573103997890" target="_blank" rel="noopener">escribir por WhatsApp</a></span>
+              <span><strong>Teléfono y WhatsApp.</strong> <a href="tel:{{ config.telefono_e164 }}">{{ config.telefono }}</a>
+                · <a href="https://wa.me/{{ config.whatsapp }}" target="_blank" rel="noopener">escribir por WhatsApp</a></span>
             </li>
             <li>
               <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-              <span><strong>Correo.</strong> <a href="mailto:bomberosrestrepo@hotmail.es">bomberosrestrepo@hotmail.es</a></span>
+              <span><strong>Correo.</strong> <a href="mailto:{{ config.correo }}">{{ config.correo }}</a></span>
             </li>
             <li>
               <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
@@ -69,17 +69,17 @@
             </li>
             <li>
               <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/></svg>
-              <span><strong>NIT.</strong> 822006554-8 — Cuerpo de Bomberos Voluntarios Restrepo Meta.</span>
+              <span><strong>NIT.</strong> {{ config.nit }} — Cuerpo de Bomberos Voluntarios Restrepo Meta.</span>
             </li>
           </ul>
 
           <h3>Síguenos en redes</h3>
           <div class="contact__social">
-            <a class="social-link" href="https://www.facebook.com/bomberos.restrepometa" aria-label="Facebook de Bomberos Restrepo" rel="noopener" target="_blank">
+            <a class="social-link" href="{{ config.facebook }}" aria-label="Facebook de Bomberos Restrepo" rel="noopener" target="_blank">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
               <span>Facebook</span>
             </a>
-            <a class="social-link" href="https://www.instagram.com/bomberosrestrepometa" aria-label="Instagram de Bomberos Restrepo" rel="noopener" target="_blank">
+            <a class="social-link" href="{{ config.instagram }}" aria-label="Instagram de Bomberos Restrepo" rel="noopener" target="_blank">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
               <span>Instagram</span>
             </a>
@@ -92,7 +92,7 @@
           <h2>Envíanos un mensaje</h2>
 
           <form class="form" id="form-contacto"
-            data-whatsapp="573103997890"
+            data-whatsapp="{{ config.whatsapp }}"
             data-asunto="Mensaje de contacto"
             data-success="ok-contacto">
             <div class="form__row form__row--2">
@@ -173,7 +173,7 @@
         <div class="contact__map reveal" data-reveal-delay="80">
           <iframe
             title="Mapa — Cuerpo de Bomberos Voluntarios de Restrepo, Meta"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7957.629815788822!2d-73.57105181045802!3d4.256225482157726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3fd380e5f66e4f%3A0xefad17445aad64b8!2sCuerpo%20De%20Bomberos%20Voluntarios%20De%20Restrepo!5e0!3m2!1sen!2sco!4v1782794023115!5m2!1sen!2sco"
+            src="{{ config.mapa_embebido }}"
             style="width:100%;height:100%;border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           <p class="contact__map-note">Cuerpo de Bomberos Voluntarios de Restrepo, Meta.</p>
         </div>
