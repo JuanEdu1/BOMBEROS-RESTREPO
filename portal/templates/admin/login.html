@@ -1,0 +1,87 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{# Entrada al panel (spec 005, T503). Mismos campos, misma acción y mismo formulario con freno #}
+{# (cuentas.forms.PanelLoginForm) que la entrada de Django; solo cambia la presentación. #}
+
+{% block title %}{% if form.errors %}Error: {% endif %}Entrar | Panel de gestión · Bomberos Restrepo{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static "admin/css/login.css" %}">
+{{ form.media }}
+{% endblock %}
+{% block bodyclass %}{{ block.super }} login br-entrada{% endblock %}
+{% block header %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block messages %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="br-entrada__marco">
+  <section class="br-entrada__marca" aria-label="Bomberos Restrepo">
+    <div class="br-entrada__marca-interior">
+      <img class="br-entrada__logo" src="{{ entidad.logo }}" alt="Escudo del Cuerpo de Bomberos Voluntarios de Restrepo" width="104" height="104">
+      <p class="br-entrada__entidad">Cuerpo de Bomberos Voluntarios de Restrepo</p>
+      <h1 class="br-entrada__titulo">Panel de gestión</h1>
+      <p class="br-entrada__lema">Certificados, solicitudes y cuentas del portal, en un solo lugar.</p>
+      <ul class="br-entrada__puntos">
+        <li>{% include "admin/panel/_icono.html" with nombre="subir" %}Cargue los certificados de los cursos</li>
+        <li>{% include "admin/panel/_icono.html" with nombre="bandeja" %}Atienda las solicitudes de la comunidad</li>
+        <li>{% include "admin/panel/_icono.html" with nombre="edificio" %}Administre las cuentas de los establecimientos</li>
+      </ul>
+    </div>
+    <p class="br-entrada__pie">Restrepo, Meta · Emergencias <strong>119</strong></p>
+    <div class="br-franja br-entrada__franja" aria-hidden="true"></div>
+  </section>
+
+  <section class="br-entrada__formulario" aria-labelledby="titulo-entrada">
+    <div class="br-entrada__caja">
+      <img class="br-entrada__logo-movil" src="{{ entidad.logo }}" alt="" width="56" height="56">
+      <h2 id="titulo-entrada">Iniciar sesión</h2>
+      <p class="br-entrada__ayuda">Escriba su número de documento y su contraseña.</p>
+
+      {% if messages %}
+      <ul class="messagelist">{% for message in messages %}
+        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message|capfirst }}</li>
+      {% endfor %}</ul>
+      {% endif %}
+
+      {% if form.errors and not form.non_field_errors %}
+      <p class="errornote">{% if form.errors.items|length == 1 %}Revise el dato marcado.{% else %}Revise los datos marcados.{% endif %}</p>
+      {% endif %}
+      {% for error in form.non_field_errors %}
+      <p class="errornote">{{ error }}</p>
+      {% endfor %}
+
+      {% if user.is_authenticated %}
+      <p class="errornote">Entró como {{ username }}, pero esa cuenta no tiene permiso para usar el panel. Puede entrar con otra cuenta.</p>
+      {% endif %}
+
+      <form action="{{ app_path }}" method="post" id="login-form">{% csrf_token %}
+        <div class="form-row">
+          {{ form.username.errors }}
+          <label for="{{ form.username.id_for_label }}" class="required">Número de documento</label>
+          {{ form.username }}
+        </div>
+        <div class="form-row">
+          {{ form.password.errors }}
+          <label for="{{ form.password.id_for_label }}" class="required">Contraseña</label>
+          <div class="br-clave">
+            {{ form.password }}
+            <button type="button" class="br-clave__ver" data-ver-clave="{{ form.password.id_for_label }}" aria-pressed="false" hidden>Mostrar</button>
+          </div>
+          <input type="hidden" name="next" value="{{ next }}">
+        </div>
+        {% url 'admin_password_reset' as password_reset_url %}
+        {% if password_reset_url %}
+        <div class="password-reset-link"><a href="{{ password_reset_url }}">¿Olvidó sus datos de acceso?</a></div>
+        {% endif %}
+        <div class="submit-row">
+          <input type="submit" value="Entrar al panel">
+        </div>
+      </form>
+
+      <p class="br-entrada__volver">¿Busca su certificado de un curso? <a href="{% url 'bomberil:consultar' %}">Vaya a la consulta pública</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

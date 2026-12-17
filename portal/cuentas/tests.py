@@ -177,3 +177,87 @@ class ClavesGeneradas(TestCase):
             clave = generar_password()
             self.assertRegex(clave, r"^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$")
             self.assertFalse(set("IO01") & set(clave))
+
+
+class AparienciaDelPanel(TestCase):
+    """Entrada, portada y navegación del panel (spec 005)."""
+
+    def setUp(self):
+        self.admin = Usuario.objects.create_superuser(
+            documento="ADMINPRUEBA", password="clave-del-panel-1"
+        )
+
+    def _personal(self, *permisos):
+        from django.contrib.auth.models import Permission
+
+        usuario = Usuario.objects.create_user(
+            documento="PERSONAL1", password="clave-del-personal-1", is_staff=True
+        )
+        for codigo in permisos:
+            app, nombre = codigo.split(".")
+            usuario.user_permissions.add(
+                Permission.objects.get(content_type__app_label=app, codename=nombre)
+            )
+        return usuario
+
+    def test_la_entrada_lleva_logo_campos_y_enlace_a_la_consulta(self):
+        from django.conf import settings
+
+        respuesta = self.client.get(reverse("admin:login"))
+        self.assertContains(respuesta, settings.ENTIDAD["logo"])
+        self.assertContains(respuesta, "Panel de gestión")
+        self.assertContains(respuesta, 'name="username"')
+        self.assertContains(respuesta, 'name="password"')
+        self.assertContains(respuesta, "Entrar al panel")
+        self.assertContains(respuesta, reverse("bomberil:consultar"))
+
+    def test_la_entrada_muestra_el_error_de_clave(self):
+        respuesta = self.client.post(
+            reverse("admin:login"),
+            {"username": "ADMINPRUEBA", "password": "mala", "next": reverse("admin:index")},
+            REMOTE_ADDR="203.0.113.9",
+        )
+        self.assertContains(respuesta, 'class="errornote"')
+        self.assertContains(respuesta, 'value="ADMINPRUEBA"')
+
+    def test_el_superusuario_ve_las_cuatro_cifras_y_los_accesos(self):
+        self.client.force_login(self.admin)
+        respuesta = self.client.get(reverse("admin:index"))
+        for texto in (
+            "Solicitudes pendientes",
+            "Certificados bomberiles",
+            "Certificados de establecimientos",
+            "Consultas por cédula",
+            "Cargar certificado bomberil",
+            "Cargar certificado de establecimiento",
+            "Crear cuenta",
+            "Abrir la consulta pública",
+        ):
+            self.assertContains(respuesta, texto)
+        self.assertContains(respuesta, reverse("admin:bomberil_certificadobomberil_add"))
+
+    def test_sin_permiso_no_se_ve_la_cifra_ni_el_acceso(self):
+        self.client.force_login(self._personal("bomberil.view_certificadobomberil"))
+        respuesta = self.client.get(reverse("admin:index"))
+        self.assertContains(respuesta, "br-cifra--bomberiles")
+        for clase in ("br-cifra--solicitudes", "br-cifra--establecimientos", "br-cifra--consultas"):
+            self.assertNotContains(respuesta, clase)
+        self.assertNotContains(respuesta, "Cargar certificado bomberil")
+        self.assertNotContains(respuesta, "Crear cuenta")
+        self.assertNotContains(respuesta, reverse("admin:bomberil_solicitudcertificado_changelist"))
+
+    def test_la_navegacion_marca_una_sola_seccion(self):
+        self.client.force_login(self.admin)
+        certificados = self.client.get(reverse("admin:bomberil_certificadobomberil_changelist"))
+        solicitudes = self.client.get(reverse("admin:bomberil_solicitudcertificado_changelist"))
+        self.assertEqual(certificados.content.decode().count("br-nav__item es-actual"), 1)
+        self.assertEqual(solicitudes.content.decode().count("br-nav__item es-actual"), 1)
+        self.assertContains(certificados, "Secciones del panel")
+        # La navegación propia reemplaza la columna de Django.
+        self.assertNotContains(certificados, 'id="nav-sidebar"')
+
+    def test_el_listado_se_titula_con_el_nombre_de_la_seccion(self):
+        self.client.force_login(self.admin)
+        respuesta = self.client.get(reverse("admin:bomberil_certificadobomberil_changelist"))
+        self.assertContains(respuesta, "<h1>Certificados bomberiles</h1>", html=True)
+        self.assertNotContains(respuesta, "a modificar</h1>")

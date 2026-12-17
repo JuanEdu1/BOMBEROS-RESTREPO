@@ -5,8 +5,9 @@
 > consulta del certificado bomberil por cédula (app `bomberil`, commit `af7c137`, 7 de diciembre de
 > 2026, spec [`specs/002-certificado-bomberil/`](../specs/002-certificado-bomberil/)). Verificado
 > leyendo `config/`, `cuentas/`, `certificados/`, `bomberil/`, `templates/`, `static/`, `Dockerfile`,
-> `railway.json` y `requirements.txt`, y ejecutando las pruebas (112, todas en verde, el 2026-12-16). Desde el 16 de diciembre incluye la
-> solicitud del certificado (spec [`specs/004-solicitud-certificado/`](../specs/004-solicitud-certificado/)).
+> `railway.json` y `requirements.txt`, y ejecutando las pruebas (118, todas en verde, el 2026-12-17). Desde el 16 de diciembre incluye la
+> solicitud del certificado (spec [`specs/004-solicitud-certificado/`](../specs/004-solicitud-certificado/)),
+> y desde el 17, la apariencia propia del panel (spec [`specs/005-apariencia-panel/`](../specs/005-apariencia-panel/)).
 >
 > El manual de uso diario para el personal administrativo está en [`../portal/README.md`](../portal/README.md).
 
@@ -358,9 +359,23 @@ scroll horizontal a 1280 px; el detalle está en `specs/002-certificado-bomberil
 - `templates/bomberil/`: `consulta.html` (formulario, aviso de datos personales con enlace a la
   política de datos del sitio y tarjeta para establecimientos) y `resultados.html`. Reutilizan
   `_campo.html` y los componentes de `portal.css`.
-- `templates/admin/base_site.html`: branding del panel con los colores de la marca, respetando los temas
-  claro, automático y oscuro de Django; estados de certificado con punto + texto; el aviso de
-  credenciales siempre en claro para leerlo de un vistazo.
+- Panel (`/gestion/`, spec 005): tema propio sobre el admin de Django, sin paquetes de temas.
+  - `templates/admin/base_site.html`: cabecera con logo, nombre del usuario, «Consulta pública»,
+    «Cambiar contraseña», «Salir» y selector de tema; franja diagonal roja y dorada; barra de secciones
+    (`admin/panel/_navegacion.html`) en lugar de la columna de Django (`enable_nav_sidebar = False`);
+    pie con los datos de la entidad; letras Archivo + Inter.
+  - `templates/admin/login.html`: entrada en dos paneles (marca y formulario) con los mismos campos y el
+    mismo `PanelLoginForm` con freno; botón «Mostrar» la clave (solo con JS).
+  - `templates/admin/index.html`: portada con saludo, aviso de solicitudes (spec 004), cifras y accesos
+    según permisos (`cuentas/templatetags/panel.py`), secciones y actividad reciente.
+  - `templates/admin/change_list.html`: el listado se titula con el nombre de la sección.
+  - `static/panel/css/panel.css`: tokens `--br-*` para claro y oscuro, mapeados a las variables de
+    Django con la misma especificidad; carga después de `responsive.css` (bloque `responsive`), así que
+    los cambios para celular viven en sus propias `@media`. Estados de certificado con punto + texto; el
+    aviso de credenciales siempre en claro para leerlo de un vistazo. Contraste AA calculado en los dos
+    temas; los bordes de los campos, 3:1.
+  - `static/panel/js/panel.js`: un menú abierto a la vez, Escape y clic fuera lo cierran.
+  - La app `certificados` se llama en el panel «Certificados de establecimientos» (antes «Certificados»).
 - `static/portal/css/portal.css` (423 líneas): tokens tomados del sitio público (`--color-primary`,
   `--color-navy`, etc.) y componentes en español (`boton`, `tarjeta`, `aviso`, `etiqueta`, `historial`).
   La consulta solo añadió dos reglas: `.nota-datos` (aviso de datos personales) y `.campo-trampa`.
@@ -443,9 +458,9 @@ Con `DEBUG=1` no hace falta `SECRET_KEY` ni `ALLOWED_HOSTS`, la base es SQLite e
 DEBUG=1 .venv/Scripts/python.exe manage.py test
 ```
 
-**112 pruebas** (17 en `cuentas/tests.py`, 17 en `certificados/tests.py` y 78 en `bomberil/tests.py`).
-Resultado al 2026-12-16: `Ran 112 tests … OK`. Siete de las de `cuentas` cubren el freno del panel y 31
-de las de `bomberil`, la solicitud (spec 004).
+**118 pruebas** (23 en `cuentas/tests.py`, 17 en `certificados/tests.py` y 78 en `bomberil/tests.py`).
+Resultado al 2026-12-17: `Ran 118 tests … OK`. Siete de las de `cuentas` cubren el freno del panel, seis
+la apariencia del panel (spec 005) y 31 de las de `bomberil`, la solicitud (spec 004).
 
 > Hay que correrlas con el Python del `.venv` (Django 5.2). Con un Django 5.0 instalado aparte fallan
 > dos pruebas del duplicado bomberil: esa versión ignora el mensaje propio de la restricción única y

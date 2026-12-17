@@ -1,0 +1,41 @@
+{% load panel %}
+{% load bomberil_panel %}
+{# Navegación por secciones (spec 005, D3): reemplaza la columna izquierda de Django. #}
+{% url 'admin:index' as url_inicio %}
+{% secciones_panel available_apps as secciones %}
+<nav class="br-nav" aria-label="Secciones del panel">
+  <ul class="br-nav__lista">
+    <li class="br-nav__item{% if request.path == url_inicio %} es-actual{% endif %}">
+      <a class="br-nav__enlace" href="{{ url_inicio }}"{% if request.path == url_inicio %} aria-current="page"{% endif %}>Inicio</a>
+    </li>
+    {% url 'admin:bomberil_solicitudcertificado_changelist' as url_solicitudes %}
+    {% if perms.bomberil.view_solicitudcertificado %}
+    {% solicitudes_pendientes request.user as pendientes %}
+    <li class="br-nav__item{% if url_solicitudes in request.path %} es-actual{% endif %}">
+      <a class="br-nav__enlace" href="{{ url_solicitudes }}?estado__exact=pendiente">
+        Solicitudes
+        {% if pendientes %}<span class="br-insignia" aria-label="{{ pendientes }} pendiente{{ pendientes|pluralize }}">{{ pendientes }}</span>{% endif %}
+      </a>
+    </li>
+    {% endif %}
+    {% for app in secciones %}
+    {% if perms.bomberil.view_solicitudcertificado %}{% seccion_actual app url_solicitudes as actual %}{% else %}{% seccion_actual app as actual %}{% endif %}
+    <li class="br-nav__item{% if actual %} es-actual{% endif %}">
+      <details class="br-nav__grupo">
+        <summary>{{ app.nombre }}</summary>
+        <ul class="br-nav__menu">
+          <li class="br-nav__menu-titulo"><a href="{{ app.app_url }}">Todo en {{ app.nombre|lower }}</a></li>
+          {% for model in app.models %}
+          <li>
+            {% if model.admin_url %}
+            <a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>{{ model.name }}</a>
+            {% else %}<span>{{ model.name }}</span>{% endif %}
+            {% if model.add_url %}<a class="br-nav__mas" href="{{ model.add_url }}" title="Añadir" aria-label="Añadir en {{ model.name|lower }}">+</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

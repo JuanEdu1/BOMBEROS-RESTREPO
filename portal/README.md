@@ -85,6 +85,16 @@ borran solas a los **180 días**.
 
 ## Uso diario del personal administrativo
 
+**Cómo está organizado el panel** (spec [`005`](../specs/005-apariencia-panel/spec.md)). Al entrar,
+la portada saluda y muestra, según los permisos de cada cuenta: el aviso de solicitudes pendientes, cuatro
+cifras (solicitudes pendientes, certificados bomberiles publicados, certificados de establecimientos y
+consultas de los últimos 30 días) y los accesos rápidos («Cargar certificado bomberil», «Atender
+solicitudes», «Cargar certificado de establecimiento», «Crear cuenta», «Abrir la consulta pública»). La
+barra de arriba lleva a cada sección: **Solicitudes** (con el número de pendientes),
+**Certificados bomberiles**, **Certificados de establecimientos**, **Cuentas de acceso** y **Grupos y
+permisos**; cada una abre un menú con sus listas y un «+» para añadir. El botón del círculo, arriba a la
+derecha, cambia entre tema claro, oscuro o el del sistema.
+
 **Crear un establecimiento con su certificado**
 
 1. `/gestion/` → **Cuentas** → **Añadir cuenta**.
@@ -184,9 +194,10 @@ base es SQLite en `portal/.data/` y los estáticos se sirven sin `collectstatic`
 - Consulta por cédula: <http://127.0.0.1:8000/consulta/>
 - Panel: <http://127.0.0.1:8000/gestion/>
 
-**Pruebas** (112 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
+**Pruebas** (118 casos. Portal de establecimientos: alta desde el admin, descarga, aislamiento entre
 establecimientos, reutilización de la cuenta, bloqueo por fuerza bruta en el portal y en el panel. Consulta por cédula: modelo,
 panel, consulta, descarga y privacidad. Solicitud: formulario, freno, duplicados, retención y panel.
+Apariencia del panel: entrada, cifras y accesos según permisos, navegación y títulos.
 Cada una nombra el criterio de la spec que cubre):
 
 ```bash
@@ -255,6 +266,7 @@ portal/
 │   ├── backends.py      DocumentoBackend (tolera puntos y dígito de verificación)
 │   ├── models.py        Usuario · IntentoFallido (freno a la fuerza bruta)
 │   ├── utils.py         normalización de documentos · claves dictables
+│   ├── templatetags/panel.py  cifras, accesos y secciones de la portada del panel (spec 005)
 │   └── management/commands/crear_admin.py
 ├── certificados/        modelo, almacenamiento privado, vistas del portal
 │   ├── storage.py       AlmacenamientoPrivado (sin URL pública)
@@ -265,8 +277,9 @@ portal/
 │   ├── views.py         consulta · resultados · descarga · nueva consulta · solicitud
 │   ├── utils.py         vencimiento por meses · firma del archivo · sesión de la consulta · WhatsApp
 │   └── admin.py         alta, búsqueda con puntos, ocultar/publicar, registros, solicitudes
-├── templates/           base + portal + consulta + branding del admin de Django
+├── templates/           base + portal + consulta + tema del panel (admin/: entrada, portada, navegación)
 ├── static/portal/css/   tokens de marca del sitio público
+├── static/panel/        tema del panel: panel.css (claro y oscuro) y panel.js (menús, «Mostrar» clave)
 └── Dockerfile · railway.json · requirements.txt
 ```
 
