@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **Aprobada por pedido directo — construida y verificada en local el 17 de diciembre de 2026; falta publicarla** ([tasks.md](tasks.md), T510). El 16 de diciembre de 2026 el usuario mandó una captura de la entrada a `/gestion/` y pidió: «mejoremos este panel admin, ya que está muy feo». Mismo criterio que la 004: se construye enseguida y el usuario revisa después; si algo no le cuadra se corrige aquí primero. |
+| **Estado** | **Aprobada por pedido directo — desplegada el 17 de diciembre de 2026** ([tasks.md](tasks.md), T510). El 16 de diciembre de 2026 el usuario mandó una captura de la entrada a `/gestion/` y pidió: «mejoremos este panel admin, ya que está muy feo». Mismo criterio que la 004: se construye enseguida y el usuario revisa después; si algo no le cuadra se corrige aquí primero. |
 | **Fecha** | 16 de diciembre de 2026 |
 | **Pieza** | Portal (`portal/`): plantillas y estilos del panel (`/gestion/`) |
 | **Rama** | `portal-certificados` |

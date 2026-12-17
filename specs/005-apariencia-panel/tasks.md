@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Construida y verificada en local el 17 de diciembre de 2026 (T500–T509). Falta T510: publicarla con OK del usuario. |
+| **Estado** | Terminada y desplegada en Railway el 17 de diciembre de 2026 (T500–T510). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `portal-certificados` |
 
@@ -47,4 +47,8 @@
     (flex en columna con alto 100 %) y la franja desaparecía; en el celular, la búsqueda, la barra de
     acciones y el margen de la entrada se salían de su caja.
 - [x] **T509 · P1** Documentación: `portal/README.md`, `docs/04`, `docs/08`, índice de specs.
-- [ ] **T510 · P0** Con OK del usuario: push a `portal-certificados` y revisión en Railway.
+- [x] **T510 · P0** Con OK del usuario: push a `portal-certificados` y revisión en Railway.
+  - El usuario dio el OK el 17 de diciembre de 2026. Commit `46f87b1`; despliegue `1dd07212` en SUCCESS.
+  - Revisión en producción (solo lectura, con cierre de sesión al final): la entrada carga `panel.css` y
+    `panel.js` con su hash (200); la portada muestra las cuatro cifras reales, el menú y la actividad
+    reciente; la lista de solicitudes abre con su título; desborde 0 a 1280 px.
