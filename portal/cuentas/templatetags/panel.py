@@ -210,6 +210,8 @@ def seccion_actual(context, app, excluir=""):
 # usado va primero; las apps que no estén aquí van al final, por nombre.
 ORDEN_SECCIONES = {"bomberil": 0, "certificados": 1, "cuentas": 2, "sitio": 3, "auth": 9}
 NOMBRE_CORTO = {"auth": "Grupos y permisos"}
+# Icono de cada sección en la barra lateral (nombres de admin/panel/_icono.html).
+ICONO_SECCION = {"bomberil": "escudo", "certificados": "edificio", "cuentas": "llave", "sitio": "web", "auth": "grupo"}
 
 
 @register.simple_tag
@@ -217,5 +219,9 @@ def secciones_panel(apps):
     """Las apps del panel en el orden de trabajo de la estación."""
     secciones = []
     for app in sorted(apps or [], key=lambda a: (ORDEN_SECCIONES.get(a["app_label"], 5), a["name"])):
-        secciones.append({**app, "nombre": NOMBRE_CORTO.get(app["app_label"], app["name"])})
+        secciones.append({
+            **app,
+            "nombre": NOMBRE_CORTO.get(app["app_label"], app["name"]),
+            "icono": ICONO_SECCION.get(app["app_label"], "carpeta"),
+        })
     return secciones

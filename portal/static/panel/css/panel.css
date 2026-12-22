@@ -188,8 +188,13 @@ html[data-theme="dark"] {
   --br-radio: 10px;
   --br-radio-lg: 14px;
   --br-curva: cubic-bezier(.23, 1, .32, 1);
+  /* Cabecera (con su cinta) y barra lateral derecha. La barra se ancla bajo la cabecera y, fija
+     en escritorio, le quita su ancho al contenido (--br-ocupa-barra). */
+  --br-alto-cabecera: 70px;
+  --br-ancho-barra: 288px;
+  --br-ocupa-barra: 0px;
   /* Margen lateral común. En pantallas grandes todo se alinea en una columna de 1376 px. */
-  --br-margen: max(32px, calc((100vw - 1376px) / 2));
+  --br-margen: max(32px, calc((100vw - var(--br-ocupa-barra) - 1376px) / 2));
   /* Cinta reflectiva del traje: ámbar · plata · ámbar. */
   --br-cinta: linear-gradient(to bottom,
     var(--br-oro) 0 33.3%, var(--br-plata) 33.3% 66.6%, var(--br-oro) 66.6% 100%);
@@ -423,9 +428,9 @@ button.br-boton--primario {
   height: 20px;
 }
 
-/* 4. Cabecera y navegación ------------------------------------
-   La «cabina»: un solo bloque azul noche con la marca, la cuenta y las
-   pestañas de las secciones; la cinta reflectiva lo cierra por debajo. */
+/* 4. Cabecera y barra lateral ----------------------------------
+   La «cabina»: la cabecera azul noche con la marca, la cuenta y el botón del
+   menú, cerrada por la cinta reflectiva; las secciones van en la barra derecha. */
 
 /* #container es flex en columna con alto 100%: sin esto, la cabecera y la
    cinta se encogen y la cinta desaparece. */
@@ -438,11 +443,28 @@ button.br-boton--primario {
 }
 
 #header.br-cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  box-sizing: border-box;
   gap: 24px;
-  min-height: 64px;
-  padding: 10px var(--br-margen) 6px;
+  height: var(--br-alto-cabecera);
+  padding: 8px 16px 14px var(--br-margen);
   background: var(--br-navy);
   color: #FFFFFF;
+  box-shadow: 0 8px 20px -12px rgba(10, 16, 30, .5);
+}
+
+/* La cinta cierra la cabina y viaja con ella al bajar. */
+#header.br-cabecera::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--br-cinta);
+  pointer-events: none;
 }
 
 #header #branding {
@@ -715,103 +737,204 @@ button.br-boton--primario {
   background: var(--br-cinta);
 }
 
-.br-nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  padding: 0 calc(var(--br-margen) - 12px) 6px;
-  background: var(--br-navy);
-  box-shadow: 0 8px 20px -12px rgba(10, 16, 30, .5);
-}
-
-/* La cinta cierra la cabina y viaja con la barra al bajar. */
-.br-nav::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 6px;
-  background: var(--br-cinta);
-  pointer-events: none;
-}
-
-.br-nav__lista {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.br-nav__lista > li.br-nav__item {
-  position: relative;
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-a.br-nav__enlace:link,
-a.br-nav__enlace:visited,
-.br-nav__grupo > summary {
-  display: flex;
+/* Botón del menú (☰), al final de la cabecera: queda justo encima de la barra. */
+#header .br-hamburguesa {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 12px;
-  border-radius: var(--br-radio-sm) var(--br-radio-sm) 0 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, .72);
-  text-decoration: none;
+  height: 40px;
+  margin-left: 4px;
+  padding: 0 14px 0 11px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--br-radio);
+  background: rgba(255, 255, 255, .06);
+  color: #FFFFFF;
+  font: 600 0.875rem/1 var(--br-fuente-texto);
   cursor: pointer;
-  list-style: none;
-  transition: background-color .15s, color .15s;
+  transition: background-color .15s, border-color .15s, transform .12s var(--br-curva);
 }
 
-.br-nav__grupo {
+#header .br-hamburguesa:hover,
+#header .br-hamburguesa:focus-visible {
+  background: rgba(255, 255, 255, .13);
+  border-color: rgba(255, 255, 255, .3);
+}
+
+#header .br-hamburguesa:active {
+  transform: scale(.97);
+}
+
+#header .br-hamburguesa[aria-expanded="true"] {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .32);
+}
+
+#header .br-hamburguesa .br-icono {
+  width: 20px;
+  height: 20px;
+}
+
+/* La barra: en escritorio fija a la derecha, bajo la cabecera, a todo lo alto. */
+.br-barra {
+  position: fixed;
+  top: var(--br-alto-cabecera);
+  right: 0;
+  bottom: 0;
+  z-index: 60;
   display: flex;
+  flex-direction: column;
+  width: var(--br-ancho-barra);
+  background: var(--br-superficie);
+  border-left: 1px solid var(--br-borde);
+  transition: transform .22s var(--br-curva), visibility .22s;
 }
 
-.br-nav__grupo > summary::-webkit-details-marker {
+.br-barra__fondo,
+.br-barra__cabeza {
   display: none;
 }
 
-.br-nav__grupo > summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 1px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  opacity: .6;
-  transition: transform .2s var(--br-curva);
+/* Buscador del menú. */
+.br-barra__buscar {
+  position: relative;
+  flex: none;
+  margin: 14px 14px 4px;
 }
 
-.br-nav__grupo[open] > summary::after {
-  margin-top: 3px;
-  transform: rotate(-135deg);
+.br-barra__buscar .br-icono {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  color: var(--br-texto-tenue);
+  pointer-events: none;
+}
+
+.br-barra__buscar input[type=search] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 34px 0 36px;
+  border: 1px solid var(--br-borde);
+  border-radius: var(--br-radio);
+  background: var(--br-campo);
+  color: var(--br-texto);
+  font: 500 0.875rem var(--br-fuente-texto);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.br-barra__buscar input[type=search]::placeholder {
+  color: var(--br-texto-tenue);
+  opacity: 1;
+}
+
+.br-barra__buscar input[type=search]:focus {
+  border-color: var(--br-enlace);
+  outline: 2px solid var(--br-foco, var(--br-enlace));
+  outline-offset: 1px;
+}
+
+.br-barra__buscar input[type=search]::-webkit-search-cancel-button {
+  display: none;
+}
+
+.br-barra__atajo {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  padding: 0 5px;
+  border: 1px solid var(--br-borde-fuerte);
+  border-radius: 5px;
+  background: var(--br-superficie);
+  color: var(--br-texto-tenue);
+  font: 600 0.72rem/1 var(--br-fuente-texto);
+  pointer-events: none;
+}
+
+.br-barra__buscar:focus-within .br-barra__atajo {
+  display: none;
+}
+
+/* Lista de secciones: lo único que se desliza dentro de la barra. */
+.br-barra .br-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 10px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--br-borde-fuerte) transparent;
+}
+
+.br-nav__lista,
+.br-nav__menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-nav__lista > li,
+.br-nav__menu > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-nav__lista > li[hidden],
+.br-nav__menu > li[hidden] {
+  display: none;
+}
+
+/* Inicio y Solicitudes: accesos sueltos, arriba de todo. */
+a.br-nav__enlace:link,
+a.br-nav__enlace:visited {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  margin-bottom: 2px;
+  padding: 0 12px;
+  border-radius: var(--br-radio);
+  color: var(--br-texto);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+
+.br-nav .br-icono {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--br-texto-tenue);
+  transition: color .15s;
 }
 
 a.br-nav__enlace:hover,
-a.br-nav__enlace:focus,
-.br-nav__grupo > summary:hover,
-.br-nav__grupo[open] > summary {
-  background: rgba(255, 255, 255, .07);
-  color: #FFFFFF;
+a.br-nav__enlace:focus-visible {
+  background: var(--br-superficie-2);
+  color: var(--br-titulo);
 }
 
-/* Pestaña actual: marca roja sobre la cinta, dibujada en el propio enlace para que la
-   pestaña no necesite posición propia (en el celular su menú se ancla a la barra). */
+/* Página abierta: tinte rojo con la marca a la izquierda, como una lengüeta. */
 .br-nav__item.es-actual > a.br-nav__enlace,
-.br-nav__item.es-actual > .br-nav__grupo > summary {
-  color: #FFFFFF;
-  box-shadow: inset 0 -3px 0 var(--br-rojo-marca);
+a.br-nav__modelo[aria-current="page"] {
+  background: var(--br-rojo-tinte);
+  color: var(--br-rojo-texto);
+  box-shadow: inset 3px 0 0 var(--br-rojo-marca);
+}
+
+.br-nav__item.es-actual > a.br-nav__enlace .br-icono {
+  color: var(--br-rojo-texto);
 }
 
 .br-insignia {
@@ -819,6 +942,7 @@ a.br-nav__enlace:focus,
   place-items: center;
   min-width: 20px;
   height: 20px;
+  margin-left: auto;
   padding: 0 6px;
   border-radius: 999px;
   background: var(--br-rojo-marca);
@@ -827,91 +951,299 @@ a.br-nav__enlace:focus,
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 0 2px var(--br-navy);
 }
 
-.br-nav__menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 60;
-  min-width: 280px;
-  max-width: min(360px, calc(100vw - 24px));
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  background: var(--br-superficie);
-  border-radius: var(--br-radio-lg);
-  box-shadow: var(--br-sombra-2);
-  transform-origin: top left;
-  animation: br-aparecer .16s var(--br-curva);
+/* Cada sección: un título con su icono y, debajo, todas sus páginas. */
+.br-nav__item--grupo {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--br-borde);
 }
 
-.br-nav__menu li {
+.br-nav__grupo > summary {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 10px 8px 12px;
+  border-radius: var(--br-radio);
+  color: var(--br-titulo);
+  font-family: var(--br-fuente-titulo);
+  line-height: 1.25;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  cursor: pointer;
   list-style: none;
+  transition: background-color .15s;
 }
 
-.br-nav__menu a:link,
-.br-nav__menu a:visited,
-.br-nav__menu span {
+.br-nav__grupo > summary::-webkit-details-marker {
+  display: none;
+}
+
+.br-nav__grupo > summary > span {
   flex: 1 1 auto;
-  display: block;
-  padding: 9px 10px;
+}
+
+/* Flecha que pliega la sección. */
+.br-nav__grupo > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -3px 4px 0 0;
+  border-right: 2px solid var(--br-texto-tenue);
+  border-bottom: 2px solid var(--br-texto-tenue);
+  transform: rotate(45deg);
+  transition: transform .2s var(--br-curva);
+}
+
+.br-nav__grupo:not([open]) > summary::after {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+.br-nav__grupo > summary:hover {
+  background: var(--br-superficie-2);
+}
+
+.br-nav__item--grupo.es-actual > .br-nav__grupo > summary .br-icono {
+  color: var(--br-rojo-texto);
+}
+
+.br-nav__fila {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+a.br-nav__modelo:link,
+a.br-nav__modelo:visited,
+span.br-nav__modelo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px 0 42px;
   border-radius: var(--br-radio-sm);
+  color: var(--br-texto-suave);
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--br-texto);
   text-decoration: none;
+  transition: background-color .15s, color .15s;
 }
 
-.br-nav__menu a:hover,
-.br-nav__menu a:focus {
+a.br-nav__modelo:hover,
+a.br-nav__modelo:focus-visible {
   background: var(--br-superficie-2);
   color: var(--br-titulo);
 }
 
-.br-nav__menu a[aria-current="page"] {
-  background: var(--br-rojo-tinte);
-  color: var(--br-rojo-texto);
-  font-weight: 600;
+a.br-nav__modelo[aria-current="page"] {
+  font-weight: 650;
 }
 
-.br-nav__menu .br-nav__menu-titulo {
-  margin-bottom: 4px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--br-borde);
-}
-
-.br-nav__menu .br-nav__menu-titulo a:link,
-.br-nav__menu .br-nav__menu-titulo a:visited {
-  font-family: var(--br-fuente-titulo);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--br-texto-tenue);
-}
-
-.br-nav__menu a.br-nav__mas:link,
-.br-nav__menu a.br-nav__mas:visited {
-  flex: 0 0 34px;
+/* «+»: añadir sin pasar por la lista. */
+a.br-nav__mas:link,
+a.br-nav__mas:visited {
+  flex: none;
   display: grid;
   place-items: center;
-  height: 34px;
-  padding: 0;
-  font-size: 1.1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--br-radio-sm);
+  color: var(--br-texto-tenue);
+  font-size: 1.15rem;
   font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+
+a.br-nav__mas:hover,
+a.br-nav__mas:focus-visible {
+  background: var(--br-rojo-tinte);
+  color: var(--br-rojo-texto);
+}
+
+.br-barra__vacio {
+  margin: 8px 12px;
+  color: var(--br-texto-tenue);
+  font-size: 0.85rem;
+}
+
+.br-barra__vacio[hidden] {
+  display: none;
+}
+
+/* Pie de la barra: la web y la consulta pública, siempre a mano. */
+.br-barra__pie {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 12px;
+  border-top: 1px solid var(--br-borde);
+}
+
+.br-barra__pie a:link,
+.br-barra__pie a:visited {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--br-radio);
+  color: var(--br-texto-suave);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.br-barra__pie a:hover,
+.br-barra__pie a:focus-visible {
+  background: var(--br-superficie-2);
+  color: var(--br-titulo);
+}
+
+.br-barra__pie .br-icono {
+  flex: none;
+  width: 16px;
+  height: 16px;
   color: var(--br-texto-tenue);
 }
 
-.br-nav__menu a.br-nav__mas:hover {
-  background: var(--br-rojo-tinte);
-  color: var(--br-rojo-texto);
+/* Escritorio: la barra ocupa su columna y el contenido se corre. El botón ☰ la oculta
+   (html.br-barra-cerrada, recordado en el navegador). */
+@media (min-width: 1100px) {
+  html:has(.br-barra):not(.br-barra-cerrada) {
+    --br-ocupa-barra: var(--br-ancho-barra);
+  }
+
+  #container > nav,
+  #container > #main,
+  #container > #footer {
+    margin-right: var(--br-ocupa-barra);
+  }
+
+  html.br-barra-cerrada .br-barra {
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+}
+
+/* Celular y tableta: la barra se abre encima del contenido, desde la derecha. */
+@media (max-width: 1099.98px) {
+  .br-barra {
+    top: 0;
+    z-index: 90;
+    width: min(340px, 88vw);
+    border-left: 0;
+    box-shadow: -12px 0 32px rgba(10, 16, 30, .28);
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+
+  html.br-barra-abierta .br-barra {
+    transform: none;
+    visibility: visible;
+  }
+
+  html.br-barra-abierta {
+    overflow: hidden;
+  }
+
+  .br-barra__fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    display: block;
+    background: rgba(10, 16, 30, .5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s, visibility .2s;
+  }
+
+  html.br-barra-abierta .br-barra__fondo {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .br-barra__cabeza {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 8px 6px 20px;
+    box-sizing: border-box;
+    background: var(--br-navy);
+    color: #FFFFFF;
+  }
+
+  .br-barra__cabeza::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: var(--br-cinta);
+  }
+
+  .br-barra__titulo {
+    font-family: var(--br-fuente-titulo);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  .br-barra__cerrar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--br-radio);
+    background: transparent;
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+
+  .br-barra__cerrar:hover,
+  .br-barra__cerrar:focus-visible {
+    background: rgba(255, 255, 255, .12);
+  }
+
+  .br-barra__cerrar .br-icono {
+    width: 22px;
+    height: 22px;
+  }
+
+  .br-barra__atajo {
+    display: none;
+  }
+
+  /* Dedo, no puntero: filas más altas. */
+  a.br-nav__enlace:link,
+  a.br-nav__enlace:visited {
+    min-height: 46px;
+  }
+
+  a.br-nav__modelo:link,
+  a.br-nav__modelo:visited,
+  span.br-nav__modelo {
+    min-height: 42px;
+  }
+
+  a.br-nav__mas:link,
+  a.br-nav__mas:visited {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 @keyframes br-aparecer {
@@ -1918,6 +2250,7 @@ ul.messagelist li.warning code {
 }
 
 .br-portada {
+  container-type: inline-size;
   float: none;
   display: flex;
   flex-direction: column;
@@ -2777,13 +3110,15 @@ body.login.br-entrada {
 
 /* 11. Responsive ----------------------------------------------- */
 
-@media (max-width: 1180px) {
+/* La portada mide su propio ancho (container-type en .br-portada): con la barra abierta el
+   espacio es menor que la pantalla. */
+@container (max-width: 1100px) {
   .br-portada__columnas {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 1100px) {
+@container (max-width: 900px) {
   .br-tablero:has(> :nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2802,42 +3137,11 @@ body.login.br-entrada {
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
-    padding: 10px 20px 6px;
+    padding: 8px 12px 14px 20px;
   }
 
   #header #user-tools {
     margin: 0;
-  }
-
-  /* Las pestañas se deslizan de lado en vez de partirse en renglones. Los menús
-     se anclan a la barra (no a la pestaña) para no quedar recortados. */
-  .br-nav {
-    padding: 0 0 6px;
-  }
-
-  .br-nav__lista {
-    flex-wrap: nowrap;
-    padding: 0 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .br-nav__lista::-webkit-scrollbar {
-    display: none;
-  }
-
-  .br-nav__lista > li.br-nav__item {
-    position: static;
-    flex: 0 0 auto;
-  }
-
-  .br-nav__menu {
-    left: 12px;
-    right: 12px;
-    top: calc(100% - 2px);
-    min-width: 0;
-    max-width: none;
   }
 
   div.breadcrumbs {
@@ -2933,12 +3237,24 @@ body.login.br-entrada {
 @media (max-width: 767px) {
   :root {
     --br-margen: 14px;
+    --br-alto-cabecera: 64px;
   }
 
   #header.br-cabecera {
     gap: 8px;
-    min-height: 58px;
-    padding: 8px 12px 6px;
+    padding: 8px 10px 14px 12px;
+  }
+
+  /* En el celular el botón del menú es solo el icono. */
+  #header .br-hamburguesa {
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+
+  #header .br-hamburguesa__texto {
+    display: none;
   }
 
   .br-marca img {
@@ -2947,7 +3263,7 @@ body.login.br-entrada {
   }
 
   .br-marca__texto strong {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
   }
 
   /* «Consulta pública» sigue a mano en el menú de la cuenta. */
@@ -2962,23 +3278,24 @@ body.login.br-entrada {
   }
 
   .br-cuenta__boton {
-    padding-right: 10px;
+    padding: 3px;
+  }
+
+  .br-cuenta__boton::after {
+    display: none;
+  }
+
+  #header .theme-toggle {
+    width: 36px;
+    height: 36px;
   }
 
   .br-cuenta__menu {
     position: fixed;
-    top: 60px;
+    top: 66px;
     left: 12px;
     right: 12px;
     width: auto;
-  }
-
-  a.br-nav__enlace:link,
-  a.br-nav__enlace:visited,
-  .br-nav__grupo > summary {
-    min-height: 44px;
-    padding: 0 11px;
-    font-size: 0.84rem;
   }
 
   div.breadcrumbs {
@@ -3154,6 +3471,40 @@ body.login.br-entrada {
   .submit-row a.deletelink:link,
   .submit-row a.deletelink:visited {
     margin-left: 0;
+  }
+}
+
+/* Celulares angostos (360 px): la marca se achica para que el botón del menú quepa. */
+@media (max-width: 380px) {
+  #header.br-cabecera {
+    padding-left: 10px;
+    padding-right: 8px;
+  }
+
+  #header a.br-marca:link,
+  #header a.br-marca:visited {
+    gap: 8px;
+  }
+
+  .br-marca img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .br-marca__texto strong {
+    font-size: 0.86rem;
+  }
+
+  .br-marca__texto span {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* 320 px: solo el escudo; el nombre de la entidad no cabe junto a los controles. */
+@media (max-width: 340px) {
+  .br-marca__texto {
+    display: none;
   }
 }
 

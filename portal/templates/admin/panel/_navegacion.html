@@ -1,41 +1,73 @@
 {% load panel %}
 {% load bomberil_panel %}
-{# Navegación por secciones (spec 005, D3): reemplaza la columna izquierda de Django. #}
+{# Barra lateral derecha con todas las secciones (pedido del usuario, 22-dic-2026). #}
+{# En escritorio queda fija y el botón ☰ de la cabecera la oculta o la muestra; en el celular y #}
+{# la tableta se abre encima del contenido. Reemplaza la columna izquierda de Django. #}
 {% url 'admin:index' as url_inicio %}
+{% url 'admin:bomberil_solicitudcertificado_changelist' as url_solicitudes %}
 {% secciones_panel available_apps as secciones %}
-<nav class="br-nav" aria-label="Secciones del panel">
-  <ul class="br-nav__lista">
-    <li class="br-nav__item{% if request.path == url_inicio %} es-actual{% endif %}">
-      <a class="br-nav__enlace" href="{{ url_inicio }}"{% if request.path == url_inicio %} aria-current="page"{% endif %}>Inicio</a>
-    </li>
-    {% url 'admin:bomberil_solicitudcertificado_changelist' as url_solicitudes %}
-    {% if perms.bomberil.view_solicitudcertificado %}
-    {% solicitudes_pendientes request.user as pendientes %}
-    <li class="br-nav__item{% if url_solicitudes in request.path %} es-actual{% endif %}">
-      <a class="br-nav__enlace" href="{{ url_solicitudes }}?estado__exact=pendiente">
-        Solicitudes
-        {% if pendientes %}<span class="br-insignia" aria-label="{{ pendientes }} pendiente{{ pendientes|pluralize }}">{{ pendientes }}</span>{% endif %}
-      </a>
-    </li>
-    {% endif %}
-    {% for app in secciones %}
-    {% if perms.bomberil.view_solicitudcertificado %}{% seccion_actual app url_solicitudes as actual %}{% else %}{% seccion_actual app as actual %}{% endif %}
-    <li class="br-nav__item{% if actual %} es-actual{% endif %}">
-      <details class="br-nav__grupo">
-        <summary>{{ app.nombre }}</summary>
-        <ul class="br-nav__menu">
-          <li class="br-nav__menu-titulo"><a href="{{ app.app_url }}">Todo en {{ app.nombre|lower }}</a></li>
-          {% for model in app.models %}
-          <li>
-            {% if model.admin_url %}
-            <a href="{{ model.admin_url }}"{% if model.admin_url in request.path %} aria-current="page"{% endif %}>{{ model.name }}</a>
-            {% else %}<span>{{ model.name }}</span>{% endif %}
-            {% if model.add_url %}<a class="br-nav__mas" href="{{ model.add_url }}" title="Añadir" aria-label="Añadir en {{ model.name|lower }}">+</a>{% endif %}
-          </li>
-          {% endfor %}
-        </ul>
-      </details>
-    </li>
-    {% endfor %}
-  </ul>
-</nav>
+<div class="br-barra__fondo" data-barra-cerrar aria-hidden="true"></div>
+<aside class="br-barra" id="br-barra" aria-label="Menú del panel">
+  <div class="br-barra__cabeza">
+    <span class="br-barra__titulo">Menú</span>
+    <button type="button" class="br-barra__cerrar" data-barra-cerrar aria-label="Cerrar el menú">
+      {% include "admin/panel/_icono.html" with nombre="cerrar" %}
+    </button>
+  </div>
+
+  <div class="br-barra__buscar" role="search">
+    {% include "admin/panel/_icono.html" with nombre="buscar" %}
+    <input type="search" id="br-barra-filtro" data-barra-filtro placeholder="Buscar en el menú" autocomplete="off" aria-label="Buscar una sección del menú">
+    <kbd class="br-barra__atajo" aria-hidden="true">/</kbd>
+  </div>
+
+  <nav class="br-nav" aria-label="Secciones del panel">
+    <ul class="br-nav__lista">
+      <li class="br-nav__item{% if request.path == url_inicio %} es-actual{% endif %} br-nav__item--suelto" data-filtro-texto="Inicio portada resumen">
+        <a class="br-nav__enlace" href="{{ url_inicio }}"{% if request.path == url_inicio %} aria-current="page"{% endif %}>
+          {% include "admin/panel/_icono.html" with nombre="casa" %}<span>Inicio</span>
+        </a>
+      </li>
+      {% if perms.bomberil.view_solicitudcertificado %}
+      {% solicitudes_pendientes request.user as pendientes %}
+      <li class="br-nav__item{% if url_solicitudes in request.path %} es-actual{% endif %} br-nav__item--suelto" data-filtro-texto="Solicitudes de certificado pendientes">
+        <a class="br-nav__enlace" href="{{ url_solicitudes }}?estado__exact=pendiente"{% if url_solicitudes in request.path %} aria-current="page"{% endif %}>
+          {% include "admin/panel/_icono.html" with nombre="bandeja" %}<span>Solicitudes</span>
+          {% if pendientes %}<span class="br-insignia" aria-label="{{ pendientes }} pendiente{{ pendientes|pluralize }}">{{ pendientes }}</span>{% endif %}
+        </a>
+      </li>
+      {% endif %}
+
+      {% for app in secciones %}
+      {% if perms.bomberil.view_solicitudcertificado %}{% seccion_actual app url_solicitudes as actual %}{% else %}{% seccion_actual app as actual %}{% endif %}
+      <li class="br-nav__item{% if actual %} es-actual{% endif %} br-nav__item--grupo" data-filtro-grupo="{{ app.nombre }}">
+        <details class="br-nav__grupo" open>
+          <summary>
+            {% include "admin/panel/_icono.html" with nombre=app.icono %}<span>{{ app.nombre }}</span>
+          </summary>
+          <ul class="br-nav__menu">
+            {% for model in app.models %}
+            <li class="br-nav__fila" data-filtro-texto="{{ model.name }}">
+              {% if model.admin_url %}
+              <a class="br-nav__modelo" href="{{ model.admin_url }}"{% if model.admin_url in request.path and model.admin_url != url_solicitudes %} aria-current="page"{% endif %}>{{ model.name }}</a>
+              {% else %}<span class="br-nav__modelo">{{ model.name }}</span>{% endif %}
+              {% if model.add_url %}<a class="br-nav__mas" href="{{ model.add_url }}" title="Añadir en {{ model.name|lower }}" aria-label="Añadir en {{ model.name|lower }}">+</a>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="br-barra__vacio" data-barra-vacio hidden>Ninguna sección coincide con la búsqueda.</p>
+  </nav>
+
+  <div class="br-barra__pie">
+    <a href="{% url 'sitio:inicio' %}" target="_blank" rel="noopener">
+      {% include "admin/panel/_icono.html" with nombre="web" %}<span>Ver la web</span>
+    </a>
+    <a href="{% url 'bomberil:consultar' %}" target="_blank" rel="noopener">
+      {% include "admin/panel/_icono.html" with nombre="externo" %}<span>Consulta pública</span>
+    </a>
+  </div>
+</aside>

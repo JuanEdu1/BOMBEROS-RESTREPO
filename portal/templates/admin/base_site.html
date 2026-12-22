@@ -1,6 +1,6 @@
 {% extends "admin/base.html" %}
 {% load static panel %}
-{# Tema del panel (spec 005; rediseño «cuartel de día» del 21-dic-2026). Los estilos van en el #}
+{# Tema del panel (spec 005; rediseño «cuartel de día» del 21-dic-2026; barra lateral derecha del 22-dic). Los estilos van en el #}
 {# bloque «responsive» para cargar después de responsive.css de Django: así sus reglas no pisan #}
 {# las del tema (ver panel.css). #}
 
@@ -44,9 +44,6 @@
     {% block welcome-msg %}{% endblock %}
     {% block userlinks %}
     {% nombre_panel user as nombre_usuario %}
-    <a class="br-cabecera__enlace br-solo-escritorio" href="{% url 'bomberil:consultar' %}" target="_blank" rel="noopener">
-      {% include "admin/panel/_icono.html" with nombre="externo" %}Consulta pública
-    </a>
     {% include "admin/color_theme_toggle.html" %}
     <details class="br-cuenta">
       <summary class="br-cuenta__boton" aria-label="Cuenta de {{ nombre_usuario }}">
@@ -74,12 +71,15 @@
         </form>
       </div>
     </details>
+    <button type="button" class="br-hamburguesa" data-barra-boton aria-controls="br-barra" aria-expanded="true" aria-label="Menú de secciones">
+      {% include "admin/panel/_icono.html" with nombre="menu" %}<span class="br-hamburguesa__texto">Menú</span>
+    </button>
     {% endblock %}
   </div>
   {% endif %}
   {% endblock %}
 </header>
-{% block nav-global %}{% if has_permission %}{% include "admin/panel/_navegacion.html" %}{% else %}<div class="br-franja" aria-hidden="true"></div>{% endif %}{% endblock %}
+{% block nav-global %}{% if has_permission %}{% include "admin/panel/_navegacion.html" %}{% endif %}{% endblock %}
 {% endblock %}
 
 {% block footer %}
