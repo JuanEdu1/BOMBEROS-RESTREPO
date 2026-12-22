@@ -141,6 +141,29 @@ def accesos_panel(usuario):
             "url": reverse("admin:cuentas_usuario_add"),
             "icono": "persona",
         })
+    # Contenido de la web (spec 003): solo para quien puede editarlo.
+    if usuario.has_perm("sitio.change_configuracionsitio"):
+        accesos.append({
+            "texto": "Datos de contacto de la web",
+            "ayuda": "Teléfono, WhatsApp, dirección y redes de toda la web",
+            "url": reverse("admin:sitio_configuracionsitio_change", args=[1]),
+            "icono": "telefono",
+        })
+    if usuario.has_perm("sitio.add_publicacion"):
+        accesos.append({
+            "texto": "Publicar en Comunidad",
+            "ayuda": "Una noticia o actividad con su foto",
+            "url": reverse("admin:sitio_publicacion_add"),
+            "icono": "noticia",
+        })
+    if usuario.has_perm("sitio.view_tarjeta"):
+        accesos.append({
+            "texto": "Ver la web",
+            "ayuda": "La página pública, tal como la ve la comunidad",
+            "url": reverse("sitio:inicio"),
+            "icono": "externo",
+            "externo": True,
+        })
     accesos.append({
         "texto": "Abrir la consulta pública",
         "ayuda": "Ver lo que ve la persona que busca su certificado",
@@ -168,7 +191,7 @@ def seccion_actual(context, app, excluir=""):
 
 # Orden y nombre corto de las secciones en la navegación y la portada. Lo más
 # usado va primero; las apps que no estén aquí van al final, por nombre.
-ORDEN_SECCIONES = {"bomberil": 0, "certificados": 1, "cuentas": 2, "auth": 9}
+ORDEN_SECCIONES = {"bomberil": 0, "certificados": 1, "cuentas": 2, "sitio": 3, "auth": 9}
 NOMBRE_CORTO = {"auth": "Grupos y permisos"}
 
 

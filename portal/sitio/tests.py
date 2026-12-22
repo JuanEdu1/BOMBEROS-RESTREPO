@@ -497,6 +497,15 @@ class EditorDeContenido(TestCase):
         self.assertNotContains(r, "/gestion/cuentas/")
         self.assertNotContains(r, "/gestion/bomberil/")
 
+    def test_la_portada_ofrece_los_accesos_de_la_web(self):
+        r = self.client.get(reverse("admin:index"))
+        self.assertContains(r, "Datos de contacto de la web")
+        self.assertContains(r, reverse("admin:sitio_configuracionsitio_change", args=[1]))
+        self.assertContains(r, "Publicar en Comunidad")
+        self.assertContains(r, "Ver la web")
+        self.assertNotContains(r, "Cargar certificado bomberil")
+        self.assertNotContains(r, "Crear cuenta")
+
 
 class PersonalDeCertificados(TestCase):
     """CE-07, la otra mitad: quien solo atiende certificados no edita la web."""
