@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **Aprobada, en construcción** desde el 21 de diciembre de 2026. Ese día el usuario pidió que la descarga pida «la cédula y una clave dinámica que generemos nosotros mismos», y eligió las respuestas recomendadas a PA-1 y PA-2. Revisará la spec después: si algo no le cuadra, se corrige aquí primero y luego el código. |
+| **Estado** | **Aprobada — Desplegada el 21 de diciembre de 2026** ([tasks.md](tasks.md), T610). Ese día el usuario pidió que la descarga pida «la cédula y una clave dinámica que generemos nosotros mismos», y eligió las respuestas recomendadas a PA-1 y PA-2. Revisará la spec después: si algo no le cuadra, se corrige aquí primero y luego el código. |
 | **Fecha** | 21 de diciembre de 2026 |
 | **Pieza** | Portal (`portal/`, app `bomberil`) |
 | **Rama** | `clave-dinamica`, sacada de `portal-certificados` (420c6a0). Después pasa a `unificacion-django` (spec 003). |

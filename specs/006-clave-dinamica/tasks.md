@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **Construida el 21 de diciembre de 2026** (T600 a T605), sin commit. Falta el OK del usuario para fusionarla y desplegarla (T610). |
+| **Estado** | **Desplegada el 21 de diciembre de 2026** en el servicio `portal-certificados` (commit `e37c79d`, despliegue `91c49df4`, SUCCESS), con OK del usuario («Dale, haz el commit y despliega la 006»). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `clave-dinamica` |
 
@@ -39,9 +39,19 @@
 
 ## Salida
 
-- [ ] **T610** — Con OK del usuario: fusionar en `portal-certificados` y verificar el despliegue
+- [x] **T610** — Con OK del usuario: fusionar en `portal-certificados` y verificar el despliegue
   (`/salud/` en 200 y una consulta con clave).
-- [ ] **T611** — Avisar a la sesión de la 003 para que lo traiga a `unificacion-django` y porte los
+  - Resultado: `clave-dinamica` (con `db60c65` de docs fusionado) subida como avance rápido a
+    `portal-certificados` (`b677ca0`). Despliegue `91c49df4` en SUCCESS a los 28 s. En la URL
+    provisional: `/salud/` 200; `/consulta/` pide la clave; una clave inventada da el aviso general (la
+    migración `0003` corrió); `/gestion/bomberil/clavedescarga/` existe y pide sesión; el login muestra
+    el texto nuevo. Queda un registro de esa consulta de prueba (documento 99999999), que se purga a
+    los 90 días.
+- [x] **T611** — Avisar a la sesión de la 003 para que lo traiga a `unificacion-django` y porte los
   textos de `web/`.
+  - Resultado: la sesión de la 003 lo anotó en su T350 (posible conflicto en `consulta.html` y portar
+    los textos de `#consulta-cedula` y de la política de datos a `sitio/templates/sitio/paginas/`).
 - [ ] **T612** — Actualizar `docs/04`, `docs/09` (R22 mitigado, PA-2 de la 002 respondida) y
   `portal/README.md` (cómo generar y mandar la clave).
+  - Avance: `portal/README.md` al día (consulta con clave y «Clave de descarga» en el uso diario).
+    `docs/04` y `docs/09` quedan a cargo de la sesión de documentación, que trabaja esos archivos.
