@@ -1,6 +1,8 @@
 {% extends "admin/index.html" %}
 {% load log panel bomberil_panel %}
-{# Portada del panel (spec 005, T504). El aviso de solicitudes es el de la spec 004 (T407). #}
+{# Portada del panel (spec 005, T504; rediseño del 21-dic-2026). El aviso de solicitudes es el de #}
+{# la spec 004 (T407). Lo que importa al abrir el panel va primero: lo pendiente y la acción #}
+{# principal; después los accesos, la actividad y el mapa de todas las secciones. #}
 
 {% block coltype %}colM{% endblock %}
 {% block bodyclass %}{{ block.super }} br-con-portada{% endblock %}
@@ -9,17 +11,24 @@
 
 {% block content %}
 {% saludo_panel as saludo %}
+{% nombre_panel user True as nombre_saludo %}
 {% resumen_panel request.user as cifras %}
 {% accesos_panel request.user as accesos %}
 {% solicitudes_pendientes request.user as pendientes %}
 {% secciones_panel app_list as secciones %}
-{% firstof user.get_short_name user.get_username as nombre_usuario %}
 
 <div class="br-portada" id="content-main">
   <header class="br-portada__cabeza">
-    <p class="br-sobretitulo">{% now "l j \d\e F \d\e Y" %}</p>
-    <h1>{{ saludo }}, {{ nombre_usuario }}</h1>
-    <p class="br-portada__intro">Desde aquí se cargan los certificados, se atienden las solicitudes de la comunidad, se administran las cuentas del portal y se edita el contenido de la web.</p>
+    <div class="br-portada__titulos">
+      <p class="br-sobretitulo">{% now "l j \d\e F \d\e Y" %}</p>
+      <h1>{{ saludo }}{% if nombre_saludo %}, {{ nombre_saludo }}{% endif %}</h1>
+      <p class="br-portada__intro">Certificados, solicitudes, cuentas del portal y contenido de la web, en un solo lugar.</p>
+    </div>
+    {% for a in accesos %}{% if a.principal %}
+    <a class="br-boton br-boton--primario br-boton--grande" href="{{ a.url }}">
+      {% include "admin/panel/_icono.html" with nombre=a.icono %}{{ a.texto }}
+    </a>
+    {% endif %}{% endfor %}
   </header>
 
   {% if pendientes %}
@@ -34,7 +43,7 @@
   {% endif %}
 
   {% if cifras %}
-  <section class="br-cifras" aria-label="Resumen del portal">
+  <section class="br-tablero" aria-label="Resumen del portal">
     {% for c in cifras %}
     <a class="br-cifra br-cifra--{{ c.clave }}{% if c.alerta %} br-cifra--alerta{% endif %}" href="{{ c.url }}">
       <span class="br-cifra__etiqueta">{{ c.etiqueta }}</span>
@@ -46,43 +55,23 @@
   </section>
   {% endif %}
 
-  <section class="br-bloque" aria-labelledby="titulo-accesos">
-    <h2 class="br-bloque__titulo" id="titulo-accesos">Accesos rápidos</h2>
-    <div class="br-accesos">
-      {% for a in accesos %}
-      <a class="br-acceso{% if a.principal %} br-acceso--principal{% endif %}" href="{{ a.url }}"{% if a.externo %} target="_blank" rel="noopener"{% endif %}>
-        <span class="br-acceso__icono">{% include "admin/panel/_icono.html" with nombre=a.icono %}</span>
-        <span class="br-acceso__texto">
-          <strong>{{ a.texto }}</strong>
-          <span>{{ a.ayuda }}</span>
-        </span>
-      </a>
-      {% endfor %}
-    </div>
-  </section>
-
   <div class="br-portada__columnas">
-    <section class="br-bloque" aria-labelledby="titulo-secciones">
-      <h2 class="br-bloque__titulo" id="titulo-secciones">Secciones del panel</h2>
-      {% if secciones %}
-      <div class="br-secciones">
-        {% for app in secciones %}
-        <div class="br-seccion br-seccion--{{ app.app_label }}">
-          <h3 class="br-seccion__titulo"><a href="{{ app.app_url }}">{{ app.nombre }}</a></h3>
-          <ul class="br-seccion__lista">
-            {% for model in app.models %}
-            <li>
-              {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}<span>{{ model.name }}</span>{% endif %}
-              {% if model.add_url %}<a class="br-seccion__mas" href="{{ model.add_url }}" aria-label="Añadir en {{ model.name|lower }}">Añadir</a>{% endif %}
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endfor %}
-      </div>
-      {% else %}
-      <p class="br-vacio">Su cuenta todavía no tiene permiso para ver ni editar nada. Pídale acceso a quien administra el panel.</p>
-      {% endif %}
+    <section class="br-bloque" aria-labelledby="titulo-accesos">
+      <h2 class="br-bloque__titulo" id="titulo-accesos">Accesos rápidos</h2>
+      <ul class="br-acciones">
+        {% for a in accesos %}{% if not a.principal %}
+        <li>
+          <a class="br-acceso" href="{{ a.url }}"{% if a.externo %} target="_blank" rel="noopener"{% endif %}>
+            <span class="br-acceso__icono">{% include "admin/panel/_icono.html" with nombre=a.icono %}</span>
+            <span class="br-acceso__texto">
+              <strong>{{ a.texto }}</strong>
+              <span>{{ a.ayuda }}</span>
+            </span>
+            <span class="br-acceso__ir" aria-hidden="true">{% if a.externo %}{% include "admin/panel/_icono.html" with nombre="externo" %}{% else %}{% include "admin/panel/_icono.html" with nombre="flecha" %}{% endif %}</span>
+          </a>
+        </li>
+        {% endif %}{% endfor %}
+      </ul>
     </section>
 
     <aside class="br-bloque br-actividad" aria-labelledby="titulo-actividad">
@@ -92,20 +81,45 @@
       <ol class="br-actividad__lista">
         {% for entry in admin_log %}
         <li class="br-actividad__item br-actividad__item--{% if entry.is_addition %}alta{% elif entry.is_change %}cambio{% else %}borrado{% endif %}">
-          <span class="br-actividad__tipo">{% if entry.is_addition %}Añadido{% elif entry.is_change %}Modificado{% else %}Eliminado{% endif %}</span>
-          {% if entry.is_deletion or not entry.get_admin_url %}
-          <span class="br-actividad__objeto">{{ entry.object_repr }}</span>
-          {% else %}
-          <a class="br-actividad__objeto" href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
-          {% endif %}
-          <span class="br-actividad__meta">{% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% else %}Contenido desconocido{% endif %} · hace {{ entry.action_time|timesince }}</span>
+          <time class="br-actividad__hora" datetime="{{ entry.action_time|date:'c' }}">{{ entry.action_time|date:"j M" }}<span>{{ entry.action_time|date:"H:i" }}</span></time>
+          <span class="br-actividad__cuerpo">
+            <span class="br-actividad__tipo">{% if entry.is_addition %}Añadido{% elif entry.is_change %}Modificado{% else %}Eliminado{% endif %} · {% if entry.content_type %}{{ entry.content_type.name }}{% else %}contenido desconocido{% endif %}</span>
+            {% if entry.is_deletion or not entry.get_admin_url %}
+            <span class="br-actividad__objeto">{{ entry.object_repr }}</span>
+            {% else %}
+            <a class="br-actividad__objeto" href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+            {% endif %}
+          </span>
         </li>
         {% endfor %}
       </ol>
       {% else %}
-      <p class="br-vacio">Todavía no ha hecho cambios en el panel. Lo que cargue o modifique aparecerá aquí.</p>
+      <p class="br-vacio">Todavía no ha hecho cambios en el panel. Lo que cargue o modifique aparecerá aquí, como en una minuta.</p>
       {% endif %}
     </aside>
   </div>
+
+  <section class="br-bloque" aria-labelledby="titulo-secciones">
+    <h2 class="br-bloque__titulo" id="titulo-secciones">Todas las secciones</h2>
+    {% if secciones %}
+    <div class="br-secciones">
+      {% for app in secciones %}
+      <div class="br-seccion br-seccion--{{ app.app_label }}">
+        <h3 class="br-seccion__titulo"><a href="{{ app.app_url }}">{{ app.nombre }}</a></h3>
+        <ul class="br-seccion__lista">
+          {% for model in app.models %}
+          <li>
+            {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}<span>{{ model.name }}</span>{% endif %}
+            {% if model.add_url %}<a class="br-seccion__mas" href="{{ model.add_url }}" aria-label="Añadir en {{ model.name|lower }}">+ Añadir</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="br-vacio">Su cuenta todavía no tiene permiso para ver ni editar nada. Pídale acceso a quien administra el panel.</p>
+    {% endif %}
+  </section>
 </div>
 {% endblock %}

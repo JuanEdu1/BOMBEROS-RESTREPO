@@ -1,39 +1,49 @@
-/* Panel de gestión (spec 005): menús de la navegación y botón «Mostrar» de la clave. */
+/* Panel de gestión (spec 005; rediseño del 21-dic-2026): menús desplegables de la cabecera y de
+   la navegación, pestaña actual a la vista en el celular y botón «Mostrar» de la clave. */
 (function () {
   "use strict";
 
-  function grupos() {
-    return Array.prototype.slice.call(document.querySelectorAll(".br-nav__grupo"));
+  var DESPLEGABLES = ".br-nav__grupo, .br-cuenta";
+
+  function desplegables() {
+    return Array.prototype.slice.call(document.querySelectorAll(DESPLEGABLES));
   }
 
   function cerrar(excepto) {
-    grupos().forEach(function (g) {
-      if (g !== excepto) g.removeAttribute("open");
+    desplegables().forEach(function (d) {
+      if (d !== excepto) d.removeAttribute("open");
     });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     // Un menú abierto a la vez.
-    grupos().forEach(function (g) {
-      g.addEventListener("toggle", function () {
-        if (g.open) cerrar(g);
+    desplegables().forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open) cerrar(d);
       });
     });
 
-    // Clic fuera de la navegación: se cierra el menú abierto.
+    // Clic fuera: se cierra el menú abierto.
     document.addEventListener("click", function (e) {
-      if (!e.target.closest(".br-nav__grupo")) cerrar(null);
+      if (!e.target.closest(DESPLEGABLES)) cerrar(null);
     });
 
-    // Escape cierra el menú y devuelve el foco a su título.
+    // Escape cierra el menú y devuelve el foco a su botón.
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      var abierto = document.querySelector(".br-nav__grupo[open]");
+      var abierto = document.querySelector(".br-nav__grupo[open], .br-cuenta[open]");
       if (abierto) {
         abierto.removeAttribute("open");
         abierto.querySelector("summary").focus();
       }
     });
+
+    // En el celular la barra de secciones se desliza de lado: la sección actual queda a la vista.
+    var lista = document.querySelector(".br-nav__lista");
+    var actual = document.querySelector(".br-nav__item.es-actual");
+    if (lista && actual && lista.scrollWidth > lista.clientWidth) {
+      lista.scrollLeft = actual.offsetLeft - 12;
+    }
 
     // «Mostrar / Ocultar» la contraseña en la entrada. Sin JS el botón no aparece.
     document.querySelectorAll("[data-ver-clave]").forEach(function (boton) {

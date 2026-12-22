@@ -39,6 +39,23 @@ def saludo_panel():
 
 
 @register.simple_tag
+def nombre_panel(usuario, para_saludo=False):
+    """Cómo se nombra a la persona en el panel.
+
+    El personal entra con su documento, así que `get_short_name()` suele devolver un número. Se
+    prefiere el nombre de la persona responsable (su primer nombre en el saludo), luego el del
+    establecimiento. En el saludo, si no hay nombre, se devuelve "" para no saludar a un número.
+    """
+    persona = (getattr(usuario, "responsable", "") or "").strip()
+    if persona:
+        return persona.split()[0] if para_saludo else persona
+    establecimiento = (getattr(usuario, "establecimiento", "") or "").strip()
+    if establecimiento:
+        return establecimiento
+    return "" if para_saludo else usuario.get_username()
+
+
+@register.simple_tag
 def resumen_panel(usuario):
     """Cifras de la portada que el usuario puede ver, en orden de importancia."""
     cifras = []

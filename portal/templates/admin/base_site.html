@@ -1,9 +1,16 @@
 {% extends "admin/base.html" %}
-{% load static %}
-{# Tema del panel (spec 005). Los estilos van en el bloque «responsive» para cargar después de #}
-{# responsive.css de Django: así sus reglas no pisan las del tema (ver panel.css). #}
+{% load static panel %}
+{# Tema del panel (spec 005; rediseño «cuartel de día» del 21-dic-2026). Los estilos van en el #}
+{# bloque «responsive» para cargar después de responsive.css de Django: así sus reglas no pisan #}
+{# las del tema (ver panel.css). #}
 
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Panel de gestión · Bomberos Restrepo{% endblock %}
+
+{# El tema claro cálido se fija antes de que theme.js de Django lea la preferencia guardada. #}
+{% block dark-mode-vars %}
+<script src="{% static 'panel/js/tema-inicial.js' %}"></script>
+{{ block.super }}
+{% endblock %}
 
 {% block extrahead %}{{ block.super }}
 <link rel="icon" href="{{ entidad.logo }}">
@@ -34,35 +41,50 @@
   {% block usertools %}
   {% if has_permission %}
   <div id="user-tools">
-    {% block welcome-msg %}
-    {% firstof user.get_short_name user.get_username as nombre_usuario %}
-    <span class="br-usuario">
-      <span class="br-usuario__inicial" aria-hidden="true">{{ nombre_usuario|first|upper }}</span>
-      <span class="br-usuario__nombre">{{ nombre_usuario }}</span>
-    </span>
-    {% endblock %}
+    {% block welcome-msg %}{% endblock %}
     {% block userlinks %}
-    <a class="br-solo-escritorio" href="{% url 'bomberil:consultar' %}" target="_blank" rel="noopener">Consulta pública</a>
-    {% if user.has_usable_password %}
-    <a href="{% url 'admin:password_change' %}">Cambiar contraseña</a>
-    {% endif %}
-    <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
-      {% csrf_token %}
-      <button type="submit">Salir</button>
-    </form>
+    {% nombre_panel user as nombre_usuario %}
+    <a class="br-cabecera__enlace br-solo-escritorio" href="{% url 'bomberil:consultar' %}" target="_blank" rel="noopener">
+      {% include "admin/panel/_icono.html" with nombre="externo" %}Consulta pública
+    </a>
     {% include "admin/color_theme_toggle.html" %}
+    <details class="br-cuenta">
+      <summary class="br-cuenta__boton" aria-label="Cuenta de {{ nombre_usuario }}">
+        {# Sin nombre registrado, la inicial sería un dígito del documento: va un icono. #}
+        <span class="br-cuenta__inicial" aria-hidden="true">{% if nombre_usuario == user.get_username %}{% include "admin/panel/_icono.html" with nombre="usuario" %}{% else %}{{ nombre_usuario|first|upper }}{% endif %}</span>
+        <span class="br-cuenta__nombre">{{ nombre_usuario }}</span>
+      </summary>
+      <div class="br-cuenta__menu">
+        <p class="br-cuenta__quien">
+          {% if nombre_usuario == user.get_username %}
+          <strong>Documento {{ user.get_username }}</strong>
+          <span>{% if user.is_superuser %}Administración del panel{% else %}Cuenta sin nombre registrado{% endif %}</span>
+          {% else %}
+          <strong>{{ nombre_usuario }}</strong>
+          <span>Documento {{ user.get_username }}</span>
+          {% endif %}
+        </p>
+        <a href="{% url 'bomberil:consultar' %}" target="_blank" rel="noopener">Abrir la consulta pública</a>
+        {% if user.has_usable_password %}
+        <a href="{% url 'admin:password_change' %}">Cambiar contraseña</a>
+        {% endif %}
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Salir del panel</button>
+        </form>
+      </div>
+    </details>
     {% endblock %}
   </div>
   {% endif %}
   {% endblock %}
 </header>
-<div class="br-franja" aria-hidden="true"></div>
-{% block nav-global %}{% if has_permission %}{% include "admin/panel/_navegacion.html" %}{% endif %}{% endblock %}
+{% block nav-global %}{% if has_permission %}{% include "admin/panel/_navegacion.html" %}{% else %}<div class="br-franja" aria-hidden="true"></div>{% endif %}{% endblock %}
 {% endblock %}
 
 {% block footer %}
 <div class="br-pie">
   <span>{{ entidad.nombre }}</span>
-  <span>Restrepo, Meta · NIT {{ entidad.nit }}</span>
+  <span>Restrepo, Meta · NIT {{ entidad.nit }} · Emergencias <strong>119</strong></span>
 </div>
 {% endblock %}

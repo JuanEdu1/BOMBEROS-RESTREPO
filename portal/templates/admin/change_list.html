@@ -1,4 +1,29 @@
 {% extends "admin/change_list.html" %}
+{% load admin_urls %}
 {# Título del listado con el nombre de la sección (spec 005, D7), en lugar de «Escoja … a modificar». #}
+{# Lista vacía (rediseño del 21-dic-2026): en vez de una tabla sin filas, se dice qué pasa y #}
+{# qué se puede hacer, distinguiendo «no hay nada» de «la búsqueda no encontró nada». #}
 
 {% block content_title %}{% if is_popup %}{{ block.super }}{% else %}<h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>{% endif %}{% endblock %}
+
+{% block result_list %}
+{% if cl.result_count or is_popup %}{{ block.super }}{% else %}
+<div class="br-vacio-lista">
+  {% if cl.query or cl.has_active_filters %}
+  <span class="br-vacio-lista__icono">{% include "admin/panel/_icono.html" with nombre="buscar" %}</span>
+  <p class="br-vacio-lista__titulo">No hay {{ cl.opts.verbose_name_plural }} con esa búsqueda{% if cl.has_active_filters %} o filtro{% endif %}</p>
+  <p class="br-vacio-lista__texto">{% if cl.query %}Revise cómo escribió «{{ cl.query }}»: se puede buscar por una parte del nombre o del documento.{% else %}Pruebe con otro filtro.{% endif %}</p>
+  <a class="br-boton br-boton--secundario" href="?">Ver todo</a>
+  {% else %}
+  <span class="br-vacio-lista__icono">{% include "admin/panel/_icono.html" with nombre="carpeta" %}</span>
+  <p class="br-vacio-lista__titulo">Todavía no hay {{ cl.opts.verbose_name_plural }}</p>
+  {% if has_add_permission %}
+  <p class="br-vacio-lista__texto">Cuando se añada el primero, aparecerá en esta lista.</p>
+  <a class="br-boton br-boton--primario" href="{% url cl.opts|admin_urlname:'add' %}">Añadir {{ cl.opts.verbose_name }}</a>
+  {% else %}
+  <p class="br-vacio-lista__texto">Cuando haya registros, aparecerán aquí.</p>
+  {% endif %}
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
