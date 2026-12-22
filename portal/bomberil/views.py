@@ -19,7 +19,13 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from cuentas.utils import obtener_ip
 
 from .forms import ConsultaForm, SolicitudForm
-from .models import CertificadoBomberil, ConsultaBomberil, DescargaBomberil, SolicitudCertificado
+from .models import (
+    CertificadoBomberil,
+    ClaveDescarga,
+    ConsultaBomberil,
+    DescargaBomberil,
+    SolicitudCertificado,
+)
 from .utils import CLAVE_SESION, guardar_consulta, leer_consulta, limpiar_consulta
 
 logger = logging.getLogger("portal")
@@ -61,15 +67,23 @@ def consultar(request):
         guardar_consulta(request, [], documento)
         return redirect("bomberil:resultados")
 
-    # Punto de extensión de PA-2 (spec.md §7): si la entidad decide pedir un
-    # segundo dato, aquí se exige y se compara antes de buscar.
+    # PA-2 de la spec 002, respondida en la spec 006: además del documento hace
+    # falta la clave dinámica que el personal mandó por WhatsApp.
+    clave = ClaveDescarga.verificar(documento, form.cleaned_data["clave"])
+    if clave is None:
+        ConsultaBomberil.registrar(documento, ip, 0, clave_valida=False)
+        # Un solo mensaje para clave equivocada, vencida, anulada o bloqueada, y
+        # para la cédula sin clave: no se confirma si la cédula tiene algo (CA-2.1).
+        form = ConsultaForm(initial={"documento": request.POST.get("documento", "")})
+        return render(request, "bomberil/consulta.html", {"form": form, "clave_invalida": True})
+
     ids = list(
         CertificadoBomberil.objects.publicados()
         .filter(documento=documento)
         .values_list("pk", flat=True)[:MAX_RESULTADOS]
     )
-    ConsultaBomberil.registrar(documento, ip, len(ids))
-    guardar_consulta(request, ids, documento)
+    ConsultaBomberil.registrar(documento, ip, len(ids), clave_valida=True)
+    guardar_consulta(request, ids, documento, clave_id=clave.pk)
     return redirect("bomberil:resultados")
 
 
@@ -141,6 +155,8 @@ def descargar(request, pk):
             certificado=certificado,
             ip=obtener_ip(request),
             navegador=request.META.get("HTTP_USER_AGENT", "")[:250],
+            # La clave pudo purgarse entre la consulta y la descarga.
+            clave=ClaveDescarga.objects.filter(pk=consulta.get("clave")).first(),
         )
 
     respuesta = FileResponse(archivo, as_attachment=True, filename=certificado.nombre_descarga)

@@ -1,0 +1,79 @@
+{% extends "admin/base_site.html" %}
+{# Clave dinámica recién generada (spec 006, CA-3.2 y CA-3.3). Es la única vez que se ve. #}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .br-clavegen { max-width: 640px; }
+  .br-clavegen__caja {
+    margin: 0 0 20px; padding: 20px 22px;
+    background: var(--br-superficie); border: 1px solid var(--br-borde);
+    border-radius: var(--br-radio-lg); box-shadow: var(--br-sombra-1);
+  }
+  .br-clavegen__etiqueta { margin: 0; color: var(--br-texto-suave); font-size: .85rem; font-weight: 600; }
+  .br-clavegen__clave {
+    margin: 4px 0 8px; color: var(--br-titulo);
+    font: 800 2.6rem/1.1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: .18em;
+  }
+  .br-clavegen__dato { margin: 2px 0; color: var(--br-texto); }
+  .br-clavegen__acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+  .br-clavegen__acciones .br-boton:not(.br-boton--primario):link,
+  .br-clavegen__acciones .br-boton:not(.br-boton--primario):visited {
+    background: transparent; color: var(--br-texto); border: 1px solid var(--br-borde-fuerte);
+  }
+  .br-clavegen label { display: block; margin: 0 0 6px; font-weight: 600; }
+  .br-clavegen textarea { width: 100%; box-sizing: border-box; min-height: 9rem; font-size: .95rem; }
+  .br-clavegen__nota { color: var(--br-texto-suave); font-size: .85rem; }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+  &rsaquo; <a href="{{ url_lista }}">{{ opts.verbose_name_plural|capfirst }}</a>
+  &rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="br-clavegen">
+  {% if visible %}
+  <div class="br-clavegen__caja">
+    <p class="br-clavegen__etiqueta">Clave de descarga</p>
+    <p class="br-clavegen__clave" id="clave">{{ clave }}</p>
+    <p class="br-clavegen__dato"><strong>{{ titular|default:"Titular sin nombre" }}</strong> · documento {{ registro.documento }}</p>
+    <p class="br-clavegen__dato">Sirve hasta el {{ vence }}, para todas las descargas que haga falta.</p>
+  </div>
+
+  <div class="br-clavegen__acciones">
+    <a class="br-boton br-boton--primario" href="{{ enlace_whatsapp }}" target="_blank" rel="noopener">
+      Enviar por WhatsApp{% if whatsapp %} al {{ whatsapp }}{% endif %}
+    </a>
+    <a class="br-boton" href="{{ url_lista }}">Volver a las claves</a>
+  </div>
+  {% if not whatsapp %}
+  <p class="br-clavegen__nota">El botón abre WhatsApp para que usted elija el chat de la persona.</p>
+  {% endif %}
+
+  <label for="mensaje">Mensaje para copiar, si prefiere pegarlo usted</label>
+  <textarea id="mensaje" readonly>{{ mensaje }}</textarea>
+  <p class="br-clavegen__nota">
+    Esta clave solo se ve ahora: no queda guardada en el panel. Si se pierde antes de
+    enviarla, genere otra; la anterior deja de servir.
+  </p>
+  {% else %}
+  <div class="br-clavegen__caja">
+    <p class="br-clavegen__dato"><strong>Esta clave ya no se puede ver.</strong></p>
+    <p class="br-clavegen__dato">
+      Por seguridad, la clave se muestra solo a quien la generó, durante
+      30 minutos y mientras siga vigente. Estado actual: {{ registro.estado_texto|lower }}.
+    </p>
+  </div>
+  <div class="br-clavegen__acciones">
+    <a class="br-boton br-boton--primario" href="{{ url_otra }}">Generar otra clave para {{ registro.documento }}</a>
+    <a class="br-boton" href="{{ url_lista }}">Volver a las claves</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

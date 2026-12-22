@@ -8,8 +8,10 @@ Aplicación Django que resuelve tres cosas:
 2. **Portal público** (`/`) para el establecimiento: entra con su NIT o cédula y descarga su
    certificado las veces que quiera.
 3. **Consulta por cédula** (`/consulta/`) para las personas que hicieron un curso: escriben su número
-   de documento y descargan su certificado bomberil, **sin cuenta ni contraseña**
-   (spec [`specs/002-certificado-bomberil`](../specs/002-certificado-bomberil/spec.md)).
+   de documento y la **clave dinámica** que el personal les manda por WhatsApp, y descargan su
+   certificado bomberil **sin cuenta ni contraseña**
+   (specs [`002`](../specs/002-certificado-bomberil/spec.md) y
+   [`006`](../specs/006-clave-dinamica/spec.md)).
 
 Es un servicio **independiente** del sitio estático de [`../web/`](../web/): se despliega aparte y el
 sitio solo lo enlaza desde `certificado-y-ventas.html`.
@@ -49,12 +51,18 @@ la acción **«Restablecer contraseña»** del listado de cuentas, que genera ot
 El portal invita al establecimiento a cambiarla por una suya, pero no lo obliga: descargar un
 certificado es un trámite de un minuto y forzar el cambio solo generaría llamadas a la estación.
 
-### Certificados bomberiles: consulta por cédula, sin cuenta
+### Certificados bomberiles: consulta por cédula y clave dinámica, sin cuenta
 
 Son los certificados de **personas** (cursos y capacitaciones), en la app `bomberil`. No hay cuentas:
 
-1. La persona escribe su documento en `/consulta/` (con o sin puntos). El formulario va por POST y
-   redirige a `/consulta/resultados/`, así que **la cédula nunca aparece en una dirección**.
+1. La persona escribe su documento (con o sin puntos) y la **clave dinámica** en `/consulta/`. La clave
+   tiene 6 números, la genera el personal en el panel y sirve **72 horas** para todas las descargas que
+   haga falta (spec 006). Una clave nueva anula la anterior, y a los **5 intentos fallidos** la clave se
+   bloquea. Clave equivocada, vencida, anulada o bloqueada, o cédula sin clave: siempre el mismo
+   mensaje, que no revela si la cédula tiene certificados. La base solo guarda una huella de la clave
+   (HMAC-SHA256), nunca la clave.
+   El formulario va por POST y redirige a `/consulta/resultados/`, así que **la cédula nunca aparece en
+   una dirección**.
 2. Los certificados encontrados quedan en la **sesión anónima del navegador durante 15 minutos**. La
    descarga solo se permite para esos certificados: cambiar el número en la dirección o compartir el
    enlace da 404.
@@ -64,8 +72,8 @@ Son los certificados de **personas** (cursos y capacitaciones), en la app `bombe
 Frenos contra el abuso: **20 consultas cada 15 minutos por conexión** (la 21 recibe un aviso con los
 canales de contacto), un **campo trampa** invisible que delata a los programas automáticos (se usa en
 vez de un CAPTCHA, que pondría cookies de terceros) y un **registro de cada consulta** (documento, IP,
-resultados) que se borra solo a los 90 días. Cada descarga del público queda registrada, igual que
-las de los establecimientos.
+si la clave fue correcta, resultados) que se borra solo a los 90 días. Cada descarga del público queda
+registrada con la clave usada, igual que las de los establecimientos.
 
 Los archivos van al mismo almacenamiento privado, en `CERTIFICADOS_ROOT/bomberiles/`. Además de la
 extensión y el tamaño, se comprueba que el contenido corresponda al formato (una página web renombrada
@@ -149,6 +157,24 @@ titular. Si se repite curso, documento y fecha, el panel avisa en vez de crear u
 **Registros.** *Consultas* y *Descargas* (dentro de *Certificados bomberiles*) se pueden revisar pero no
 modificar.
 
+### Clave de descarga: entregar el certificado (spec 006)
+
+Sin clave, la persona no puede descargar su certificado. Para entregárselo:
+
+1. Abrir el certificado → **Generar clave de descarga** (arriba a la derecha). También se puede desde
+   **Certificados bomberiles → Claves de descarga → Generar clave**, escribiendo la cédula.
+2. Escribir el **WhatsApp de la persona** si se tiene (no se guarda; si se deja vacío, después se elige
+   el chat en WhatsApp) y **Grabar**. Solo se genera para una cédula con certificados publicados.
+3. Sale la clave en grande. **Enviar por WhatsApp** abre el chat con el mensaje listo (enlace a la
+   consulta, la clave y hasta cuándo sirve). Debajo está el mismo mensaje para copiarlo.
+4. **La clave se ve solo en esa pantalla**, durante 30 minutos y solo para quien la generó. Si se pierde
+   antes de enviarla, se genera otra: la anterior deja de servir.
+
+Si la persona dice que la clave no le sirve (venció, se equivocó varias veces o se generó otra), se
+genera una nueva. En **Claves de descarga** se ve cada clave con su estado (vigente, vencida, anulada o
+bloqueada), cuántas veces se usó y quién la generó; la acción **«Anular las claves seleccionadas»** las
+deja sin efecto. Las claves se borran solas 90 días después de vencer.
+
 ### Solicitudes de certificado
 
 Cuando hay solicitudes pendientes, la portada del panel lo avisa arriba con un enlace.
@@ -161,8 +187,9 @@ Cuando hay solicitudes pendientes, la portada del panel lo avisa arriba con un e
 4. **Cargar el certificado** (botón de arriba a la derecha): abre el alta con el documento, el nombre y
    el curso ya escritos. Se completan la fecha y el archivo, se marca la autorización y **Grabar**. La
    solicitud queda **Atendida** y el panel vuelve a ella.
-5. **Escribir por WhatsApp**: abre WhatsApp con el número de la persona y el mensaje listo («ya está
-   cargado, descárguelo con su documento en…»). Revisarlo y enviarlo.
+5. **Generar clave y avisar por WhatsApp**: abre la generación de la clave con la cédula y el WhatsApp
+   de la solicitud ya escritos. Al grabar, sale la clave con el botón **Enviar por WhatsApp** (ver
+   «Clave de descarga» arriba).
 6. Si no se encuentra el registro del curso: estado **No encontrada**, una **nota interna** con el
    motivo y **Escribir por WhatsApp**, que en ese estado pide más datos a la persona.
 
@@ -232,7 +259,8 @@ Se añade como **segundo servicio** del mismo proyecto, junto al sitio estático
    Opcionales de la consulta por cédula (los valores por defecto sirven):
    `BOMBERIL_MAX_CONSULTAS` (20), `BOMBERIL_VENTANA_MINUTOS` (15), `BOMBERIL_RESULTADOS_MINUTOS` (15) y
    `BOMBERIL_RETENCION_DIAS` (90). De la solicitud: `BOMBERIL_MAX_SOLICITUDES` (5),
-   `BOMBERIL_SOLICITUDES_VENTANA_MINUTOS` (60) y `BOMBERIL_SOLICITUDES_RETENCION_DIAS` (180).
+   `BOMBERIL_SOLICITUDES_VENTANA_MINUTOS` (60) y `BOMBERIL_SOLICITUDES_RETENCION_DIAS` (180). De la
+   clave dinámica: `BOMBERIL_CLAVE_HORAS` (72) y `BOMBERIL_CLAVE_INTENTOS` (5).
 
 6. **Settings → Networking → Generate Domain** para probar, y luego **Custom Domain** con
    `certificados.bomberosrestrepo.org` (registro `CNAME` en el DNS).

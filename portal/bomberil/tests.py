@@ -24,6 +24,7 @@ from certificados.tests import PDF_MINIMO
 from . import utils
 from .models import (
     CertificadoBomberil,
+    ClaveDescarga,
     ConsultaBomberil,
     DescargaBomberil,
     SolicitudCertificado,
@@ -76,8 +77,16 @@ class BaseBomberil(TestCase):
         valores.update(datos)
         return CertificadoBomberil.objects.create(**valores)
 
-    def consultar(self, documento="1121234567", **extra):
-        return self.client.post(reverse("bomberil:consultar"), {"documento": documento, **extra})
+    def consultar(self, documento="1121234567", clave=None, **extra):
+        """Consulta como la persona que recibió su clave por WhatsApp (spec 006).
+
+        Sin `clave`, genera una vigente para el documento, como haría el personal.
+        """
+        if clave is None:
+            _, clave = ClaveDescarga.generar(documento)
+        return self.client.post(
+            reverse("bomberil:consultar"), {"documento": documento, "clave": clave, **extra}
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -991,3 +1000,258 @@ class SolicitudPanel(BaseSolicitud):
         )
         self.assertNotContains(self.client.get(reverse("admin:index")), "solicitud de certificado pendiente")
 
+
+
+# ---------------------------------------------------------------------------
+# Clave dinámica (spec 006)
+# ---------------------------------------------------------------------------
+
+
+class ClaveDinamica(BaseBomberil):
+    """Consulta pública con cédula y clave: CA-1.x, CA-2.x y CA-5.2/5.3."""
+
+    MENSAJE = "No pudimos abrir sus certificados con esos datos"
+
+    def test_seis_digitos_y_solo_la_huella_en_la_base(self):  # CA-2.5, PA-3
+        registro, clave = ClaveDescarga.generar("1.121.234.567")
+        self.assertRegex(clave, r"^\d{6}$")
+        self.assertEqual(registro.documento, "1121234567")
+        self.assertNotIn(clave, registro.huella)
+        self.assertEqual(len(registro.huella), 64)
+        self.assertEqual(registro.estado, ClaveDescarga.Estado.VIGENTE)
+        horas = (registro.vence_en - registro.creada_en).total_seconds() / 3600
+        self.assertEqual(horas, 72)  # CA-2.4
+
+    def test_la_consulta_pide_la_clave(self):  # CA-1.1
+        self.crear()
+        formulario = self.client.get(reverse("bomberil:consultar"))
+        self.assertContains(formulario, 'name="clave"')
+        self.assertContains(formulario, 'autocomplete="one-time-code"')
+        respuesta = self.client.post(reverse("bomberil:consultar"), {"documento": "1121234567"})
+        self.assertContains(respuesta, "Escriba la clave que le enviamos por WhatsApp.")
+        self.assertFalse(ConsultaBomberil.objects.exists())
+
+    def test_con_clave_correcta_entra_y_admite_espacios(self):  # CA-1.2, CA-1.4
+        self.crear()
+        _, clave = ClaveDescarga.generar("1121234567")
+        respuesta = self.consultar("1.121.234.567", clave=f"{clave[:3]} {clave[3:]}")
+        self.assertRedirects(respuesta, reverse("bomberil:resultados"), fetch_redirect_response=False)
+        self.assertContains(self.client.get(respuesta["Location"]), "Ana María Ruiz")
+        registro = ConsultaBomberil.objects.get()
+        self.assertTrue(registro.clave_valida)
+        self.assertEqual(registro.resultados, 1)
+
+    def test_mismo_mensaje_para_cualquier_fallo(self):  # CA-2.1
+        self.crear()
+        self.crear(documento="55667788", nombre_titular="Otra Persona")
+        _, clave = ClaveDescarga.generar("1121234567")
+        vencida, clave_vencida = ClaveDescarga.generar("55667788")
+        ClaveDescarga.objects.filter(pk=vencida.pk).update(vence_en=timezone.now() - timedelta(minutes=1))
+        otra = "000000" if clave != "000000" else "111111"
+
+        casos = {
+            "equivocada": ("1121234567", otra),
+            "vencida": ("55667788", clave_vencida),
+            "cedula sin clave": ("99887766", clave),
+            "clave de otra cedula": ("55667788", clave),
+        }
+        respuestas = {}
+        for nombre, (documento, intento) in casos.items():
+            with self.subTest(caso=nombre):
+                respuesta = self.consultar(documento, clave=intento)
+                self.assertEqual(respuesta.status_code, 200)
+                self.assertContains(respuesta, self.MENSAJE)
+                self.assertNotContains(respuesta, "Ana María Ruiz")
+                self.assertNotContains(respuesta, "Otra Persona")
+                html = re.sub(r'name="csrfmiddlewaretoken" value="[^"]+"', "", respuesta.content.decode())
+                respuestas[nombre] = html.replace(documento, "X")
+        self.assertEqual(len(set(respuestas.values())), 1)
+        self.assertEqual(ConsultaBomberil.objects.filter(clave_valida=False).count(), 4)
+
+    def test_la_clave_nueva_anula_la_anterior(self):  # CA-2.3
+        self.crear()
+        primera, clave_vieja = ClaveDescarga.generar("1121234567")
+        _, clave_nueva = ClaveDescarga.generar("1121234567")
+        primera.refresh_from_db()
+        self.assertEqual(primera.estado, ClaveDescarga.Estado.ANULADA)
+        if clave_vieja != clave_nueva:
+            self.assertContains(self.consultar(clave=clave_vieja), self.MENSAJE)
+        self.assertEqual(self.consultar(clave=clave_nueva).status_code, 302)
+
+    @override_settings(BOMBERIL_CLAVE_INTENTOS=5)
+    def test_se_bloquea_a_los_cinco_fallos(self):  # CA-2.2
+        self.crear()
+        registro, clave = ClaveDescarga.generar("1121234567")
+        otra = "000000" if clave != "000000" else "111111"
+        for _ in range(5):
+            self.assertContains(self.consultar(clave=otra), self.MENSAJE)
+        registro.refresh_from_db()
+        self.assertEqual(registro.intentos_fallidos, 5)
+        self.assertEqual(registro.estado, ClaveDescarga.Estado.BLOQUEADA)
+        # Ni la correcta sirve ya.
+        self.assertContains(self.consultar(clave=clave), self.MENSAJE)
+
+    def test_varias_descargas_con_la_misma_clave(self):  # CA-1.3, CA-5.2
+        certificado = self.crear()
+        registro, clave = ClaveDescarga.generar("1121234567")
+        for _ in range(3):
+            self.client.post(reverse("bomberil:nueva"))
+            self.assertEqual(self.consultar(clave=clave).status_code, 302)
+            descarga = self.client.get(reverse("bomberil:descargar", args=[certificado.pk]))
+            self.assertEqual(descarga.status_code, 200)
+            descarga.close()
+        registro.refresh_from_db()
+        self.assertEqual(registro.usos, 3)
+        self.assertIsNotNone(registro.ultimo_uso)
+        self.assertEqual(DescargaBomberil.objects.filter(clave=registro).count(), 3)
+
+    def test_las_claves_viejas_se_borran_solas(self):  # CA-5.3
+        vieja, _ = ClaveDescarga.generar("1121234567")
+        ClaveDescarga.objects.filter(pk=vieja.pk).update(vence_en=timezone.now() - timedelta(days=91))
+        reciente, _ = ClaveDescarga.generar("55667788")
+        ClaveDescarga.objects.filter(pk=reciente.pk).update(vence_en=timezone.now() - timedelta(days=10))
+        ClaveDescarga.generar("99887766")
+        self.assertFalse(ClaveDescarga.objects.filter(pk=vieja.pk).exists())
+        self.assertTrue(ClaveDescarga.objects.filter(pk=reciente.pk).exists())
+
+    def test_explica_como_pedir_la_clave(self):  # CA-6.1, HU-2
+        consulta = self.client.get(reverse("bomberil:consultar"))
+        self.assertContains(consulta, "¿No tiene la clave?")
+        self.assertContains(consulta, "https://wa.me/573103997890?text=")
+        login = self.client.get(reverse("portal:login"))
+        self.assertContains(login, "la\n    clave que le enviamos por WhatsApp")
+
+
+class PanelClave(BaseSolicitud):
+    """Generar, ver una vez, enviar por WhatsApp y anular: CA-3.x, CA-4.1, CA-5.1."""
+
+    def setUp(self):
+        self.admin = Usuario.objects.create_superuser(
+            documento="1122334455", password="clave-administrativa-larga"
+        )
+        self.client.force_login(self.admin)
+
+    def generar(self, documento="1.121.234.567", whatsapp=""):
+        return self.client.post(
+            reverse("admin:bomberil_clavedescarga_add"),
+            {"documento": documento, "whatsapp": whatsapp, "_save": "Guardar"},
+        )
+
+    def test_genera_y_muestra_la_clave_una_vez_con_whatsapp(self):  # CA-3.1, CA-3.2, CA-3.3
+        self.crear()
+        respuesta = self.generar(whatsapp="310 123 4567")
+        registro = ClaveDescarga.objects.get()
+        url = reverse("admin:bomberil_clavedescarga_generada", args=[registro.pk])
+        self.assertRedirects(respuesta, url, fetch_redirect_response=False)
+        self.assertEqual(registro.documento, "1121234567")
+        self.assertEqual(registro.creada_por, self.admin)
+
+        pantalla = self.client.get(url)
+        clave = pantalla.context["clave"]
+        self.assertTrue(ClaveDescarga.objects.filter(huella=ClaveDescarga.calcular_huella("1121234567", clave)).exists())
+        self.assertContains(pantalla, clave)
+        self.assertIn("no-store", pantalla["Cache-Control"])
+        enlace = pantalla.context["enlace_whatsapp"]
+        self.assertTrue(enlace.startswith("https://wa.me/573101234567?text="))
+        texto = unquote(enlace)
+        self.assertIn("Hola, Ana María Ruiz.", texto)
+        self.assertIn(f"esta clave: {clave}", texto)
+        self.assertIn("http://testserver" + reverse("bomberil:consultar"), texto)
+        self.assertIn("No la comparta", texto)
+        self.assertContains(pantalla, "+57 310 123 4567")
+
+        # La clave no queda en la ficha ni en la lista.
+        ficha = self.client.get(reverse("admin:bomberil_clavedescarga_change", args=[registro.pk]))
+        self.assertNotContains(ficha, clave)
+        self.assertNotContains(self.client.get(reverse("admin:bomberil_clavedescarga_changelist")), clave)
+
+        # Pasada la media hora, ya no se ve.
+        mas_tarde = timezone.now().timestamp() + 31 * 60
+        with mock.patch("bomberil.admin.time.time", return_value=mas_tarde):
+            tarde = self.client.get(url)
+        self.assertFalse(tarde.context["visible"])
+        self.assertNotContains(tarde, clave)
+        self.assertContains(tarde, "Esta clave ya no se puede ver")
+
+    def test_sin_whatsapp_deja_elegir_el_chat(self):  # CA-3.3
+        self.crear()
+        self.generar()
+        registro = ClaveDescarga.objects.get()
+        pantalla = self.client.get(reverse("admin:bomberil_clavedescarga_generada", args=[registro.pk]))
+        self.assertTrue(pantalla.context["enlace_whatsapp"].startswith("https://wa.me/?text="))
+
+    def test_otra_persona_del_personal_no_la_ve(self):  # CA-3.2
+        self.crear()
+        self.generar()
+        registro = ClaveDescarga.objects.get()
+        colega = Usuario.objects.create_superuser(documento="99887766", password="otra-clave-larga-123")
+        self.client.force_login(colega)
+        pantalla = self.client.get(reverse("admin:bomberil_clavedescarga_generada", args=[registro.pk]))
+        self.assertFalse(pantalla.context["visible"])
+
+    def test_no_genera_sin_certificados_publicados(self):  # CA-3.1
+        self.crear(publicado=False)
+        respuesta = self.generar()
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "No hay certificados publicados para este documento")
+        self.assertFalse(ClaveDescarga.objects.exists())
+
+    def test_rechaza_un_whatsapp_que_no_sirve(self):  # CA-3.1
+        self.crear()
+        respuesta = self.generar(whatsapp="12345")
+        self.assertContains(respuesta, "Escriba su número de celular")
+        self.assertFalse(ClaveDescarga.objects.exists())
+
+    def test_boton_en_la_ficha_del_certificado(self):  # CA-3.4
+        certificado = self.crear()
+        ficha = self.client.get(reverse("admin:bomberil_certificadobomberil_change", args=[certificado.pk]))
+        self.assertContains(ficha, "Generar clave de descarga")
+        url = ficha.context["enlace_clave"]
+        self.assertEqual(url, reverse("admin:bomberil_clavedescarga_add") + "?documento=1121234567")
+        alta = self.client.get(url)
+        self.assertEqual(alta.context["adminform"].form.initial["documento"], "1121234567")
+        self.assertContains(alta, "Generar clave de descarga")
+
+    def test_la_solicitud_atendida_ofrece_la_clave(self):  # CA-4.1
+        solicitud = self.crear_solicitud()
+        url = reverse("admin:bomberil_solicitudcertificado_change", args=[solicitud.pk])
+        self.assertIn("enlace_whatsapp", self.client.get(url).context)
+
+        self.crear()
+        solicitud.estado = SolicitudCertificado.Estado.ATENDIDA
+        solicitud.save()
+        ficha = self.client.get(url)
+        self.assertNotIn("enlace_whatsapp", ficha.context)
+        self.assertContains(ficha, "Generar clave y avisar por WhatsApp")
+        alta = self.client.get(ficha.context["enlace_clave"])
+        inicial = alta.context["adminform"].form.initial
+        self.assertEqual(inicial["documento"], "1121234567")
+        self.assertEqual(inicial["whatsapp"], "573101234567")
+
+    def test_lista_de_solo_lectura_y_anular(self):  # CA-5.1
+        self.crear()
+        registro, clave = ClaveDescarga.generar("1121234567", self.admin)
+        lista = self.client.get(reverse("admin:bomberil_clavedescarga_changelist"), {"q": "1.121.234.567"})
+        self.assertEqual(len(lista.context["cl"].result_list), 1)
+        self.assertContains(lista, "Ana María Ruiz")
+        self.assertContains(lista, "Vigente")
+
+        ficha = self.client.get(reverse("admin:bomberil_clavedescarga_change", args=[registro.pk]))
+        self.assertEqual(ficha.status_code, 200)
+        self.assertNotContains(ficha, 'name="_save"')
+
+        self.client.post(
+            reverse("admin:bomberil_clavedescarga_changelist"),
+            {"action": "anular", "_selected_action": [registro.pk]},
+        )
+        registro.refresh_from_db()
+        self.assertEqual(registro.estado, ClaveDescarga.Estado.ANULADA)
+        self.assertContains(self.consultar(clave=clave), "No pudimos abrir sus certificados")
+
+    def test_el_alta_solo_ofrece_generar(self):  # CA-3.1
+        self.crear()
+        alta = self.client.get(reverse("admin:bomberil_clavedescarga_add"))
+        self.assertNotContains(alta, 'name="_addanother"')
+        self.assertNotContains(alta, 'name="_continue"')
+        lista = self.client.get(reverse("admin:bomberil_clavedescarga_changelist"))
+        self.assertContains(lista, "Generar clave")

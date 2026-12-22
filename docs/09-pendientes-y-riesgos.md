@@ -111,10 +111,11 @@ Ordenados por prioridad sugerida.
 | T16 | Actualizar los documentos desfasados (`CONTEXTO-DESARROLLO.md`, `portal/README.md`, `README.md`) | Baja | Lista en [08](08-historial-y-estado.md#documentos-desfasados-frente-al-código). |
 | T17 | Revisión legal de `politica-de-datos.html` (hoy dice «texto modelo») | Alta | Junto con T6. |
 | T18 | Excluir `portal/` del contexto de Docker del sitio (`.dockerignore` de la raíz) | Baja | Solo afecta a builds locales. |
-| T19 | Portar el sitio a Django | Fase siguiente | Definir en `specs/`. |
+| T19 | Portar el sitio a Django | **En construcción** | Spec 003 (rama `unificacion-django`): Fases 1 y 2 hechas el 17 de diciembre de 2026 y subidas el 21, con la spec 005 fusionada. Siguiente paso en [00](00-empezar-aqui.md#siguiente-paso-en-orden). |
 | T20 | Aplicar las respuestas de la reunión (PA-1 a PA-8) a la spec 002 y después al código | Alta (antes de publicar la consulta) | Ver la tabla de la spec 002 arriba. |
 | T21 | Construir la imagen Docker del portal con la consulta incluida | Media | No se pudo en el equipo de trabajo (Docker apagado); se simuló el arranque `migrate` → `clearsessions` → `crear_admin` sobre una carpeta de datos vacía. |
 | T22 | Que el borrado en lote de certificados (y el de una cuenta, en cascada) borre también el PDF del disco | Alta (son datos personales) | Hoy solo el borrado uno por uno lo hace. Tarea T-19 de la spec 002. |
+| T23 | Cambiar la clave provisional del superusuario del panel | Alta | La clave se entregó en el chat el 7 de diciembre de 2026 y seguía activa el 17. No se escribe en el repositorio. |
 
 ## Riesgos
 

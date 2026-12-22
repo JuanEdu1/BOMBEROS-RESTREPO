@@ -91,11 +91,14 @@ def _ahora():
     return int(time.time())
 
 
-def guardar_consulta(request, ids, consultado):
+def guardar_consulta(request, ids, consultado, clave_id=None):
     request.session[CLAVE_SESION] = {
         "ids": [int(pk) for pk in ids],
         # Solo para repetirle a quien consultó el número que escribió.
         "consultado": consultado,
+        # Clave dinámica con la que se abrió la consulta (spec 006): la descarga
+        # la anota como evidencia de entrega.
+        "clave": clave_id,
         "vence": _ahora() + settings.BOMBERIL_RESULTADOS_MINUTOS * 60,
     }
 
