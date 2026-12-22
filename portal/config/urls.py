@@ -8,9 +8,11 @@ from django.views.generic import RedirectView
 # La ruta del panel es configurable: los bots escanean /admin/ a diario.
 ADMIN_URL = os.getenv("ADMIN_URL", "gestion/").strip("/") + "/"
 
-admin.site.site_header = "Bomberos Restrepo — Gestión de certificados"
-admin.site.site_title = "Gestión de certificados"
-admin.site.index_title = "Panel administrativo"
+admin.site.site_header = "Bomberos Restrepo — Panel de gestión"
+admin.site.site_title = "Panel de gestión"
+admin.site.index_title = "Inicio"
+# La navegación va en una barra bajo la cabecera (spec 005, D3), no en la columna de Django.
+admin.site.enable_nav_sidebar = False
 
 
 def salud(request):

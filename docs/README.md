@@ -44,7 +44,7 @@ administrativo de la estación.
 | Sitio estático (`web/`) | Construido, en `main` | 11 páginas, desplegado en la URL provisional de Railway (la URL exacta no está en el repo: **Por confirmar**). |
 | Dominio `bomberosrestrepo.org` | No comprado a agosto de 2026 | Estado actual **Por confirmar**. El código sigue preparado para ese dominio. |
 | Bloqueo de indexación temporal | Activo | Verificado el 2026-12-06: `noindex` en las 9 páginas públicas y `Disallow: /` en `robots.txt`. Mientras siga, el sitio no aparece en Google. |
-| Portal de certificados (`portal/`) | Construido y probado, **solo en la rama `portal-certificados`** | Portal de establecimientos y, desde el 7 de diciembre de 2026, consulta del certificado bomberil por cédula (construida con supuestos pendientes de confirmar con la entidad). Desde el 16 de diciembre, también la solicitud del certificado cuando no aparece (spec 004). 112 pruebas automáticas pasan (ejecutadas el 2026-12-16). No está fusionado en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde esa rama, en la URL provisional `portal-certificados-production.up.railway.app` ([04](04-portal-certificados.md#servicio-desplegado-7-de-diciembre-de-2026)). |
+| Portal de certificados (`portal/`) | Construido y probado, **solo en la rama `portal-certificados`** | Portal de establecimientos y, desde el 7 de diciembre de 2026, consulta del certificado bomberil por cédula (construida con supuestos pendientes de confirmar con la entidad). Desde el 16 de diciembre, también la solicitud del certificado cuando no aparece (spec 004). Desde el 17 de diciembre, el panel tiene apariencia propia (spec 005). 118 pruebas automáticas pasan (ejecutadas el 2026-12-17). No está fusionado en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde esa rama, en la URL provisional `portal-certificados-production.up.railway.app` ([04](04-portal-certificados.md#servicio-desplegado-7-de-diciembre-de-2026)). |
 | Formularios (voluntariado y contacto) | Funcionan por WhatsApp | No hay backend: no queda registro en base de datos. |
 | Términos y condiciones | No existen | Se espera la respuesta de la entidad al cuestionario legal (`PREGUNTAS-LEGALES-CLIENTE.md`). Si ya se envió o se respondió: **Por confirmar**. |
 | Política de datos | Texto modelo | Pendiente de revisión legal; no menciona WhatsApp ni el portal. |
@@ -95,6 +95,7 @@ Iniciativas creadas al momento de escribir este documento (en redacción, en par
 - [`specs/002-certificado-bomberil/`](../specs/002-certificado-bomberil/)
 - [`specs/003-unificacion-django/`](../specs/003-unificacion-django/) (rama `unificacion-django`)
 - [`specs/004-solicitud-certificado/`](../specs/004-solicitud-certificado/)
+- [`specs/005-apariencia-panel/`](../specs/005-apariencia-panel/)
 
 Regla de trabajo: un cambio no trivial empieza con su spec en `specs/`; al cerrarlo se marcan las tareas
 y se actualiza esta carpeta `docs/`.
