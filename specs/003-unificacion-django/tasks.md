@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **Fases 1 y 2 terminadas** el 17 de diciembre de 2026 (sin subir); la Fase 3 espera el OK del usuario. **En construcción** desde el 16 de diciembre de 2026: el 15 de diciembre, con la demo ya hecha, el usuario pidió el panel para administrar la página y fijó el orden (primero la spec 004, luego esta). |
+| **Estado** | **Fases 1 y 2 terminadas** el 17 de diciembre de 2026. **Prueba en Railway** desde el 21 de diciembre (T340 y T341 hechas); falta que el usuario la pruebe (T342). **En construcción** desde el 16 de diciembre de 2026: el 15 de diciembre, con la demo ya hecha, el usuario pidió el panel para administrar la página y fijó el orden (primero la spec 004, luego esta). |
 | **Spec** | [spec.md](spec.md) · **Plan** [plan.md](plan.md) |
 | **Rama** | `unificacion-django` |
 
@@ -214,11 +214,33 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
 
 ## Fase 3 · Prueba en Railway (PA-4)
 
-- [ ] **T340 · P0** — **Con OK del usuario**: crear el servicio temporal desde `unificacion-django` (raíz
+- [x] **T340 · P0** — **Con OK del usuario**: crear el servicio temporal desde `unificacion-django` (raíz
   `/portal`), con volumen pequeño y variables (§10 del plan).
   - Verificación: el despliegue sale SUCCESS y `/salud/` responde 200.
-- [ ] **T341 · P0** — Arnés, `perf.mjs`, `texto_visible.mjs` y `curl` de las rutas contra la URL de prueba
+  - Resultado (21-dic): servicio `web-unificada-prueba` en el mismo proyecto, en
+    `https://web-unificada-prueba-production.up.railway.app`:
+    - volumen propio de 1 GB en `/data`, región de producción, dormir sin tráfico;
+    - `SECRET_KEY` y administrador propios, `CLOUDINARY_URL` y `SITIO_INDEXABLE=0`.
+    El primer despliegue (`5e9460e`) salió SUCCESS y `/salud/` responde 200. Cada push a la rama lo
+    redespliega; producción no cambia.
+- [x] **T341 · P0** — Arnés, `perf.mjs`, `texto_visible.mjs` y `curl` de las rutas contra la URL de prueba
   (CE-02, CE-03, CE-04). Medir el arranque en frío (R8).
+  - Resultado (21-dic):
+    - **Rutas.** Las 9 páginas del sitemap y la política de datos dan 200, `/index.html` da 301 a `/` y
+      la 404 tiene el diseño de la web. `/consulta/` y `/certificados/` dan 200 y las rutas viejas del
+      portal redirigen. robots da `Disallow: /`, cada página lleva `noindex`, y la canónica apunta a
+      `bomberosrestrepo.org`.
+    - **CE-01 y CE-03 (texto).** El volcado de las 11 páginas es idéntico al de la Fase 2 en local.
+    - **CE-02 (arnés).** 88/88, igual a local: 0 desbordes, barra de 105 px, el menú y las ventanas de
+      detalle funcionan.
+    - **CE-04 (LCP).** Medido contra la estática en Railway, 2 rondas, 360 px con 4G lenta y CPU ×4.
+      Inicio: 1532 y 2092 ms (estática: 2496 y 1748). Certificado: 708 y 848 ms (688 y 716). Comunidad:
+      624 ms (620). Iguales dentro del ruido de la red; el LCP de Inicio lo marca la foto de Cloudinary.
+    - **Panel en el servidor.** Se entra con el administrador de prueba. Las 7 listas de la web y los
+      datos de contacto abren, y la subida a Cloudinary está habilitada. Un cambio en una pregunta
+      frecuente se vio en Prevención en 6 de 6 peticiones seguidas (dos procesos de Gunicorn: la caché
+      en disco se vacía para los dos). Al deshacerlo, la pregunta quedó igual.
+    - **Arranque en frío (R8).** PENDIENTE.
 - [ ] **T342 · P0** — El usuario lo prueba en el celular y crea una tarjeta con imagen desde el panel
   (CE-06).
   - Verificación: conformidad del usuario anotada.
@@ -227,6 +249,13 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
 
 - [ ] **T350 · P0** — Copias programadas del volumen `portal-datos` activadas (PA-9); fusión final de
   `portal-certificados`; pruebas en verde.
+  - Si la spec 006 (clave dinámica) ya entró en `portal-certificados`:
+    - `templates/bomberil/consulta.html` puede tener un conflicto chico con el enlace a la política;
+    - hay que portar a `portal/sitio/templates/sitio/paginas/` los textos que la 006 cambia en `web/`:
+      - el párrafo de `#consulta-cedula` en `certificado-y-ventas.html` (cédula + clave por WhatsApp);
+      - la finalidad de la consulta en `politica-de-datos.html` (clave temporal, registro de claves, la
+        clave no queda legible).
+    - Después de la fusión, `web/` ya no se usa: comparar con `git diff` lo que la 006 cambió allí.
 - [ ] **T351 · P0** — **Paso A**:
   - fusionar en `main` sin tocar `web/` ni Caddy;
   - el servicio `portal-certificados` pasa a desplegar `main`;
@@ -251,15 +280,15 @@ T300 → T301 → T302 ─→ Fase 1: T310 → T311 → T312 → T313 → T314 �
 
 | CE | Línea base | Fase 1 | Fase 2 | Prueba | ¿Cumple? |
 |---|---|---|---|---|---|
-| CE-01 texto visible | volcado de `main` 3cc5977 | solo cambios buscados | 1 cambio previsto (JSON-LD) | | |
-| CE-02 arnés | 0 desbordes · 105 px · CLS 0 · 328 px | 88/88, igual | 88/88, igual | | |
-| CE-03 rutas y anclas | — | pruebas en verde | pruebas en verde | | |
-| CE-04 LCP / TTFB | 1,4 s / — (local: 1576 ms) | 1580 ms, CLS 0,078 | 1728 ms, CLS 0 | | |
+| CE-01 texto visible | volcado de `main` 3cc5977 | solo cambios buscados | 1 cambio previsto (JSON-LD) | idéntico a la Fase 2 | |
+| CE-02 arnés | 0 desbordes · 105 px · CLS 0 · 328 px | 88/88, igual | 88/88, igual | 88/88, igual | |
+| CE-03 rutas y anclas | — | pruebas en verde | pruebas en verde | `curl` de las rutas OK | |
+| CE-04 LCP / TTFB | 1,4 s / — (local: 1576 ms) | 1580 ms, CLS 0,078 | 1728 ms, CLS 0 | 1532–2092 ms, CLS 0 (estática 1748–2496) | |
 | CE-05 WhatsApp en un lugar | — | — | prueba en verde | | |
 | CE-06 tarjeta en < 5 min | — | — | — | | |
 | CE-07 permisos | — | — | pruebas en verde | | |
 | CE-08 indexación | — | pruebas en verde | pruebas en verde | | |
-| CE-09 pruebas | ≈74 | 136 | 176 | | |
+| CE-09 pruebas | ≈74 | 136 | 176 | 183 (con la spec 005) | |
 | CE-10 corte y vuelta atrás | — | | | | |
 
 ---
