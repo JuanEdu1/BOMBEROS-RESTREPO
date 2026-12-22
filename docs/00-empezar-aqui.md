@@ -4,7 +4,7 @@
 > dónde está cada cosa, qué sigue y qué reglas no se negocian. Se actualiza al cerrar cada sesión; el
 > detalle vive en los demás documentos de `docs/` y en `specs/`.
 
-## En cinco líneas
+## En seis líneas
 
 1. El **sitio web** (estático, `web/`) y el **portal de certificados** (Django, `portal/`) están publicados
    en Railway, en direcciones provisionales y sin dominio propio.
@@ -13,8 +13,11 @@
 3. La **unificación** (spec 003: la web servida por el mismo Django y su contenido editable desde el
    panel) tiene las Fases 1 y 2 terminadas y ya incluye el panel nuevo, en la rama `unificacion-django`
    (subida, 183 pruebas en verde). Ningún servicio la publica todavía.
-4. **Siguiente paso de la 003:** con OK del usuario, el servicio de prueba en Railway (T340).
-5. Siguen abiertos: cambiar la clave provisional del panel, activar copias de seguridad y confirmar
+4. **Siguiente paso de la 003:** con OK del usuario, el servicio de prueba en Railway (T340). **La meta
+   de producción es esta versión unificada**, con el dominio `bomberosrestrepo.org`.
+5. **En curso en otra sesión:** spec 006, «clave dinámica» para descargar el certificado bomberil (rama
+   `clave-dinamica`; ver «Trabajo en paralelo»).
+6. Siguen abiertos: cambiar la clave provisional del panel, activar copias de seguridad y confirmar
    supuestos con la entidad.
 
 ## Qué está publicado
@@ -36,18 +39,32 @@ solicitudes y 18 consultas en 30 días. Los datos de la demo se borraron (spec 0
 | Rama | Último commit | Dónde | Estado |
 |---|---|---|---|
 | `main` | `3cc5977` | remoto y local | Sitio publicado. **Un push aquí despliega el sitio.** |
-| `portal-certificados` | `5b981ed` | remoto = local (checkout principal) | Portal publicado. Incluye `main` hasta el 16 de diciembre. **Un push que toque `portal/` despliega el portal**; si solo toca `docs/` o `specs/`, Railway lo salta. |
+| `portal-certificados` | `420c6a0` | remoto = local (checkout principal) | Portal publicado. Incluye `main` hasta el 16 de diciembre. **Un push que toque `portal/` despliega el portal**; si solo toca `docs/` o `specs/`, Railway lo salta. |
 | `unificacion-django` | `5e9460e` | remoto = local, worktree `.claude/worktrees/unificacion-django` | Spec 003, Fases 1 y 2, más la spec 005 (`22a8eba`) y los accesos de la web en la portada del panel (`5e9460e`, 21 de diciembre de 2026, 183 pruebas en verde). Ningún servicio la despliega. |
+| `clave-dinamica` | `420c6a0` al crearse | solo local, worktree `.claude/worktrees/clave-dinamica` | Spec 006 (clave dinámica), en construcción en otra sesión desde el 21 de diciembre de 2026. Sacada de `origin/portal-certificados`. |
 
 En el checkout principal hay un cambio del usuario sin confirmar: una «N» suelta antes del título de
 `specs/002-certificado-bomberil/plan.md`. No se incluye en ningún commit ni se revierte sin preguntar.
 
 ## Siguiente paso, en orden
 
-> **Otra sesión trabaja en paralelo desde el 21 de diciembre de 2026.** Según su mensaje de
-> coordinación, el usuario le pidió salir a producción **con dominio** y una spec nueva: **descarga del
-> certificado con cédula + clave dinámica**. Antes de seguir, revisar `git log --all`, `specs/` y los
-> worktrees para no duplicar ni pisar ese trabajo.
+### Trabajo en paralelo (21 de diciembre de 2026)
+
+Otra sesión trabaja a la vez. Según sus mensajes de coordinación:
+
+- **Spec 006, «clave dinámica».** Para descargar el certificado bomberil, la persona pone su cédula y
+  una **clave que genera el personal en el panel** y le manda por WhatsApp. La clave dura **72 horas** y
+  sirve para varias descargas; si se genera otra, la anterior deja de servir. Rama `clave-dinamica`,
+  worktree `.claude/worktrees/clave-dinamica`, sacada de `origin/portal-certificados` en `420c6a0`. Al
+  escribir esto la carpeta `specs/006-…` aún no existía en esa rama.
+- **Dominio.** El usuario está comprando `bomberosrestrepo.org` en Cloudflare. La meta de producción es
+  la **versión unificada** (spec 003), no el portal y el sitio por separado.
+
+Antes de seguir, revisar `git worktree list`, `git log --all --oneline -15` y `specs/` en cada rama para
+no duplicar ni pisar ese trabajo. Si la 006 entra en `portal-certificados`, habrá que traerla también a
+`unificacion-django` antes del corte.
+
+### Spec 003
 
 Hechos el 21 de diciembre de 2026 por otra sesión: la spec 005 ya está en `unificacion-django`
 (`22a8eba`, fusión sin conflictos) y la portada del panel ofrece los accesos de la web; la sección
@@ -70,7 +87,7 @@ del worktree se corren con el Python del checkout principal (el worktree no tien
 |---|---|
 | OK para crear el servicio de prueba de `unificacion-django` | spec 003, T340 |
 | OK para activar copias de seguridad (plan de pago de Railway) | spec 003, PA-9; [09](09-pendientes-y-riesgos.md), T4 |
-| Comprar el dominio y conectarlo | [09](09-pendientes-y-riesgos.md), T1 y T2 |
+| Conectar el dominio (el usuario lo estaba comprando en Cloudflare el 21 de diciembre de 2026); con la versión unificada el subdominio de T2 podría sobrar | [09](09-pendientes-y-riesgos.md), T1 y T2 |
 | Cuándo fusionar en `main` (publica el sitio y la política de datos nueva) | [09](09-pendientes-y-riesgos.md), T3 |
 
 ## Pendientes con la entidad
