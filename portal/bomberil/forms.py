@@ -6,9 +6,12 @@ from django.db.models import Q
 from cuentas.utils import normalizar_documento
 
 from .models import (
+    CLAVE_DIGITOS,
     CertificadoBomberil,
+    ClaveDescarga,
     SolicitudCertificado,
     TipoCertificado,
+    normalizar_clave,
     validar_longitud_documento,
 )
 from .utils import normalizar_whatsapp
@@ -32,6 +35,21 @@ class ConsultaForm(forms.Form):
             }
         ),
     )
+    # Clave dinámica (spec 006): la genera el personal y llega por WhatsApp.
+    clave = forms.CharField(
+        label="Clave de descarga",
+        max_length=12,
+        help_text="Los 6 números que le enviamos por WhatsApp.",
+        error_messages={"required": "Escriba la clave que le enviamos por WhatsApp."},
+        widget=forms.TextInput(
+            attrs={
+                "inputmode": "numeric",
+                "autocomplete": "one-time-code",
+                "autocapitalize": "off",
+                "spellcheck": "false",
+            }
+        ),
+    )
     # Campo trampa: invisible para las personas. Los programas que llenan todos
     # los campos lo completan y su consulta se responde sin resultados. Se usa
     # en vez de un CAPTCHA, que pondría cookies de terceros (plan.md DT-7).
@@ -45,6 +63,54 @@ class ConsultaForm(forms.Form):
         documento = normalizar_documento(self.cleaned_data["documento"])
         validar_longitud_documento(documento)
         return documento
+
+    def clean_clave(self):
+        clave = normalizar_clave(self.cleaned_data["clave"])
+        if len(clave) != CLAVE_DIGITOS:
+            raise forms.ValidationError(
+                f"La clave tiene {CLAVE_DIGITOS} números. Revise el mensaje de WhatsApp."
+            )
+        return clave
+
+
+class GenerarClaveForm(forms.ModelForm):
+    """Alta de una clave dinámica en el panel (spec 006)."""
+
+    documento = forms.CharField(
+        label="Número de documento",
+        max_length=LARGO_ESCRITO,
+        help_text="Con o sin puntos. Debe tener al menos un certificado publicado.",
+    )
+    whatsapp = forms.CharField(
+        label="WhatsApp de la persona",
+        max_length=LARGO_ESCRITO,
+        required=False,
+        help_text=(
+            "Opcional. Si lo escribe, el botón abre ese chat; si no, usted elige el "
+            "chat en WhatsApp. No se guarda."
+        ),
+        widget=forms.TextInput(attrs={"inputmode": "tel", "autocomplete": "off"}),
+    )
+
+    class Meta:
+        model = ClaveDescarga
+        fields = ["documento"]
+
+    def clean_documento(self):
+        documento = normalizar_documento(self.cleaned_data["documento"])
+        validar_longitud_documento(documento)
+        if not CertificadoBomberil.objects.publicados().filter(documento=documento).exists():
+            raise forms.ValidationError(
+                "No hay certificados publicados para este documento. Cárguelo o "
+                "publíquelo primero, y después genere la clave."
+            )
+        return documento
+
+    def clean_whatsapp(self):
+        valor = self.cleaned_data.get("whatsapp", "")
+        if not valor.strip():
+            return ""
+        return normalizar_whatsapp(valor)
 
 
 class CertificadoBomberilAdminForm(forms.ModelForm):

@@ -170,6 +170,10 @@ BOMBERIL_SOLICITUDES_VENTANA_MINUTOS = int(os.getenv("BOMBERIL_SOLICITUDES_VENTA
 # Días que se guardan las solicitudes ya cerradas (son datos personales).
 BOMBERIL_SOLICITUDES_RETENCION_DIAS = int(os.getenv("BOMBERIL_SOLICITUDES_RETENCION_DIAS", "180"))
 
+# Clave dinámica de descarga (spec 006): horas que sirve y fallos que aguanta.
+BOMBERIL_CLAVE_HORAS = int(os.getenv("BOMBERIL_CLAVE_HORAS", "72"))
+BOMBERIL_CLAVE_INTENTOS = int(os.getenv("BOMBERIL_CLAVE_INTENTOS", "5"))
+
 LOGIN_URL = "portal:login"
 LOGIN_REDIRECT_URL = "portal:panel"
 LOGOUT_REDIRECT_URL = "portal:login"

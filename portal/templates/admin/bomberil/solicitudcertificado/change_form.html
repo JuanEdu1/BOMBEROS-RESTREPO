@@ -1,9 +1,12 @@
 {% extends "admin/change_form.html" %}
-{# Botones de la solicitud (spec 004 HU-5 y HU-6), junto a «Histórico». #}
+{# Botones de la solicitud (spec 004 HU-5 y HU-6; spec 006 CA-4.1), junto a «Histórico». #}
 
 {% block object-tools-items %}
   {% if enlace_cargar %}
   <li><a href="{{ enlace_cargar }}">Cargar el certificado</a></li>
+  {% endif %}
+  {% if enlace_clave %}
+  <li><a href="{{ enlace_clave }}">Generar clave y avisar por WhatsApp</a></li>
   {% endif %}
   {% if enlace_whatsapp %}
   <li><a href="{{ enlace_whatsapp }}" target="_blank" rel="noopener">Escribir por WhatsApp</a></li>

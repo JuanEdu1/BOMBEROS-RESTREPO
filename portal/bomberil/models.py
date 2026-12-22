@@ -5,6 +5,8 @@ hay cuentas: el personal sube el certificado con el documento del titular y la
 persona lo consulta y descarga escribiendo ese documento (ver views.py).
 """
 
+import hmac
+import secrets
 from datetime import timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -12,8 +14,10 @@ from uuid import uuid4
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
-from django.db import models
+from django.db import models, transaction
+from django.db.models import F
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
 # Reutilización deliberada de piezas ya probadas del portal (plan.md DT-10).
 from certificados.models import DIAS_AVISO_VENCIMIENTO, _slug_simple, validar_certificado
@@ -343,6 +347,12 @@ class ConsultaBomberil(models.Model):
         default=False,
         help_text="El formulario llegó con el campo invisible lleno: no se buscó nada.",
     )
+    clave_valida = models.BooleanField(
+        "clave correcta",
+        null=True,
+        blank=True,
+        help_text="Vacío en las consultas de antes de la clave dinámica (spec 006).",
+    )
 
     class Meta:
         verbose_name = "consulta"
@@ -365,16 +375,159 @@ class ConsultaBomberil(models.Model):
         )
 
     @classmethod
-    def registrar(cls, documento, ip, resultados, trampa=False):
+    def registrar(cls, documento, ip, resultados, trampa=False, clave_valida=None):
         cls.objects.create(
             documento=(documento or "")[:DOCUMENTO_MAX],
             ip=ip,
             resultados=min(resultados, 32767),
             trampa=trampa,
+            clave_valida=clave_valida,
         )
         # Limpieza oportunista: son datos personales y no se guardan para siempre.
         limite = timezone.now() - timedelta(days=settings.BOMBERIL_RETENCION_DIAS)
         cls.objects.filter(momento__lt=limite).delete()
+
+
+CLAVE_DIGITOS = 6
+
+
+def normalizar_clave(texto):
+    """Solo los dígitos de lo que escribió la persona: «123 456» → «123456»."""
+    return "".join(c for c in str(texto or "") if c.isdigit())
+
+
+class ClaveDescarga(models.Model):
+    """Clave dinámica para descargar los certificados de una cédula (spec 006).
+
+    La genera el personal en el panel y la manda por WhatsApp. Sirve unas horas
+    (`BOMBERIL_CLAVE_HORAS`) y para varias consultas; una nueva anula la anterior.
+    En la base solo queda su huella: la clave se ve una vez, al generarla.
+    """
+
+    class Estado(models.TextChoices):
+        VIGENTE = "vigente", "Vigente"
+        VENCIDA = "vencida", "Vencida"
+        ANULADA = "anulada", "Anulada"
+        BLOQUEADA = "bloqueada", "Bloqueada"
+
+    documento = models.CharField("número de documento", max_length=DOCUMENTO_MAX, db_index=True)
+    huella = models.CharField(max_length=64, editable=False)
+    creada_en = models.DateTimeField("generada el", default=timezone.now, editable=False)
+    vence_en = models.DateTimeField("vence el", editable=False)
+    intentos_fallidos = models.PositiveSmallIntegerField("intentos fallidos", default=0, editable=False)
+    usos = models.PositiveIntegerField(
+        "usos", default=0, editable=False, help_text="Consultas hechas con la clave correcta."
+    )
+    ultimo_uso = models.DateTimeField("último uso", null=True, blank=True, editable=False)
+    anulada_en = models.DateTimeField("anulada el", null=True, blank=True, editable=False)
+    creada_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="claves_bomberiles",
+        verbose_name="generada por",
+        editable=False,
+    )
+
+    class Meta:
+        verbose_name = "clave de descarga"
+        verbose_name_plural = "claves de descarga"
+        ordering = ["-creada_en"]
+        indexes = [models.Index(fields=["documento", "-creada_en"])]
+
+    def __str__(self):
+        return f"{self.documento} · {timezone.localtime(self.creada_en):%d/%m/%Y %H:%M}"
+
+    # -- Reglas ----------------------------------------------------------------
+    @staticmethod
+    def calcular_huella(documento, clave):
+        # La cédula entra en la huella: dos personas con la misma clave no
+        # tienen la misma huella.
+        return salted_hmac(
+            "bomberil.ClaveDescarga", f"{documento}:{clave}", algorithm="sha256"
+        ).hexdigest()
+
+    @classmethod
+    def vigentes(cls):
+        return cls.objects.filter(
+            anulada_en__isnull=True,
+            vence_en__gt=timezone.now(),
+            intentos_fallidos__lt=settings.BOMBERIL_CLAVE_INTENTOS,
+        )
+
+    @classmethod
+    def generar(cls, documento, usuario=None, registro=None):
+        """Crea la clave de la cédula, anula las anteriores y devuelve (registro, clave).
+
+        `registro` es la instancia sin guardar que arma el formulario del panel;
+        si no llega, se crea una.
+        """
+        documento = normalizar_documento(documento)
+        clave = f"{secrets.randbelow(10**CLAVE_DIGITOS):0{CLAVE_DIGITOS}d}"
+        ahora = timezone.now()
+        registro = registro or cls()
+        registro.documento = documento
+        registro.huella = cls.calcular_huella(documento, clave)
+        registro.creada_en = ahora
+        registro.vence_en = ahora + timedelta(hours=settings.BOMBERIL_CLAVE_HORAS)
+        registro.creada_por = usuario
+        with transaction.atomic():
+            cls.vigentes().filter(documento=documento).update(anulada_en=ahora)
+            registro.save()
+        cls.purgar()
+        return registro, clave
+
+    @classmethod
+    def verificar(cls, documento, texto):
+        """La clave vigente de la cédula si `texto` coincide; si no, None.
+
+        Un fallo cuenta contra la clave vigente, que se bloquea al llegar a
+        `BOMBERIL_CLAVE_INTENTOS`. Sin clave vigente no hay nada que contar.
+        """
+        documento = normalizar_documento(documento)
+        clave = normalizar_clave(texto)
+        with transaction.atomic():
+            registro = (
+                cls.vigentes()
+                .select_for_update()
+                .filter(documento=documento)
+                .order_by("-creada_en")
+                .first()
+            )
+            if registro is None:
+                return None
+            correcta = len(clave) == CLAVE_DIGITOS and hmac.compare_digest(
+                registro.huella, cls.calcular_huella(documento, clave)
+            )
+            if correcta:
+                cls.objects.filter(pk=registro.pk).update(
+                    usos=F("usos") + 1, ultimo_uso=timezone.now()
+                )
+                return registro
+            cls.objects.filter(pk=registro.pk).update(intentos_fallidos=F("intentos_fallidos") + 1)
+            return None
+
+    @classmethod
+    def purgar(cls):
+        """Borra las claves vencidas hace más de la retención (son datos personales)."""
+        limite = timezone.now() - timedelta(days=settings.BOMBERIL_RETENCION_DIAS)
+        return cls.objects.filter(vence_en__lt=limite).delete()
+
+    # -- Presentación ------------------------------------------------------------
+    @property
+    def estado(self):
+        if self.anulada_en:
+            return self.Estado.ANULADA
+        if self.intentos_fallidos >= settings.BOMBERIL_CLAVE_INTENTOS:
+            return self.Estado.BLOQUEADA
+        if self.vence_en <= timezone.now():
+            return self.Estado.VENCIDA
+        return self.Estado.VIGENTE
+
+    @property
+    def estado_texto(self):
+        return self.Estado(self.estado).label
 
 
 class DescargaBomberil(models.Model):
@@ -386,6 +539,14 @@ class DescargaBomberil(models.Model):
     momento = models.DateTimeField("fecha y hora", default=timezone.now, db_index=True)
     ip = models.GenericIPAddressField("IP", null=True, blank=True)
     navegador = models.CharField("navegador", max_length=250, blank=True)
+    clave = models.ForeignKey(
+        ClaveDescarga,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="descargas",
+        verbose_name="clave usada",
+    )
 
     class Meta:
         verbose_name = "descarga"

@@ -1,0 +1,8 @@
+{% extends "admin/change_list.html" %}
+{# «Generar clave» en lugar de «Añadir clave de descarga» (spec 006). #}
+
+{% block object-tools-items %}
+  {% if has_add_permission %}
+  <li><a href="{% url 'admin:bomberil_clavedescarga_add' %}" class="addlink">Generar clave</a></li>
+  {% endif %}
+{% endblock %}

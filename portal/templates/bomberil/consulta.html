@@ -7,9 +7,21 @@
   <span class="kicker">Certificado bomberil</span>
   <h1>Consulte su certificado</h1>
   <p class="lead">
-    Escriba su número de cédula para ver y descargar los certificados que le ha
-    expedido el Cuerpo de Bomberos.
+    Escriba su número de cédula y la clave de descarga que le enviamos por
+    WhatsApp para ver y descargar los certificados que le ha expedido el Cuerpo
+    de Bomberos.
   </p>
+
+  {% if clave_invalida %}
+  <div class="aviso aviso--warning" role="alert">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <p>
+      No pudimos abrir sus certificados con esos datos. Revise el número de
+      documento y la clave. Si la clave venció o se equivocó varias veces,
+      <a href="{{ entidad.whatsapp }}?text={{ "Hola, necesito una clave nueva para descargar mi certificado bomberil."|urlencode }}" target="_blank" rel="noopener">pida una nueva por WhatsApp</a>.
+    </p>
+  </div>
+  {% endif %}
 
   {% if excedido %}
   <div class="aviso aviso--warning" role="alert">
@@ -26,6 +38,7 @@
     {% csrf_token %}
 
     {% with campo=form.documento %}{% include "portal/_campo.html" %}{% endwith %}
+    {% with campo=form.clave %}{% include "portal/_campo.html" %}{% endwith %}
 
     {# Campo trampa: fuera de pantalla y fuera del orden de tabulación. #}
     <div class="campo-trampa" aria-hidden="true">
@@ -40,9 +53,18 @@
   </form>
 
   <p class="nota-datos">
-    Usamos su número de documento solo para buscar sus certificados.
+    Usamos su número de documento y la clave solo para buscar sus certificados.
     <a href="{{ entidad.sitio }}politica-de-datos.html">Política de tratamiento de datos</a>.
   </p>
+</div>
+
+<div class="tarjeta tarjeta--estrecha tarjeta--ayuda">
+  <h2>¿No tiene la clave?</h2>
+  <p>
+    Pídala por WhatsApp a la estación con su número de cédula. La clave sirve
+    unos días y para todas las descargas que necesite.
+  </p>
+  <a class="boton boton--secundario boton--ancho" href="{{ entidad.whatsapp }}?text={{ "Hola, necesito la clave para descargar mi certificado bomberil. Mi número de cédula es:"|urlencode }}" target="_blank" rel="noopener">Pedir la clave por WhatsApp</a>
 </div>
 
 <div class="tarjeta tarjeta--estrecha tarjeta--ayuda">
