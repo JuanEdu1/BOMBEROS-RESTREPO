@@ -6,6 +6,16 @@
 
 ## Ramas
 
+> **Al 21 de diciembre de 2026** (la tabla de abajo conserva el corte del 6 de diciembre):
+>
+> | Rama | Último commit | Estado |
+> |---|---|---|
+> | `main` | `3cc5977` | Sitio publicado; el push despliega. |
+> | `portal-certificados` | `5b981ed` | Portal publicado con las specs 002, 004 y 005; incluye `main` hasta el 16 de diciembre. |
+> | `unificacion-django` | `5e9460e` (subida; worktree `.claude/worktrees/unificacion-django`) | Spec 003, Fases 1 y 2, con la spec 005 ya fusionada; 183 pruebas. Sin servicio que la publique. |
+>
+> Detalle y siguiente paso en [00 · Empezar aquí](00-empezar-aqui.md).
+
 | Rama | Último commit | Fecha | Estado |
 |---|---|---|---|
 | `main` (y `origin/main`) | `9747ebd` Tarjetas de servicios: tiles compactos con ventana de detalle | 2026-08-02 | Rama principal. El push a `main` despliega el sitio en Railway. |
@@ -101,7 +111,7 @@ fusionar ocultando o adaptando esos bloques. Decisión: **Por confirmar**.
 | Dominio | No comprado a agosto de 2026; hoy **Por confirmar**. |
 | Portal | Código terminado y probado (118/118 el 2026-12-17, con la solicitud del certificado de la spec 004 y la apariencia del panel de la spec 005), con la consulta del certificado bomberil por cédula construida sobre supuestos pendientes de confirmar con la entidad. Sin fusionar en `main`. Desplegado en Railway el 7 de diciembre de 2026 desde la rama `portal-certificados` (URL provisional); la solicitud del certificado salió el 16 de diciembre. |
 | Legal | Política de datos como texto modelo; términos y condiciones a la espera del cuestionario. |
-| Proceso | Se inicia SDD; la fase siguiente prevista es portar el sitio a Django. |
+| Proceso | SDD en uso (specs 001 a 005). El porte del sitio a Django es la spec 003: Fases 1 y 2 hechas en `unificacion-django` (17 de diciembre de 2026; subida el 21 con la spec 005 fusionada); la Fase 3 (servicio de prueba) espera el OK del usuario. |
 
 ## Documentos desfasados frente al código
 

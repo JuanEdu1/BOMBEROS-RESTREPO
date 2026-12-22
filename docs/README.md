@@ -2,6 +2,9 @@
 
 **Cuerpo de Bomberos Voluntarios de Restrepo (Meta, Colombia)**
 
+> **¿Retoma el trabajo?** Empiece por [00 · Empezar aquí](00-empezar-aqui.md): estado al 21 de diciembre
+> de 2026, ramas, siguiente paso y reglas de trabajo.
+>
 > Documentación consolidada con corte al **6 de diciembre de 2026**.
 > Último commit del repositorio: **3 de agosto de 2026** (`9c31e6d`, rama `portal-certificados`).
 >
@@ -69,6 +72,7 @@ administrativo de la estación.
 
 | Documento | Contenido |
 |---|---|
+| [00 · Empezar aquí](00-empezar-aqui.md) | Traspaso entre sesiones: qué está publicado, ramas, siguiente paso, decisiones pendientes y reglas. |
 | [01 · Visión y alcance](01-vision-y-alcance.md) | Problema, objetivos, públicos, qué está dentro y fuera del alcance, hoja de ruta. |
 | [02 · Arquitectura](02-arquitectura.md) | Sitio estático, portal Django, Cloudinary, Caddy y Railway, con diagramas Mermaid. |
 | [03 · Sitio web](03-sitio-web.md) | Cada página y su propósito, sistema de diseño, componentes, JavaScript, accesibilidad y SEO. |

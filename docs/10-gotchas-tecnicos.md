@@ -311,3 +311,43 @@ Formato: **Síntoma** · **Causa** · **Regla** · **Dónde**.
 
 - Lee fragmentos de una carpeta temporal de una sesión antigua (ruta absoluta en la línea 11) y contiene
   la dirección, el teléfono y el menú viejos. Las páginas se editan directamente.
+
+## Panel del portal (tema de la spec 005, añadido el 17 de diciembre de 2026)
+
+### 44. La hoja del tema debe cargar después de `responsive.css`
+
+- **Síntoma:** en el celular, reglas del tema que no se aplican o que se aplican a medias.
+- **Causa:** el bloque `extrastyle` de Django va **antes** de `responsive.css`; sus `@media` pisan al tema
+  con la misma especificidad.
+- **Regla:** `panel.css` se enlaza en el bloque `responsive` (`{{ block.super }}` primero). Por eso las
+  reglas para celular del tema van en sus propias `@media` al final de `panel.css`: no se heredan de Django.
+- **Dónde:** `portal/templates/admin/base_site.html`, `portal/static/panel/css/panel.css` §11.
+
+### 45. La cabecera y la franja se encogen dentro de `#container`
+
+- **Síntoma:** la franja roja y dorada bajo la cabecera no se ve; en el celular los enlaces del usuario se
+  salen de la cabecera.
+- **Causa:** `#container` es flex en columna con `height: 100%`; sus hijos se encogen.
+- **Regla:** `flex-shrink: 0` en `#header`, `.br-franja`, `.br-nav` y `#footer`.
+
+### 46. Bordes y mayúsculas heredados del admin de Django
+
+- `fieldset .fieldset-heading` trae un borde de 1 px con `--header-bg` (navy): se quita en el tema.
+- `.submit-row input.default` y, en el celular, `.login .submit-row input` ponen el texto en mayúsculas.
+- `body.login` lleva `padding: 0 15px` en el celular y `#changelist .actions` tiene `width: 100%` con
+  relleno: sin `box-sizing: border-box` se sale de la tarjeta.
+- `select` tiene alto fijo y los `input` no usan `border-box`: con `min-height` y relleno quedan de 58 px.
+
+### 47. El contraste de los bordes de los campos
+
+- El gris de Django (y el `--br-borde-fuerte` del tema) da 1,6:1 sobre blanco; WCAG 1.4.11 pide 3:1 para
+  el borde de un control. Los campos usan `--br-borde-campo` (3,06:1 en claro, 3,67:1 en oscuro).
+
+### 48. Navegación del panel
+
+- La columna de Django está apagada (`admin.site.enable_nav_sidebar = False`, `config/urls.py`); la barra
+  se arma con `available_apps` en `templates/admin/panel/_navegacion.html`.
+- Una app nueva aparece sola, al final; su orden y nombre corto se fijan en `ORDEN_SECCIONES` y
+  `NOMBRE_CORTO` de `cuentas/templatetags/panel.py`.
+- «Solicitudes» tiene enlace propio: estando en ella no se marca también «Certificados bomberiles»
+  (`seccion_actual(app, excluir)`).
