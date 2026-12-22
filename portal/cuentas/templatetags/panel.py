@@ -7,8 +7,10 @@ correspondiente: la portada no debe adelantar lo que el usuario no puede abrir.
 from datetime import timedelta
 
 from django import template
+from django.contrib.admin.views.main import SEARCH_VAR
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.timesince import timesince
 
 from bomberil.models import (
     CertificadoBomberil,
@@ -225,3 +227,63 @@ def secciones_panel(apps):
             "icono": ICONO_SECCION.get(app["app_label"], "carpeta"),
         })
     return secciones
+
+
+@register.simple_tag
+def cola_solicitudes(usuario, limite=5):
+    """Las solicitudes pendientes más antiguas, para atenderlas desde la portada.
+
+    Van de la más vieja a la más nueva: quien pidió primero espera más. Devuelve
+    None si el usuario no puede ver las solicitudes.
+    """
+    if not usuario.has_perm("bomberil.view_solicitudcertificado"):
+        return None
+    pendientes = SolicitudCertificado.objects.filter(
+        estado=SolicitudCertificado.Estado.PENDIENTE
+    ).select_related("curso")
+    ahora = timezone.now()
+    filas = [
+        {
+            "nombre": s.nombre_completo,
+            "documento": s.documento,
+            "curso": s.curso_texto,
+            "recibida": s.creada_en,
+            "espera": timesince(s.creada_en, ahora, depth=1),
+            "url": reverse("admin:bomberil_solicitudcertificado_change", args=[s.pk]),
+        }
+        for s in pendientes.order_by("creada_en")[:limite]
+    ]
+    return {
+        "filas": filas,
+        "total": pendientes.count(),
+        "url": reverse("admin:bomberil_solicitudcertificado_changelist") + "?estado__exact=pendiente",
+    }
+
+
+@register.simple_tag
+def filtros_activos(cl):
+    """Lo que está recortando el listado (búsqueda y filtros), cada cosa con su enlace para quitarla.
+
+    Se muestra encima de la tabla: sin esto, quien abre una lista filtrada puede creer que ve
+    todos los registros. El primer valor de cada filtro es «Todo»: su enlace quita ese filtro.
+    """
+    activos = []
+    if cl.query:
+        activos.append({
+            "titulo": "Búsqueda",
+            "valor": f"«{cl.query}»",
+            "quitar": cl.get_query_string(remove=[SEARCH_VAR]),
+        })
+    for spec in cl.filter_specs:
+        opciones = list(spec.choices(cl))
+        if len(opciones) < 2:
+            continue
+        for opcion in opciones[1:]:
+            if opcion.get("selected"):
+                activos.append({
+                    "titulo": str(spec.title).capitalize(),
+                    "valor": opcion["display"],
+                    "quitar": opciones[0]["query_string"],
+                })
+    quitar_todo = cl.get_query_string(remove=[SEARCH_VAR, *cl.get_filters_params()]) if activos else ""
+    return {"lista": activos, "quitar_todo": quitar_todo, "filtros": sum(1 for a in activos if a["titulo"] != "Búsqueda")}

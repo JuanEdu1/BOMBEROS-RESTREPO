@@ -32,14 +32,36 @@
   </header>
 
   {% if pendientes %}
-  <div class="br-alerta" role="status">
-    <span class="br-alerta__icono">{% include "admin/panel/_icono.html" with nombre="campana" %}</span>
-    <p class="br-alerta__texto">
-      <strong>{% if pendientes == 1 %}Hay 1 solicitud de certificado pendiente{% else %}Hay {{ pendientes }} solicitudes de certificado pendientes{% endif %}.</strong>
-      <span>Cada persona espera que le escriban por WhatsApp cuando su certificado esté cargado.</span>
-    </p>
-    <a class="br-boton br-boton--primario" href="{% url 'admin:bomberil_solicitudcertificado_changelist' %}?estado__exact=pendiente">Atender ahora</a>
-  </div>
+  {# «Para atender» (22-dic-2026): las más antiguas primero, cada una a un clic de su ficha. #}
+  {% cola_solicitudes request.user as cola %}
+  <section class="br-alerta" aria-labelledby="titulo-pendientes">
+    <div class="br-alerta__cabeza">
+      <span class="br-alerta__icono">{% include "admin/panel/_icono.html" with nombre="campana" %}</span>
+      <p class="br-alerta__texto" id="titulo-pendientes">
+        <strong>{% if pendientes == 1 %}Hay 1 solicitud de certificado pendiente{% else %}Hay {{ pendientes }} solicitudes de certificado pendientes{% endif %}.</strong>
+        <span>Cada persona espera que le escriban por WhatsApp cuando su certificado esté cargado.</span>
+      </p>
+      <a class="br-boton" href="{% url 'admin:bomberil_solicitudcertificado_changelist' %}?estado__exact=pendiente">{% if pendientes == 1 %}Ver en la lista{% else %}Ver las {{ pendientes }}{% endif %}</a>
+    </div>
+    {% if cola.filas %}
+    <ol class="br-cola">
+      {% for s in cola.filas %}
+      <li>
+        <a class="br-cola__fila" href="{{ s.url }}">
+          <span class="br-cola__quien">
+            <strong>{{ s.nombre }}</strong>
+            <span>{{ s.curso }} · documento {{ s.documento }}</span>
+          </span>
+          <time class="br-cola__espera" datetime="{{ s.recibida|date:'c' }}" title="Recibida el {{ s.recibida|date:'j \d\e F \a \l\a\s H:i' }}">
+            {% include "admin/panel/_icono.html" with nombre="reloj" %}hace {{ s.espera }}
+          </time>
+          <span class="br-cola__accion">Atender {% include "admin/panel/_icono.html" with nombre="flecha" %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
   {% endif %}
 
   {% if cifras %}

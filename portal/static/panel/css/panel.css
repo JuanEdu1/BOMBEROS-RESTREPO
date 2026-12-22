@@ -52,6 +52,7 @@ html[data-theme="light"],
   --br-rojo-hover: #A50D15;
   --br-rojo-texto: #A80F17;
   --br-rojo-tinte: #F8E4DE;
+  --br-sombra-borde: rgba(20, 26, 42, .3);
   --br-rojo-borde: #EDBDB4;
 
   --br-oro-texto: #7A5000;
@@ -101,6 +102,7 @@ html[data-theme="light"],
     --br-rojo-hover: #B21018;
     --br-rojo-texto: #FF9096;
     --br-rojo-tinte: #3A1519;
+    --br-sombra-borde: rgba(0, 0, 0, .6);
     --br-rojo-borde: #6C2328;
 
     --br-oro-texto: #F4C35A;
@@ -150,6 +152,7 @@ html[data-theme="dark"] {
   --br-rojo-hover: #B21018;
   --br-rojo-texto: #FF9096;
   --br-rojo-tinte: #3A1519;
+  --br-sombra-borde: rgba(0, 0, 0, .6);
   --br-rojo-borde: #6C2328;
 
   --br-oro-texto: #F4C35A;
@@ -315,6 +318,22 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--br-foco);
   outline-offset: 2px;
+}
+
+/* La cabecera fija (y la barra de botones de los formularios) no tapan lo enfocado ni el
+   destino de un enlace interno. */
+html {
+  scroll-padding-top: calc(var(--br-alto-cabecera) + 16px);
+  scroll-padding-bottom: 96px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mientras se graba: la página ya va en camino, un segundo clic no repite el envío. */
+form.br-enviando input[type=submit],
+form.br-enviando button[type=submit] {
+  cursor: progress;
+  opacity: .75;
 }
 
 .skip-to-content-link {
@@ -870,9 +889,13 @@ button.br-boton--primario {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 8px 10px 16px;
+  padding: 14px 10px 16px;
   scrollbar-width: thin;
   scrollbar-color: var(--br-borde-fuerte) transparent;
+  /* Lo que se va por arriba o por abajo se desvanece en vez de quedar cortado a la mitad.
+     El relleno es igual de alto que el degradado: en reposo nada queda velado. */
+  -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 16px), transparent);
 }
 
 .br-nav__lista,
@@ -1633,8 +1656,13 @@ input[type=submit].default,
 }
 
 #result_list tbody tr {
-  background: var(--br-superficie);
+  background: transparent;
   transition: background-color .12s;
+}
+
+#result_list td,
+#result_list th {
+  font-variant-numeric: tabular-nums;
 }
 
 #result_list tbody tr:hover {
@@ -1752,6 +1780,143 @@ input[type=submit].default,
   font-size: 0.9rem;
   color: var(--br-texto-tenue);
   text-wrap: pretty;
+}
+
+/* Lo que recorta el listado, encima de la tabla. Django ya lo dice al lado del buscador
+   («4 resultados (29 total)»): aquí va completo y con «×», así que esa cifra sobra. */
+#changelist-search .small.quiet {
+  display: none;
+}
+
+.br-activos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 16px;
+  background: var(--br-superficie-2);
+  border-bottom: 1px solid var(--br-borde);
+}
+
+.br-activos__titulo {
+  color: var(--br-texto-suave);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.br-activos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-activos__lista li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a.br-ficha:link,
+a.br-ficha:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  max-width: 100%;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--br-borde-fuerte);
+  border-radius: 999px;
+  background: var(--br-superficie);
+  color: var(--br-titulo);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.br-ficha__titulo {
+  color: var(--br-texto-suave);
+  font-weight: 500;
+}
+
+a.br-ficha .br-icono {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--br-texto-tenue);
+}
+
+a.br-ficha:hover,
+a.br-ficha:focus-visible {
+  border-color: var(--br-rojo-texto);
+  background: var(--br-rojo-tinte);
+  color: var(--br-rojo-texto);
+}
+
+a.br-ficha:hover .br-icono,
+a.br-ficha:focus-visible .br-icono {
+  color: var(--br-rojo-texto);
+}
+
+a.br-activos__todo:link,
+a.br-activos__todo:visited {
+  color: var(--br-enlace);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Botón «Filtros»: solo en celular y tableta, donde el panel va arriba y plegado. */
+.br-filtros-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--br-borde-fuerte);
+  border-radius: var(--br-radio);
+  background: var(--br-superficie);
+  color: var(--br-titulo);
+  font: 600 0.9rem var(--br-fuente-texto);
+  cursor: pointer;
+  box-shadow: var(--br-sombra-1);
+}
+
+.br-filtros-boton[hidden] {
+  display: none;
+}
+
+.br-filtros-boton .br-icono {
+  width: 18px;
+  height: 18px;
+  color: var(--br-texto-tenue);
+}
+
+.br-filtros-boton__cuenta {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--br-rojo-tinte);
+  color: var(--br-rojo-texto);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.br-filtros-boton[aria-expanded="true"] {
+  background: var(--br-superficie-2);
+}
+
+/* Tabla más ancha que la pantalla: sombra en el borde que tiene más columnas (las capas
+   «local» tapan la sombra cuando ya se llegó a ese extremo). */
+#changelist .results {
+  background:
+    linear-gradient(to right, var(--br-superficie) 30%, transparent) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--br-superficie) 30%, transparent) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--br-sombra-borde), transparent) left center / 18px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--br-sombra-borde), transparent) right center / 18px 100% no-repeat scroll;
+  background-color: var(--br-superficie);
 }
 
 /* Filtros. */
@@ -2171,6 +2336,142 @@ td ul.errorlist + input, td ul.errorlist + select, td ul.errorlist + textarea {
   color: var(--br-texto);
 }
 
+/* Confirmación de borrado (individual y de varios): aviso, qué se elimina y verbos. */
+.br-borrar {
+  max-width: 720px;
+}
+
+.br-borrar__aviso {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--br-rojo-texto) 30%, transparent);
+  border-radius: var(--br-radio-lg);
+  background: var(--br-rojo-tinte);
+}
+
+.br-borrar__icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--br-superficie);
+  color: var(--br-rojo-texto);
+}
+
+.br-borrar__icono .br-icono {
+  width: 22px;
+  height: 22px;
+}
+
+.br-borrar__titulo {
+  margin: 2px 0 4px;
+  color: var(--br-titulo);
+  font-family: var(--br-fuente-titulo);
+  font-size: 1.1rem;
+  font-weight: 750;
+  text-wrap: balance;
+}
+
+.br-borrar__texto {
+  margin: 0;
+  color: var(--br-texto);
+}
+
+#content .br-borrar__subtitulo {
+  margin: 24px 0 8px;
+  padding: 0;
+  background: none;
+  color: var(--br-texto-tenue);
+  font-family: var(--br-fuente-titulo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#content ul.br-borrar__cuenta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#content ul.br-borrar__cuenta li {
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--br-borde);
+  border-radius: var(--br-radio);
+  background: var(--br-superficie);
+  color: var(--br-texto);
+  font-size: 0.9rem;
+  list-style: none;
+}
+
+.br-borrar__cuenta strong {
+  color: var(--br-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.br-borrar__detalle {
+  margin-top: 12px;
+}
+
+.br-borrar__detalle summary {
+  width: fit-content;
+  color: var(--br-enlace);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.br-borrar__detalle ul {
+  margin: 8px 0 0;
+  color: var(--br-texto-suave);
+  font-size: 0.875rem;
+}
+
+.br-borrar__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+#content input.br-boton-peligro {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--br-radio);
+  background: var(--br-rojo);
+  color: #FFFFFF;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#content input.br-boton-peligro:hover,
+#content input.br-boton-peligro:focus-visible {
+  background: var(--br-rojo-hover);
+}
+
+.br-borrar__acciones a.cancel-link:link,
+.br-borrar__acciones a.cancel-link:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--br-borde-fuerte);
+  border-radius: var(--br-radio);
+  background: var(--br-superficie);
+  color: var(--br-titulo);
+  font-weight: 600;
+}
+
 /* Confirmación de borrado. */
 .delete-confirmation #content ul,
 .delete-confirmation #content ol {
@@ -2307,10 +2608,6 @@ ul.messagelist li.warning code {
 /* Lo urgente: ficha con los chevrones del carro en el borde. */
 .br-alerta {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px 18px 30px;
   overflow: hidden;
   background: var(--br-superficie);
   border-radius: var(--br-radio-lg);
@@ -2323,6 +2620,107 @@ ul.messagelist li.warning code {
   inset: 0 auto 0 0;
   width: 10px;
   background: var(--br-chevrones);
+}
+
+.br-alerta__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px 18px 30px;
+}
+
+/* «Para atender»: las solicitudes más antiguas, una por fila, cada una abre su ficha. */
+.br-cola {
+  margin: 0;
+  padding: 0 0 6px 10px;
+  list-style: none;
+  border-top: 1px solid var(--br-borde);
+}
+
+.br-cola > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-cola > li + li {
+  border-top: 1px solid var(--br-borde);
+}
+
+a.br-cola__fila:link,
+a.br-cola__fila:visited {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  color: var(--br-texto);
+  text-decoration: none;
+  transition: background-color .15s;
+}
+
+a.br-cola__fila:hover,
+a.br-cola__fila:focus-visible {
+  background: var(--br-superficie-2);
+}
+
+.br-cola__quien {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.br-cola__quien strong {
+  overflow: hidden;
+  color: var(--br-titulo);
+  font-size: 0.94rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.br-cola__quien span {
+  overflow: hidden;
+  color: var(--br-texto-suave);
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.br-cola__espera {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--br-texto-tenue);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.br-cola__espera .br-icono {
+  width: 15px;
+  height: 15px;
+}
+
+.br-cola__accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--br-rojo-texto);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.br-cola__accion .br-icono {
+  width: 16px;
+  height: 16px;
+  transition: transform .15s var(--br-curva);
+}
+
+a.br-cola__fila:hover .br-cola__accion .br-icono {
+  transform: translateX(3px);
 }
 
 .br-alerta__icono {
@@ -3399,13 +3797,30 @@ body.login.br-entrada {
     width: 100%;
   }
 
-  .br-alerta {
+  .br-alerta__cabeza {
     flex-wrap: wrap;
     padding: 16px 16px 16px 26px;
   }
 
-  .br-alerta .br-boton {
+  .br-alerta__cabeza .br-boton {
     width: 100%;
+  }
+
+  a.br-cola__fila:link,
+  a.br-cola__fila:visited {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 16px;
+  }
+
+  .br-cola__espera {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .br-cola__accion {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
   .br-tablero,
@@ -3471,6 +3886,30 @@ body.login.br-entrada {
   .submit-row a.deletelink:link,
   .submit-row a.deletelink:visited {
     margin-left: 0;
+  }
+}
+
+/* Celular y tableta: el panel de filtros sube encima de la tabla y se pliega tras «Filtros». */
+@media (max-width: 1024px) {
+  #changelist.filtered {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .br-filtros-boton {
+    order: -2;
+    align-self: flex-start;
+  }
+
+  #changelist-filter {
+    order: -1;
+    flex: none;
+    width: auto;
+    margin: 0;
+  }
+
+  #changelist-filter.br-plegado {
+    display: none;
   }
 }
 

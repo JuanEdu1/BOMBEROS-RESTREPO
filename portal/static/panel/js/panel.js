@@ -78,16 +78,20 @@
       else ESCRITORIO.addListener(alCambiar);
       sincronizar();
 
-      // La página abierta queda a la vista dentro de la barra, solo si quedaba tapada abajo.
-      var actual = barra.querySelector('[aria-current="page"]');
-      var lista = barra.querySelector(".br-nav");
-      if (actual && lista) {
+      // La página abierta queda a la vista dentro de la barra: centrada, si quedaba tapada abajo.
+      // Se mide al terminar de cargar (con las fuentes puestas), no antes: si no, se corre.
+      var centrarActual = function () {
+        var actual = barra.querySelector('[aria-current="page"]');
+        var lista = barra.querySelector(".br-nav");
+        if (!actual || !lista) return;
         var caja = lista.getBoundingClientRect();
         var fila = actual.getBoundingClientRect();
-        if (fila.bottom > caja.bottom) {
-          lista.scrollTop += fila.top - caja.top - lista.clientHeight / 3;
+        if (fila.bottom > caja.bottom || fila.top < caja.top) {
+          lista.scrollTop += fila.top - caja.top - (lista.clientHeight - fila.height) / 2;
         }
-      }
+      };
+      if (document.readyState === "complete") centrarActual();
+      else window.addEventListener("load", centrarActual);
     }
 
     // -- Buscador del menú ----------------------------------------------------
@@ -167,6 +171,106 @@
       document.addEventListener("click", function (e) {
         if (cuenta.open && !e.target.closest(".br-cuenta")) cuenta.removeAttribute("open");
       });
+    }
+
+    // -- Listados ---------------------------------------------------------------
+    // En celular y tableta el panel de filtros sube encima de la tabla, plegado tras «Filtros».
+    var botonFiltros = document.querySelector("[data-filtros-boton]");
+    var panelFiltros = document.getElementById("changelist-filter");
+    if (botonFiltros && panelFiltros) {
+      var ANGOSTO = window.matchMedia("(max-width: 1024px)");
+      var acomodarFiltros = function () {
+        botonFiltros.hidden = !ANGOSTO.matches;
+        var plegar = ANGOSTO.matches && botonFiltros.getAttribute("aria-expanded") !== "true";
+        panelFiltros.classList.toggle("br-plegado", plegar);
+      };
+      botonFiltros.addEventListener("click", function () {
+        var abrir = botonFiltros.getAttribute("aria-expanded") !== "true";
+        botonFiltros.setAttribute("aria-expanded", abrir ? "true" : "false");
+        acomodarFiltros();
+      });
+      if (ANGOSTO.addEventListener) ANGOSTO.addEventListener("change", acomodarFiltros);
+      else ANGOSTO.addListener(acomodarFiltros);
+      acomodarFiltros();
+    }
+
+    var buscador = document.getElementById("searchbar");
+    if (buscador && !buscador.placeholder) buscador.placeholder = "Buscar…";
+
+    // -- Formularios -----------------------------------------------------------
+    // Formulario de un registro (añadir o modificar) y lista con campos editables.
+    var formulario = document.querySelector("body.change-form #content-main form");
+    var formLista = document.getElementById("changelist-form");
+
+    [formulario, formLista].forEach(function (form) {
+      if (!form) return;
+      var sucio = false;
+
+      // Cambios sin grabar. En la lista solo cuentan los campos editables de las filas,
+      // no las casillas de selección ni el menú de acciones.
+      var marcar = function (e) {
+        if (form === formLista && !/^form-/.test(e.target.name || "")) return;
+        sucio = true;
+      };
+      form.addEventListener("input", marcar);
+      form.addEventListener("change", marcar);
+
+      // Al grabar: un solo envío y el botón dice que está en eso.
+      form.addEventListener("submit", function (e) {
+        if (e.defaultPrevented) return;
+        // La marca se pone ya: un doble clic dispara dos envíos seguidos, sin respiro entre ellos.
+        if (form.getAttribute("data-enviando")) {
+          e.preventDefault();
+          return;
+        }
+        form.setAttribute("data-enviando", "1");
+        var estabaSucio = sucio;
+        sucio = false;
+        var b = e.submitter;
+        // Se mira en el turno siguiente: si otro script de Django canceló el envío (por ejemplo,
+        // la confirmación de cambios sin grabar en la lista), el formulario sigue como estaba.
+        setTimeout(function () {
+          if (e.defaultPrevented) {
+            sucio = estabaSucio;
+            form.removeAttribute("data-enviando");
+            return;
+          }
+          form.classList.add("br-enviando");
+          // Los datos ya salieron con el texto original; Django mira solo el nombre del botón.
+          if (b && b.tagName === "INPUT" && b.type === "submit") {
+            b.setAttribute("data-texto", b.value);
+            b.value = "Grabando…";
+          }
+        }, 0);
+      });
+
+      window.addEventListener("beforeunload", function (e) {
+        if (!sucio) return;
+        e.preventDefault();
+        e.returnValue = "";
+      });
+    });
+
+    // Volver con «Atrás» a una página guardada en memoria: el formulario queda usable.
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      document.querySelectorAll("form[data-enviando]").forEach(function (form) {
+        form.removeAttribute("data-enviando");
+        form.classList.remove("br-enviando");
+        form.querySelectorAll("[data-texto]").forEach(function (b) {
+          b.value = b.getAttribute("data-texto");
+          b.removeAttribute("data-texto");
+        });
+      });
+    });
+
+    // Si al grabar hubo errores, el cursor va al primer campo que hay que corregir.
+    if (document.querySelector(".errornote")) {
+      var conError = document.querySelector(
+        '#content-main [aria-invalid="true"], #content-main .errors input:not([type=hidden]), ' +
+        "#content-main .errors select, #content-main .errors textarea"
+      );
+      if (conError) conError.focus();
     }
 
     // -- «Mostrar / Ocultar» la contraseña en la entrada. Sin JS el botón no aparece.

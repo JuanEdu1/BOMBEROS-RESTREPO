@@ -1,0 +1,19 @@
+{% load panel %}
+{# Lo que recorta el listado, a la vista y con su «×» (ui-craft, data-table: filtros activos legibles). #}
+{% filtros_activos cl as activos %}
+{% if activos.lista %}
+<div class="br-activos" role="region" aria-label="Filtros aplicados">
+  <span class="br-activos__titulo">Mostrando {{ cl.result_count }}{% if cl.full_result_count is not None %} de {{ cl.full_result_count }}{% endif %}:</span>
+  <ul class="br-activos__lista">
+    {% for f in activos.lista %}
+    <li>
+      <a class="br-ficha" href="{{ f.quitar }}" aria-label="Quitar {{ f.titulo|lower }}: {{ f.valor }}">
+        <span class="br-ficha__titulo">{{ f.titulo }}:</span> {{ f.valor }}
+        {% include "admin/panel/_icono.html" with nombre="cerrar" %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if activos.lista|length > 1 %}<a class="br-activos__todo" href="{{ activos.quitar_todo }}">Quitar todo</a>{% endif %}
+</div>
+{% endif %}

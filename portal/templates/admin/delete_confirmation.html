@@ -1,0 +1,37 @@
+{% extends "admin/delete_confirmation.html" %}
+{% load i18n %}
+{# Confirmación de borrado (rediseño del 22-dic-2026, ui-craft «destructive-confirm»): lo que se #}
+{# borra, nombrado y contado; que no se puede deshacer; botones con el verbo, no «Sí / No». #}
+
+{% block delete_confirm %}
+<div class="br-borrar">
+  <div class="br-borrar__aviso">
+    <span class="br-borrar__icono">{% include "admin/panel/_icono.html" with nombre="alerta" %}</span>
+    <div>
+      <p class="br-borrar__titulo">Se va a eliminar {{ object_name }} «{{ object }}»</p>
+      <p class="br-borrar__texto">Esta acción no se puede deshacer.{% if model_count|length > 1 %} También se elimina lo que depende de este registro.{% endif %}</p>
+    </div>
+  </div>
+
+  <h2 class="br-borrar__subtitulo">Qué se elimina</h2>
+  <ul class="br-borrar__cuenta">
+    {% for model_name, object_count in model_count %}
+    <li>{{ model_name|capfirst }}: <strong>{{ object_count }}</strong></li>
+    {% endfor %}
+  </ul>
+  <details class="br-borrar__detalle">
+    <summary>Ver cada registro</summary>
+    <ul id="deleted-objects">{{ deleted_objects|unordered_list }}</ul>
+  </details>
+
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="post" value="yes">
+    {% if is_popup %}<input type="hidden" name="{{ is_popup_var }}" value="1">{% endif %}
+    {% if to_field %}<input type="hidden" name="{{ to_field_var }}" value="{{ to_field }}">{% endif %}
+    <div class="br-borrar__acciones">
+      <input type="submit" class="br-boton-peligro" value="Eliminar {{ object_name }}">
+      <a href="#" class="button cancel-link">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

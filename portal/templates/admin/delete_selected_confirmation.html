@@ -1,0 +1,55 @@
+{% extends "admin/delete_selected_confirmation.html" %}
+{% load i18n l10n admin_urls %}
+{# Borrado de varios registros a la vez (acción «Eliminar … seleccionados»), con el mismo #}
+{# formato que el borrado de uno: cuántos, que no se deshace y botones con el verbo. #}
+
+{# Django titula «Eliminar múltiples objetos.»: aquí se dice qué se elimina. #}
+{% block title %}Eliminar {{ objects_name }} | Panel de gestión · Bomberos Restrepo{% endblock %}
+{% block content_title %}<h1>Eliminar {{ objects_name }}</h1>{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+&rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+&rsaquo; Eliminar varios
+</div>
+{% endblock %}
+
+{% block content %}
+{% if perms_lacking or protected %}{{ block.super }}{% else %}
+<div class="br-borrar">
+  <div class="br-borrar__aviso">
+    <span class="br-borrar__icono">{% include "admin/panel/_icono.html" with nombre="alerta" %}</span>
+    <div>
+      <p class="br-borrar__titulo">Se van a eliminar {{ queryset|length }} {{ objects_name }}</p>
+      <p class="br-borrar__texto">Esta acción no se puede deshacer. También se elimina lo que depende de esos registros.</p>
+    </div>
+  </div>
+
+  <h2 class="br-borrar__subtitulo">Qué se elimina</h2>
+  <ul class="br-borrar__cuenta">
+    {% for model_name, object_count in model_count %}
+    <li>{{ model_name|capfirst }}: <strong>{{ object_count }}</strong></li>
+    {% endfor %}
+  </ul>
+  <details class="br-borrar__detalle">
+    <summary>Ver cada registro</summary>
+    {% for deletable_object in deletable_objects %}
+    <ul>{{ deletable_object|unordered_list }}</ul>
+    {% endfor %}
+  </details>
+
+  <form method="post">{% csrf_token %}
+    {% for obj in queryset %}
+    <input type="hidden" name="{{ action_checkbox_name }}" value="{{ obj.pk|unlocalize }}">
+    {% endfor %}
+    <input type="hidden" name="action" value="delete_selected">
+    <input type="hidden" name="post" value="yes">
+    <div class="br-borrar__acciones">
+      <input type="submit" class="br-boton-peligro" value="Eliminar {{ queryset|length }} {{ objects_name }}">
+      <a href="#" class="button cancel-link">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
